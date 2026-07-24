@@ -1,0 +1,915 @@
+﻿@model PermitSystem.Models.Notif
+@{
+    HttpCookie logincookiePermit = Request.Cookies["PermitSystem"];
+    ViewBag.Title = "AdditionalPermit";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["PTW"] = "class=" + "active";
+    TempData["GeneratePermit"] = "class=" + "active";
+    int a = 0;
+    int c = 0;
+}
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .pdetail {
+        font-weight: 800 !important;
+    }
+
+    .page-content textarea {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .page-content .dFlex .form-group {
+        display: flex;
+    }
+
+        .page-content .dFlex .form-group .pdetail {
+            margin-right: 6px;
+        }
+
+    .row.mbm {
+        margin-bottom: 0 !important;
+    }
+
+    .eqis {
+        margin: 0 !important;
+    }
+
+    .custom-container {
+        margin-left: 0; /* Remove default left margin */
+        padding-left: 0; /* Remove default left padding */
+    }
+
+    .custom-content {
+        text-align: left;
+    }
+
+    .form-group li {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .pdetail {
+        width: 150px; /* Adjust the width as needed */
+    }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+
+
+    @if (Model.WId != null && Model.WId != "")
+    {
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="panel panel-green">
+                    <div class="panel-heading">Work Order Detail</div>
+                    <div class="panel-body pan">
+                        @using (Html.BeginForm("UpdateAdditionalPermit", "WorkPermit", FormMethod.Post, new { @class = "", enctype = "multipart/form-data", @id = "NotificationReview" }))
+                        {
+                            @Html.HiddenFor(model => model.WId)
+                            <div class="form-body pal">
+                                <div class="row dFlex">
+                                    @*<div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Work Order Id :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.WId</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">DateTime :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.DateTime</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Department:</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.DepartmentName</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Area:</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.EqCatName</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">System:</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.SystemName</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Equiment Code:</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.Eq_Code</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Equiment :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.EqName</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Type Of Notification :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.TypeOfNot</p>
+                                                </div>
+                                            </div>
+                                        </div>*@
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">Work Order Id</label><label id="param2Input">: @Model.WId</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">DateTime</label><label>: @Model.DateTime</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">Department</label><label>: @Model.DepartmentName</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">Area</label><label>: @Model.EqCatName</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">System</label><label>: @Model.SystemName</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">Equiment Code</label><label>: @Model.Eq_Code</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">Equiment</label><label>: @Model.EqName</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">Type Of Notification</label><label>: @Model.TypeOfNot</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">Explanation</label><label>: @Model.Explanation</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">Sanction Authority</label><label>: @Model.SanctionAuthority</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">Applied By</label><label>: @Model.IssuedBy</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">Raised By</label><label>: @Model.RaisedBy</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    @*<div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">From Datetime :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.FromDateTime</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">To Datetime :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.ToDateTime</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Permit Type :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.PermitType</p>
+                                                </div>
+                                            </div>
+                                        </div>*@
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">From Datetime</label><label>: @Model.FromDateTime</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">To Datetime</label><label>: @Model.ToDateTime</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="custom-container">
+                                            <div class="custom-content">
+                                                <div class="form-group">
+                                                    <ul>
+                                                        <li><label class="pdetail">Permit Type</label><label>: @Model.PermitType</label></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                @if (ViewBag.Imglists != null)
+                                {
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <span id="myimgprev"></span>
+
+                                            @if (ViewBag.Imglists != null)
+                                            {
+                                                foreach (PermitSystem.Models.Notif img in ViewBag.Imglists)
+                                                {
+                                                    <div class="col-md-2" style="display: inline-block;border: 1px solid #CAC6C6;padding:0; ">
+                                                        <img src="@img.Image.Replace("~", "")" style="width:100%;" />
+                                                    </div>
+
+                                                }
+                                            }
+
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    if (Model.VideoUrl != null && Model.VideoUrl != "")
+                                    {
+                                        if (File.Exists(Server.MapPath(Model.VideoUrl)))
+                                        {
+                                            <div class="row dFlex">
+                                                <div class="col-md-12">
+                                                    <video src="@Model.VideoUrl" autoplay controls style="width:50%"></video>
+                                                </div>
+                                            </div>
+                                        }
+
+                                    }
+
+                                }
+                                <hr />
+                                @if (ViewBag.isolist != null)
+                                {
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="portlet box panel panel-grey">
+                                                <div class="panel-heading" style="padding: 3px 15px !important;">
+                                                    <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                                                    Equiment Isolation List
+                                                </div>
+                                                <div class="portlet-body">
+                                                    <div class="row mbm">
+                                                        <div class="col-lg-12">
+                                                            <div class="table-responsive">
+                                                                <table class="table table-hover table-striped table-bordered tablesorter eqis">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>
+                                                                                <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                                Sl. No
+                                                                            </th>
+                                                                            <th>
+                                                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                                Equiment
+                                                                            </th>
+                                                                            <th>
+                                                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                                Status
+                                                                            </th>
+
+                                                                            <th>
+                                                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                                QR Code
+                                                                            </th>
+                                                                            <th>
+                                                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                                OFE Clearence
+                                                                            </th>
+                                                                            <th>
+                                                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                                Maintenance Clearence
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+
+                                                                        @foreach (PermitSystem.Models.Notif n in ViewBag.isolist)
+                                                                        {
+                                                                            <tr class="table_row" id="@n.ISId">
+                                                                                <td>@(++a)</td>
+                                                                                <td>@n.ISEqName</td>
+                                                                                <td>@n.Status</td>
+                                                                                <td>-----</td>
+                                                                                <td><button disabled class="btn btn-danger btn-xs" style="cursor:not-allowed"><i class="fa fa-close"></i>&nbsp;Done</button></td>
+                                                                                <td><button disabled class="btn btn-danger btn-xs" style="cursor:not-allowed"><i class="fa fa-close"></i>&nbsp;Done</button></td>
+
+                                                                            </tr>
+                                                                        }
+                                                                    </tbody>
+
+
+
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                }
+                                @*---------------------------first model part start--------------------------*@
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="control-label"> Select Safety Precaution List<span class="require">*</span></label>
+                                            <div class="input-icon right">
+
+                                                @Html.DropDownListFor(model => model.EquipmentPrecaution, ViewBag.EquipmentPrecautionlist as MultiSelectList, new { @multiple = "multiple", @class = "select2-multi-value form-control", @required = "required", @id = "mySelect2" })
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="control-label">Select Maintenance Task List<span class="require">*</span></label>
+                                            <div class="input-icon right">
+
+                                                @Html.DropDownListFor(model => model.MaintancePrecaution, ViewBag.MaintancePrecautionlist as MultiSelectList, new { @multiple = "multiple", @class = "select2-multi-value form-control", @required = "required", @id = "mySelect21" })
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                @*--------------------------first model part end----------------------------------*@
+                                @if (ViewBag.adisolist != null)
+                                {
+
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label style="font-weight:1000;font-size:15px;text-decoration:underline;">Additional Permit</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    if (ViewBag.WorkStatus != null)
+                                    {
+                                        if (ViewBag.WorkStatus == "COMPLETED")
+                                        {
+                                            <div class="row dFlex">
+                                                @*<div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label class="pdetail">From DateTime:</label>
+                                                            <div class='input-icon'>
+                                                                <p>@Model.ADFromDateTime</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label class="pdetail">To DateTime:</label>
+                                                            <div class='input-icon'>
+                                                                <p>@Model.ADToDateTime</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>*@
+                                                <div class="col-md-6">
+                                                    <div class="custom-container">
+                                                        <div class="custom-content">
+                                                            <div class="form-group">
+                                                                <ul>
+                                                                    <li><label class="pdetail">From Datetime</label><label>: @Model.ADFromDateTime</label></li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="custom-container">
+                                                        <div class="custom-content">
+                                                            <div class="form-group">
+                                                                <ul>
+                                                                    <li><label class="pdetail">To Datetime</label><label>: @Model.ADToDateTime</label></li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="custom-container">
+                                                        <div class="custom-content">
+                                                            <div class="form-group">
+                                                                <ul>
+                                                                    <li><label class="pdetail">Sanction Authority</label><label>: @Model.SanctionAuthorityA</label></li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="custom-container">
+                                                        <div class="custom-content">
+                                                            <div class="form-group">
+                                                                <ul>
+                                                                    <li><label class="pdetail">Safety Comments</label><label>: @ViewBag.saftyreason</label></li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                @*<div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label class="pdetail">Sanction Authority :</label>
+                                                            <div class="input-icon">
+                                                                <p>@Model.SanctionAuthorityA</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>*@
+                                            </div>
+                                            @*<div class="col-md-6">
+                                                    <div class="custom-container">
+                                                        <div class="custom-content">
+                                                            <div class="form-group">
+                                                                <ul>
+                                                                    <li><label class="pdetail">To Datetime</label><label>: @Model.ADToDateTime</label></li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>*@
+                                        }
+                                        else
+                                        {
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="pdetail">From DateTime:</label>
+                                                        <div class='input-group date' id='datetimepicker4'>
+                                                            @Html.TextBoxFor(model => model.ADFromDateTime, new { @class = "form-control", @required = "required", @placeholder = "From DateTime" })
+                                                            <span class="input-group-addon">
+                                                                <span class="glyphicon glyphicon-calendar"></span>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="pdetail">To DateTime:</label>
+                                                        <div class='input-group date' id='datetimepicker5'>
+                                                            @Html.TextBoxFor(model => model.ADToDateTime, new { @class = "form-control", @required = "required", @placeholder = "From DateTime" })
+                                                            <span class="input-group-addon">
+                                                                <span class="glyphicon glyphicon-calendar"></span>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="pdetail">Sanction Authority :</label>
+                                                        <div class="input-icon">
+                                                            <p>@Model.SanctionAuthorityA</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                @*<div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label class="pdetail">Safety Comments :</label>
+                                                            <div class="input-icon">
+                                                                <p>@ViewBag.saftyreason</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>*@
+                                            </div>
+                                        }
+                                    }
+
+
+
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="portlet box panel panel-grey">
+                                                <div class="portlet-body">
+                                                    <div class="row mbm">
+                                                        <div class="col-lg-12">
+                                                            <div class="table-responsive">
+                                                                <table class="table table-hover table-striped table-bordered tablesorter eqis">
+                                                                    <tr>
+                                                                        <th>
+                                                                            Srno
+                                                                        </th>
+                                                                        <th>
+                                                                            Additional Permit
+                                                                        </th>
+                                                                        <th>
+                                                                            Status
+                                                                        </th>
+                                                                        <th>
+                                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                            Permit By
+                                                                        </th>
+
+                                                                    </tr>
+                                                                    <tbody>
+                                                                        @foreach (PermitSystem.Models.Notif nn in ViewBag.adisolist)
+                                                                        {
+                                                                            <tr class="table_row">
+                                                                                <td>@(++c)</td>
+                                                                                <td>@nn.ADWorkName</td>
+                                                                                @if (nn.WorkStatus != null && nn.WorkStatus != "")
+                                                                                {
+                                                                                    <td id="add_@nn.ADId"><a class="btn btn-success btn-xs" href="javascript:void(0)"><i class="fa fa-check-square-o"></i>&nbsp;Done</a></td>
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    if (logincookiePermit["UType"] == "ShiftInCharge" && Model.SanctionAuthorityA == "OSI" || logincookiePermit["UType"] == "SUPERADMIN")
+                                                                                    {
+                                                                                        <td id="add_@nn.ADId"><a class="btn btn-danger btn-xs undone" onclick="changeadd(@nn.ADId)"><i class="fa fa-close"></i>&nbsp;Done</a></td>
+
+                                                                                    }
+                                                                                    else if (logincookiePermit["UType"] == "SAFETY" && Model.SanctionAuthorityA == "Safety" || logincookiePermit["UType"] == "SUPERADMIN")
+                                                                                    {
+                                                                                        <td id="add_@nn.ADId"><a class="btn btn-danger btn-xs undone" onclick="changeadd(@nn.ADId)"><i class="fa fa-close"></i>&nbsp;Done</a></td>
+
+                                                                                    }
+                                                                                    else
+                                                                                    {
+                                                                                        <td id="add_@nn.ADId"><a class="btn btn-danger btn-xs undone" onclick="changeaddx(@nn.ADId)"><i class="fa fa-close"></i>&nbsp;Done</a></td>
+
+                                                                                    }
+                                                                                }
+                                                                                <td>@nn.AdPermitBy</td>
+                                                                            </tr>
+                                                                        }
+
+
+                                                                    </tbody>
+
+
+
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                }
+
+                                <hr />
+                                @if (ViewBag.WorkStatus != null)
+                                {
+                                    <div class="row">
+                                        @if (ViewBag.WorkStatus == "COMPLETED")
+                                        {
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <button id="Submit123" type="button" class="btn btn-success" style="margin-top:23px; float:left">COMPLETED</button>
+                                                </div>
+                                            </div>
+                                        }
+                                        else
+
+                                        {
+                                            @*<div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label>Safety Commets</label>
+                                                        <div class="input-icon">
+                                                            @Html.TextAreaFor(model => model.SaftyAdditionalPermit, 6, 6, new { @placeholder = "Safety Comments", @class = "form-control textarea" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <button id="Submit123" class="btn btn-danger" style="margin-top:23px; float:left">PENDING</button>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-md-6">
+                                                    <div class="form-group" style="display: flex; flex-direction: column; align-items: flex-start;">
+
+                                                        <button id="Submit123" class="btn btn-success" style="margin-top:23px; float:left" type="submit">SUBMIT</button>
+                                                    </div>
+                                                </div>*@
+                                            @*<div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label>Safety Commets</label>
+                                                        <div class="input-icon">
+                                                            <textarea id="dataTextarea"></textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group" style="display: flex; flex-direction: column; align-items: flex-start;">
+                                                        <button id="saveButton" onclick="saveData()" class="btn btn-success" style="margin-top:23px; float:left">Save</button>
+                                                    </div>
+                                                </div>*@
+                                        }
+
+
+                                    </div>
+
+                                }
+
+
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-lg-4">
+                @try
+                {
+                    Html.RenderAction("MyPartialViewAction", "Home", new { id = @Model.Not_Id });
+                }
+                catch (Exception ex)
+                {
+                    <div>Error: @ex.Message</div>
+                }
+            </div>
+        </div>
+    }
+
+</div>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+@section scripts{
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        function checkk() {
+            if ($("#flexCheckDefault").prop('checked') == true) {
+                $('#rea').show();
+            }
+            else {
+                $('#rea').hide();
+            }
+        }
+        function changeadd(id) {
+            Swal.fire({
+                text: "Are you sure you want to give permit to additional equipment?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Yes",
+                cancelButtonText: "Cancel"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.getJSON("/WorkPermit/ChangeAdditional/" + id, function (data) {
+                        if (data === "success") {
+                            Swal.fire({
+                                text: "Updated successfully",
+                                icon: "success"
+                            });
+                            $("#add_" + id).html("<a class='btn btn-success btn-xs'><i class='fa fa-check-square-o'></i>&nbsp;Done</a>");
+                            //if ($('.undone').length == 0) {
+                            //    window.location.href = "/WorkPermit/WorkOrder";
+                            //}
+                        }
+                    });
+                } else {
+                    //  Swal.fire("Your imaginary file is safe!");
+                }
+            });
+        }
+
+        function changeaddx(id) {
+            Swal.fire({
+                text: "You are not authorized to Update Additional Permit...!",
+                icon: "warning",
+                confirmButtonText: "OK"
+            });
+        }
+        $(function () {
+            $('#datetimepicker4').datetimepicker();
+            $('#datetimepicker5').datetimepicker({
+                useCurrent: false //Important! See issue #1075
+            });
+            $('#datetimepicker4').on('dp.change', function (e) {
+                $('#datetimepicker5').data("DateTimePicker").minDate(e.date);
+            });
+            $("#datetimepicker4").on("dp.change", function (e) {
+                $('#datetimepicker5').data("DateTimePicker").maxDate(e.date);
+            });
+        });
+    $(document).ready(function () {
+            $("#saveButton").click(function (event) {
+                event.preventDefault(); // Prevent the default form submission
+
+                var param1 ='@Model.WId'
+                var param2 = $("#dataTextarea").val();
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("SaveData", "WorkPermit")",
+                    data: { param1: param1, param2: param2 },
+                    success: function (result) {
+                        if (result.success) {
+                            alert(result.message);
+                            window.location.href = "/WorkPermit/WorkOrder";
+                            // You can perform additional actions here if needed
+                        } else {
+                            alert(param2);
+                        }
+                    },
+                    error: function () {
+                        alert("An error occurred while saving data.");
+                    }
+                });
+            });
+        });
+    </script>
+}
+
+
+<script>
+    $(document).ready(function () {
+
+        var assignMemb = $("#mySelect2 :selected").map(function () {
+            return $(this).text();
+        }).get().join(',');
+
+
+
+        $('#hx_assignTo').html(assignMemb);
+        var assignMemb1 = $("#mySelect21 :selected").map(function () {
+            return $(this).text();
+        }).get().join(',');
+
+
+
+        $('#hx_assignTo1').html(assignMemb1);
+
+    });
+</script>
+
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#mySelect2').select2({
+            placeholder: "Select options",
+            allowClear: true,
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#mySelect21').select2({
+            placeholder: "Select options",
+            allowClear: true,
+        });
+    });
+</script>
+
+
+
+
+
+
+

@@ -1,0 +1,702 @@
+﻿@model PermitSystem.Models.EqIsolation
+@{
+    ViewBag.Title = "Isolation";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["EquimentMaster"] = "class=" + "active";
+    TempData["Isolation"] = "class=" + "active";
+}
+<link href="/Datablesjs/style.css" rel="stylesheet" />
+
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .textarea {
+        padding: 6px 35px !important;
+    }
+
+    .dt-buttons {
+        display: flex;
+    }
+
+        .dt-buttons .dt-button span {
+            margin-right: 8px;
+            background: #000;
+            color: #fff;
+            padding: 10px 15px 10px 15px;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-green">
+                <div class="panel-heading">Equiment-wise Isolation</div>
+                <div class="panel-body pan">
+                    @using (Html.BeginForm("Isolation", "Equiment", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                    {
+                        <div class="form-body pal">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Department</label>
+                                        <div class="input-icon">
+                                            @Html.HiddenFor(model => model.ISId)
+
+                                            @Html.DropDownListFor(model => model.DeptId, ViewBag.Deplist as SelectList, "--- Select Department ---", new { @class = "form-control", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label> Area </label>
+                                        <div class="input-icon">
+                                            @*@Html.HiddenFor(model => model.EqId)*@
+                                            @Html.DropDownListFor(model => model.EqCatId, ViewBag.CatList as SelectList, "--- Select Area ---", new { @class = "form-control", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>System</label>
+                                        <div class="input-icon">
+                                            @Html.DropDownListFor(model => model.SId, ViewBag.Systemlist as SelectList, "--- Select System ---", new { @class = "form-control", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Equiment</label>
+                                        <div class="input-icon">
+                                            @Html.DropDownListFor(model => model.EqId, ViewBag.EqList as SelectList, "--- Select Equiment ---", new { @class = "form-control", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Isolation</label>
+                                        <div class="input-icon">
+                                            @Html.TextBoxFor(model => model.ISEqName, new { @class = "form-control", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Special Precautions of Isolation</label>
+                                        <div class="input-icon">
+                                            @Html.TextBoxFor(model => model.SpecialPrecautions, new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Isolation Activity</label>
+                                        <div class="input-icon">
+                                            @Html.DropDownListFor(model => model.EqActivity,
+                                              new List<SelectListItem>
+                                              {
+                                                  new SelectListItem {Text = "Open", Value = "Open"},
+                                                  new SelectListItem {Text = "Close", Value = "Close"},
+                                                  new SelectListItem {Text = "On", Value = "On"},
+                                                  new SelectListItem {Text = "Off", Value = "Off"},
+                                                  new SelectListItem {Text = "Racked In", Value = "Racked In"},
+                                                  new SelectListItem {Text = "Racked Out", Value = "Racked Out"},
+                                                  new SelectListItem {Text = "Auto", Value = "Auto"},
+                                                  new SelectListItem {Text = "Manual", Value = "Manual"},
+                                                  new SelectListItem {Text = "Remote", Value = "Remote"},
+                                                  new SelectListItem {Text = "Local", Value = "Local"},
+                                              }
+                                              , new { @class = "form-control", @required = "true" }
+                                              )
+                                        </div>
+                                    </div>
+                                </div>
+                              
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>IsActive</label>
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.DropDownListFor(model => model.IsActive,
+                                                  new List<SelectListItem>
+                                                  {
+                                                      new SelectListItem {Text = "ACTIVE", Value = "True"},
+                                                      new SelectListItem {Text = "INACTIVE", Value = "False"}
+
+                                                  }
+                                                  , new { @class = "form-control", @required = "true" }
+                                                  )
+                                            </div>
+                                        </div>
+                                    </div>
+                                
+
+                            </div>
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box panel panel-grey">
+                <div class="panel-heading">
+                    <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                    Equiment-wise Isolation List
+                </div>
+                <div class="portlet-body">
+                    <div class="row mbm">
+                        <div class="col-lg-12">
+                            <div class="table-responsive">
+                                <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Id
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Department
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Area
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                System
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Equipment Code
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Equipment
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Isolation
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Equiment Activity
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Status
+                                            </th>
+                                            <th class="Rmvsec">
+                                                <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                View/Edit
+                                            </th>
+                                            <th class="Rmvsec">
+                                                <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                QR Code
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    @if (ViewBag.isolationlist != null)
+                                    {
+                                        <tbody>
+
+                                            @foreach (PermitSystem.Models.EqIsolation i in ViewBag.isolationlist)
+                                            {
+                                                <tr class="table_row" id="@i.ISId">
+                                                    <td>@i.ISId</td>
+                                                    <td>@i.DepartmentName</td>
+                                                    <td>@i.EqCatName</td>
+                                                    <td>@i.SystemName</td>
+
+                                                    <td>@i.EqCode</td>
+                                                    <td>@i.EqName</td>
+                                                    <td>@i.ISEqName</td>
+                                                    <td>@i.EqActivity</td>
+                                                    @if (i.IsActive == "True")
+                                                    {
+                                                        <td><span class="label label-sm label-success">ACTIVE</span></td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td><span class="label label-sm label-danger">INACTIVE</span></td>
+                                                    }
+                                                    <td class="Rmvsec">
+                                                        <a href="/Equiment/Isolation/@i.ISId" class="btn btn-warning btn-xs">
+                                                            <i class="fa fa-edit"></i>&nbsp; Edit
+                                                        </a>
+
+                                                    </td>
+                                                    <td class="Rmvsec">
+                                                        <a class="btn btn-info btn-xs" onclick="OpenQRBox('0000000000-@i.ISId','@i.ISEqName');">
+                                                            <i class="fa fa-code"></i>&nbsp; QR Code Gen
+                                                        </a>
+
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    }
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <button type="button" class="btn btn-success" style="margin-bottom:23px; float:right" data-toggle="modal" data-target="#exampleModal">Export</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="portlet box panel panel-grey">
+                            <div class="panel-heading">
+                                <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                                Equiment-wise Isolation List
+                            </div>
+                            <div class="portlet-body">
+                                <div class="row mbm">
+                                    <div class="col-lg-12">
+                                        <div class="table-responsive">
+                                            <table id="example23" class="table table-hover table-striped table-bordered tablesorter">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Id
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Equipment Code
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Equipment
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Isolation
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Equiment Activity
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Status
+                                                        </th>
+
+                                                    </tr>
+                                                </thead>
+                                                @if (ViewBag.isolationlist != null)
+                                                {
+                                                    <tbody>
+
+                                                        @foreach (PermitSystem.Models.EqIsolation i in ViewBag.isolationlist)
+                                                        {
+                                                            <tr class="table_row" id="@i.ISId">
+                                                                <td>@i.ISId</td>
+                                                                <td>@i.EqCode</td>
+                                                                <td>@i.EqName</td>
+                                                                <td>@i.ISEqName</td>
+                                                                <td>@i.EqActivity</td>
+                                                                @if (i.IsActive == "True")
+                                                                {
+                                                                    <td>ACTIVE</td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>INACTIVE</td>
+                                                                }
+
+                                                            </tr>
+                                                        }
+                                                    </tbody>
+                                                }
+
+
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- Modal -->
+<div class="modal fade" id="exampleModal1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                @*<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>*@
+            </div>
+            <div class="modal-body">
+                <div id="qr-code" style="margin-left: 150px"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-warning" id="dnldbutton">    <i class="fa fa-cloud-download"></i> Download</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+
+    <!--end - This is for export functionality only -->
+    <script>
+
+        $('#DeptId').change(function () {
+            var a = $('#DeptId').val();
+            $('#SId').html('<option value="">--Select--</option>');
+            $('#EqId').html('<option value="">--Select--</option>');
+
+
+            if (a != "") {
+                $.getJSON('/Equiment/FetchArea?id=' + a, function (data) {
+                    var mkeopt = "";
+                    if (data != null && data != "") {
+                        mkeopt = '<option value="">--Select--</option>';
+                        $.each(data, function (index, result) {
+                            mkeopt += '<option value="' + result.EqCatId + '"> ' + result.EqCatName + ' </option>';
+                        })
+                        $('#EqCatId').html(mkeopt);
+                    }
+                    else {
+                        $('#EqCatId').html('<option value="">--Select--</option>');
+                        //alert("No Equiment Found");
+                    }
+                });
+            }
+        });
+
+
+
+
+
+
+
+
+        $('#EqCatId').change(function () {
+            var b = $('#DeptId').val();
+            var a = $('#EqCatId').val();
+            $('#EqId').html('<option value="">--Select--</option>');
+            if (a != "") {
+                $.getJSON('/Equiment/FetchSystem?deptid=' + b + '&areaid=' + a, function (data) {
+                    var mkeopt = "";
+                    if (data != null && data != "") {
+                        mkeopt = '<option value="">--Select--</option>';
+                        $.each(data, function (index, result) {
+                            mkeopt += '<option value="' + result.SId + '"> ' + result.SystemName + ' </option>';
+                        })
+                        $('#SId').html(mkeopt);
+                    }
+                    else {
+                        $('#SId').html('<option value="">--Select--</option>');
+                        //alert("No Equiment Found");
+                    }
+                });
+            }
+        });
+
+
+        $('#SId').change(function () {
+            var SId = $('#SId').val();
+            var EqCatId = $('#EqCatId').val();
+            var DeptId = $('#DeptId').val();
+
+            if (SId != "") {
+                $.getJSON('/Equiment/FetchEquiment?eqcatid=' + EqCatId + '&depid=' + DeptId + '&sid=' + SId, function (data) {
+                    var mkeopt = "";
+                    if (data != null) {
+                        mkeopt = '<option value="">--- Select ---</option>';
+                        $.each(data, function (index, result) {
+                            mkeopt += '<option value="' + result.EqId + '">' + result.EqName + '</option>';
+                        })
+                        $('#EqId').html(mkeopt);
+                    }
+                    else {
+                        $('#EqId').html('<option value="">--Select--</option>');
+                        //alert("No Equiment Found");
+                    }
+                });
+            }
+        });
+
+
+        //$('#SId').change(function () {
+        //    var SId = $('#SId').val();
+        //    var EqCatId = $('#EqCatId').val();
+        //    var DeptId = $('#DeptId').val();
+
+        //    if (selectedSId != "") {
+        //        $.getJSON('/Equiment/FetchEqCode?eqcatid=' + EqCatId + '&depid=' + DeptId + '&sid=' + SId, function (data) {
+        //            var eqDropdown = $('#EqId');
+        //            if (data != null && data.length > 0) {
+        //                var options = '<option value="">--Select--</option>';
+        //                $.each(data, function (index, result) {
+        //                    /*alert(result.Text);*/
+        //                    options += '<option value="' + result.EqId + '">' + result.EqName + '</option>';
+        //                });
+        //                eqDropdown.html(options);
+        //            }
+        //            else {
+        //                eqDropdown.html('<option value="">--Select--</option>');
+        //              //  alert("No Equipment Found");
+        //            }
+        //        }).fail(function () {
+        //            //alert("Error fetching equipment data.");
+        //        });
+        //    }
+        //});
+        //$('#SId').change(function () {
+        //    var a = $(this).val();
+        //    var dep = $("#DepId").val();
+        //    var area = $("#AreaId").val();
+        //    if ( area != "") {
+        //        $.getJSON('/Notification/FetchEquiment?area=' + area + '&sys=' + a, function (data) {
+        //            var mkeopt = "";
+        //            console.log(area);
+        //            if (data != null && data != "") {
+        //                mkeopt = '<option value="">--Select--</option>';
+        //                $.each(data, function (index, result) {
+        //                    mkeopt += '<option value="' + result.EqId + '"> ' + result.EqName + ' </option>';
+        //                })
+        //                $('#EqId').html(mkeopt);
+        //            }
+        //            else {
+        //                alert("No Equiment Found");
+        //            }
+        //        });
+        //    }
+
+        //});
+        //$(document).ready(function () {
+        //    $('#Submit123').click(function (event) {
+        //        event.preventDefault(); // Prevent default form submission
+        //        // Additional logic if needed
+        //    });
+        //});
+        //$('#Submit123').click(function () {
+
+        //    var EqActivity = $('#EqActivity').val();
+        //    var ISEqName = $("#ISEqName").val();
+        //    var EqId = $("#EqId").val();
+        //    window.location.href = '/Equiment/Isolation?EqActivity=' + EqActivity + '&ISEqName=' + ISEqName + '&EqId=' + EqId ;
+
+        //});
+        //$('#Submit123').click(function () {
+        //    var EqActivity = $('#EqActivity').val();
+        //    var ISEqName = $("#ISEqName").val();
+        //    var EqId = $("#EqId").val();
+
+        //    // Make an AJAX request with POST method
+        //    $.ajax({
+        //        url: '/Equiment/Isolation',
+        //        method: 'POST',
+        //        data: {
+        //            EqActivity: EqActivity,
+        //            ISEqName: ISEqName,
+        //            EqId: EqId
+        //        },
+        //        success: function (response) {
+        //            // Handle success response if needed
+        //            // For example, you can redirect to another page
+        //            window.location.href = response.redirectUrl;
+        //        },
+        //        error: function (xhr, status, error) {
+        //            // Handle error response if needed
+        //            console.error(error);
+        //        }
+        //    });
+        //});
+
+    </script>
+
+    <script>
+        function generateQrCode(qrContent) {
+            //alert(qrContent);
+            // var txt = qrContent;
+            let textt = qrContent.toString();
+            return new QRCode("qr-code", {
+                text: textt,
+                width: 256,
+                height: 256,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H,
+            });
+        }
+        function OpenQRBox(id, name) {
+            $("#qr-code").html("");
+            // alert(id);
+            // let qrContentInput = document.getElementById("qr-content");
+            //let qrGenerationForm =
+            //    document.getElementById("qr-generation-form");
+            let qrCode;
+
+            let qrContent = id;
+            if (qrCode == null) {
+
+                // Generate code initially
+                qrCode = generateQrCode(qrContent);
+            } else {
+
+                // If code already generated then make
+                // again using same object
+                qrCode.makeCode(qrContent);
+            }
+
+
+            $("#exampleModal1").modal("show");
+            $("#exampleModalLabel").html("QR Code for - " + name);
+        }
+
+
+
+    </script>
+    <script>
+        var b6 = "";
+        $('#dnldbutton').click(function () {
+            var img = new Image;
+
+            var someimage = document.getElementById('qr-code');
+            var myimg = someimage.getElementsByTagName('img')[0];
+            var mysrc = myimg.src;
+
+            img.onload = function () {
+                var canvas = document.createElement("canvas");
+                canvas.width = img.width;
+                canvas.height = img.height;
+                var ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0);
+
+                var base64Image = getBase64Image(canvas);
+                //   alert(base64Image);
+                b64 = base64Image;
+                // alert(b64);
+                downloadURI(base64Image, 'image.png');
+            };
+            // alert(b64);
+            img.setAttribute('crossOrigin', 'anonymous');
+            img.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/1200px-Unofficial_JavaScript_logo_2.svg.png";
+            //  img.src = "data:image/png;base64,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";
+            //   alert(b64);
+            img.src = mysrc;
+
+        });
+
+        function getBase64Image(canvas) {
+            var dataURL = canvas.toDataURL("image/png");
+            return dataURL;
+        }
+
+        function downloadURI(uri, name) {
+            // IE10+ : (has Blob, but not a[download] or URL)
+            //  b64 = uri;
+            //  alert(uri);
+            if (navigator.msSaveBlob) {
+                const blob = dataURItoBlob(uri);
+                return navigator.msSaveBlob(blob, name);
+            }
+            const link = document.createElement('a');
+            link.download = name;
+            link.href = uri;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function dataURItoBlob(dataurl) {
+            const parts = dataurl.split(','), mime = parts[0].match(/:(.*?);/)[1];
+            if (parts[0].indexOf('base64') !== -1) {
+                const bstr = atob(parts[1]);
+                let n = bstr.length;
+                const u8arr = new Uint8Array(n);
+
+                while (n--) {
+                    u8arr[n] = bstr.charCodeAt(n)
+                }
+                return new Blob([u8arr], { type: mime })
+            } else {
+                const raw = decodeURIComponent(parts[1])
+                return new Blob([raw], { type: mime })
+            }
+        }
+    </script>
+
+}
+
+
+
+
+
+
+
+

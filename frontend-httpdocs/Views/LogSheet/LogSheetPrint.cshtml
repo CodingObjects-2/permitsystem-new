@@ -1,0 +1,162 @@
+﻿@model PermitSystem.Models.LogSheet
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+<body>
+    <table border="1" width="100%">
+        <tr>
+            <th rowspan="2"><img src="Screenshot_1.jpg" alt="" /></th>
+            <th colspan="5">
+                <h1>Kushiara Power Company Limited</h1>
+            </th>
+
+            <th rowspan="2"><img src="Screenshot_2.jpg" alt="" /></th>
+        </tr>
+        <tr>
+            <!-- <td>Fire Station </td> -->
+
+            <td colspan="5" text align="center">
+                <h3>@Model.LogSheet_Title</h3>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <h6>Responsible Person</h6>
+                @Model.UserId -- @Model.DepartmentName
+            </td>
+            <td colspan="2">Revision No.:0</td>
+            <td colspan="2">Revision Date : @Model.OnDate</td>
+            <td>File No.<br />@Model.LogTemplate_Name</td>
+            <td>
+                PAGE:<br />
+                1 of 1
+            </td>
+        </tr>
+    </table>
+
+    <pre><h3>Date:                                                                                           Time start:
+                                                                                                  Time End:</h3></pre>
+    <table border="1" width="100%">
+        <tr>
+            <th width="300px" colspan="2">Parameter</th>
+            <th width="100px">Units</th>
+            <th width="100px">Range</th>
+            <th colspan="2" width="300px">Parameters</th>
+        </tr>
+    </table>
+
+
+    @if (ViewBag.LogSheetEqList != null)
+    {
+
+
+        foreach (PermitSystem.Models.LogSheet i in ViewBag.LogSheetEqList)
+        {
+
+            <table border="1" width="100%">
+                <tr>
+                    <th width="300px" colspan="2" , align="left">@i.EqName</th>
+                </tr>
+            </table>
+            <table border="1" width="100%">
+                @if (ViewBag.LogSheetList != null)
+                {
+                    foreach (PermitSystem.Models.LogSheet j in ViewBag.LogSheetList)
+                    {
+                        if (i.EqId == j.EqId)
+                        {
+                            <tr>
+                                <td width="300px" colspan="2" align="left">@j.LogItem_Name</td>
+                                <td width="100px" align="center">@j.UnitName</td>
+                                <td width="100px">@j.Range</td>
+                                <td width="300px" colspan="2">@j.Val</td>
+                            </tr>
+                        }
+
+                    }
+                }
+
+            </table>
+        }
+    }
+
+
+
+
+
+
+    @*<table border="1" width="100%">
+            <tr>
+                <th width="300px" colspan="2" , align="left">
+                    GBC UPS Reading During Schedule ECB Emergency Lighting Test
+                </th>
+            </tr>
+        </table>
+        <table border="1" width="100%">
+            <tr>
+                <td width="300px" colspan="2" align="left">
+                    Output Power ( UPS 1 / 2 / Stabilizer)
+                </td>
+                <td width="100px" align="center">KW</td>
+                <td width="100px"></td>
+                <td width="300px" colspan="2"></td>
+            </tr>
+            <tr>
+                <td width="300px" colspan="2" align="left">
+                    Output Current (UPS 1 / 2 / Stabilizer)
+                </td>
+                <td width="100px" align="center">Amps</td>
+                <td width="100px"></td>
+                <td width="300px" colspan="2"></td>
+            </tr>
+            <tr>
+                <td width="300px" colspan="2" align="left">
+                    Output Power ( UPS 1 / 2 / Stabilizer)
+                </td>
+                <td width="100px" align="center">Volts</td>
+                <td width="100px"></td>
+                <td width="300px" colspan="2"></td>
+            </tr>
+        </table>*@
+    <table border="1" width="100%">
+        <tr>
+            <th width="300px" colspan="2" , align="left">.</th>
+        </tr>
+    </table>
+    <table border="1" width="100%">
+        <tr>
+            <th width="300px" colspan="2" , align="left">Comments :</th>
+        </tr>
+    </table>
+    <table border="1" width="100%">
+        <tr>
+            <td width="300px" colspan="2" , align="left">Name: @Model.UserId</td>
+        </tr>
+    </table>
+
+    <table border="1" width="100%">
+        <tr>
+            <td width="300px" colspan="2" , align="left">Designation: @Model.DepartmentName</td>
+        </tr>
+    </table>
+    <table border="1" width="100%">
+        <tr>
+            <td width="300px" colspan="2" , align="left">Signature:</td>
+        </tr>
+    </table>
+    <table border="1" width="100%">
+        <tr>
+            <td width="300px" colspan="2" , align="left">PSM Signature:</td>
+        </tr>
+    </table>
+</body>
+</html>

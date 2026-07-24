@@ -1,0 +1,961 @@
+﻿@model PermitSystem.Models.Notif
+@{
+    ViewBag.Title = "Apply";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["PTW"] = "class=" + "active";
+    TempData["Apply"] = "class=" + "active";
+}
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .pdetail {
+        font-weight: 800 !important;
+    }
+
+    .page-content textarea {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .eqis {
+        display: none;
+    }
+
+    .adis {
+        display: none;
+    }
+
+    .page-content .dFlex .form-group {
+        display: flex;
+    }
+
+        .page-content .dFlex .form-group .pdetail {
+            margin-right: 6px;
+        }
+
+    @@media (max-width: 768px) {
+        .page-content .dFlex .form-group .pdetail {
+            margin-right: 2px;
+        }
+    }
+</style>
+
+@*<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>*@
+<link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/select2/select2-madmin.css">
+@*<link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/bootstrap-select/bootstrap-select.min.css">
+    <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/multi-select/css/multi-select-madmin.css">*@
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="panel panel-green">
+                <div class="panel-heading">Notification Id: @Model.NotTypID</div>
+                <div class="panel-body pan">
+                    <form>
+                        <div class="form-body pal">
+                            <div class="row dFlex">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Notification Id :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.NotTypID</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Issued DateTime :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.DateTime</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Department :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.DepartmentName</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Area :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.EqCatName</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">System :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.SystemName</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Equiment Code :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.Eq_Code</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Equiment :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.EqName</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Priority :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.Priority</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Type Of Notification :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.TypeOfNot</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Explanation :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.Explanation</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+
+                            </div>
+                            @*<div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="pdetail">Explanation :</label>
+                                            <div class="input-icon">
+                                                <p>@Model.Reason</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>*@
+                            <div class="row dFlex">
+                                @if (Model.UserId != "" && Model.UserId != null)
+                                {
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="pdetail">Assign To :</label>
+                                            <div class="input-icon">
+                                                <p>
+                                                    @Model.UserId
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Work Status :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.WorkStatus</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Accepted By:</label>
+                                        <div class="input-icon">
+                                            <p>@Model.IssuedBy</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Raised By:</label>
+                                        <div class="input-icon">
+                                            <p>@Model.RaisedBy</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @if (ViewBag.Imglists != null)
+                            {
+                                <div class="row dFlex">
+                                    <div class="col-md-12">
+                                        <span id="myimgprev"></span>
+
+                                        @if (ViewBag.Imglists != null)
+                                        {
+                                            foreach (PermitSystem.Models.Notif img in ViewBag.Imglists)
+                                            {
+                                                <div class="col-md-2" style="display: inline-block;border: 1px solid #CAC6C6;padding:0; ">
+                                                    <img src="@img.Image.Replace("~", "")" style="width:100%;" />
+                                                </div>
+
+                                            }
+                                        }
+
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                if (Model.VideoUrl != null && Model.VideoUrl != "")
+                                {
+                                    if (File.Exists(Server.MapPath(Model.VideoUrl)))
+                                    {
+                                        <div class="row dFlex">
+                                            <div class="col-md-12">
+                                                <video src="@Model.VideoUrl" autoplay controls style="width:50%"></video>
+                                            </div>
+                                        </div>
+                                    }
+
+                                }
+
+                            }
+                            <hr />
+
+
+                        </div>
+                    </form>
+
+
+
+                </div>
+            </div>
+
+            <div class="panel panel-green">
+                <div class="panel-heading">Apply For Work Permit</div>
+                <div class="panel-body pan">
+                    @using (Html.BeginForm("Apply", "WorkPermit", FormMethod.Post, new { @class = "", enctype = "multipart/form-data", @id = "NotificationReview" }))
+                    {
+                    <div class="form-body pal">
+                        @Html.HiddenFor(model => model.WId)
+                        @Html.HiddenFor(model => model.Not_Id)
+                        <div class="row">
+                            <div class='col-md-6'>
+                                <div class="form-group">
+                                    <label>From Datetime</label>
+                                    <div class='input-group date' id='datetimepicker6'>
+                                        @Html.TextBoxFor(model => model.FromDateTime, new { @class = "form-control", @required = "required", @placeholder = "From DateTime" })
+                                        <span class="input-group-addon">
+                                            <span class="glyphicon glyphicon-calendar"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class='col-md-6'>
+                                <div class="form-group">
+                                    <label>To Datetime</label>
+                                    <div class='input-group date' id='datetimepicker7'>
+                                        @Html.TextBoxFor(model => model.ToDateTime, new { @class = "form-control", @required = "required", @placeholder = "To DateTime" })
+                                        <span class="input-group-addon">
+                                            <span class="glyphicon glyphicon-calendar"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Permit Type</label>
+                                    <div class="input-icon">
+                                        @*<i class="fa fa-adjust"></i>*@
+                                        @Html.DropDownListFor(model => model.PermitType,
+                         new List<SelectListItem>
+                         {
+                                        //new SelectListItem {Text = "Permit Type", Value = ""},
+                                        new SelectListItem {Text = "Isolation", Value = "Isolation"},
+                                        new SelectListItem {Text = "Limited work permit", Value = "Limited work permit"}
+                                        //new SelectListItem {Text = "Isolation by PTW holder", Value = "Isolation by PTW holder"},
+                                        // new SelectListItem {Text = "General", Value = "General"}
+
+                         }
+                         , new { @class = "form-control", @required = "true" }
+                         )
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        @if (ViewBag.EqIsolationlist != null)
+                        {
+                            <hr class="eqis" />
+                            <div class="row eqis">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label style="font-weight:800">Equiment-Isolation List</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal" data-whatever="mdo">Add more isolation</button>
+                                        @*  <button type="button" class="btn btn-primary" onclick="add()">Add more isolation</button>*@
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="ss">
+                                @foreach (PermitSystem.Models.EqIsolation i in ViewBag.EqIsolationlist)
+                                {
+                                    if (@i.ISEqName != null && @i.ISEqName != "")
+                                    {
+                                        <div class="row eqis">
+
+                                            <div class="col-md-6">
+                                                <div class="form-check">
+                                                    <input class="form-check-input is_check" type="checkbox" value="@i.ISId" id="flexCheckDefault_@i.ISId" onclick="checkk(@i.ISId)">
+                                                    <label class="form-check-label" for="flexCheckDefault_@i.ISId">
+                                                        @i.ISEqName
+                                                    </label>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <div class="input-icon">
+                                                        @*<i class="fa fa-adjust"></i>*@
+                                                        <select class="form-control s_@i.ISId" aria-label="Default select example" name="Status" disabled>
+                                                            <option>Status</option>
+
+                                                            <option value="Open" @(i.EqActivity == "Open" ? "selected" : "")>Open</option>
+                                                            <option value="Close" @(i.EqActivity == "Close" ? "selected" : "")>Close</option>
+                                                            <option value="On" @(i.EqActivity == "On" ? "selected" : "")>On</option>
+                                                            <option value="Off" @(i.EqActivity == "Off" ? "selected" : "")>Off</option>
+                                                            <option value="Racked In" @(i.EqActivity == "Racked In" ? "selected" : "")>Racked In</option>
+                                                            <option value="Racked Out" @(i.EqActivity == "Racked Out" ? "selected" : "")>Racked Out</option>
+                                                            <option value="Auto" @(i.EqActivity == "Auto" ? "selected" : "")>Auto</option>
+                                                            <option value="Manual" @(i.EqActivity == "Manual" ? "selected" : "")>Manual</option>
+                                                            <option value="Remote" @(i.EqActivity == "Remote" ? "selected" : "")>Remote</option>
+                                                            <option value="Local" @(i.EqActivity == "Local" ? "selected" : "")>Local</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <div class="input-icon">
+                                                        <select class="form-control s_@i.ISId" aria-label="Default select example" name="QrStatus" disabled>
+                                                            <option value="QR NOT REQURED">QR NOT REQURED</option>
+                                                            <option value="QR REQUIRED">QR REQUIRED</option>
+                                                            
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    }
+
+                                }
+
+                                <input type="hidden" name="ISId" id="ISId" />
+                            </div>
+
+                            <hr class="eqis" />
+                        }
+                        @*---------------------limited work permit start----------------*@
+                        @if (ViewBag.EqIsolationlist != null)
+                        {
+                            <hr class="eqis1" />
+                            <div class="row eqis1">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label style="font-weight:800">Limited work permit List</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal1" data-whatever="mdo">Add more work permit</button>
+                                        @*  <button type="button" class="btn btn-primary" onclick="add()">Add more isolation</button>*@
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="ss1">
+                                @foreach (PermitSystem.Models.EqIsolation i in ViewBag.EqIsolationlist)
+                                {
+                                    if (@i.ISEqName != null && @i.ISEqName != "")
+                                    {
+                                        <div class="row eqis1">
+
+                                            <div class="col-md-6">
+                                                <div class="form-check">
+                                                    <input class="form-check-input is_check1" type="checkbox" value="@i.ISId" id="flexCheckDefault1_@i.ISId" onclick="checkk1(@i.ISId)">
+                                                    <label class="form-check-label" for="flexCheckDefault1_@i.ISId">
+                                                        @i.ISEqName
+                                                    </label>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <div class="input-icon">
+                                                        @*<i class="fa fa-adjust"></i>*@
+                                                        <select class="form-control s1_@i.ISId" aria-label="Default select example" name="Status" disabled>
+                                                            <option>Status</option>
+
+                                                            <option value="Open" @(i.EqActivity == "Open" ? "selected" : "")>Open</option>
+                                                            <option value="Close" @(i.EqActivity == "Close" ? "selected" : "")>Close</option>
+                                                            <option value="On" @(i.EqActivity == "On" ? "selected" : "")>On</option>
+                                                            <option value="Off" @(i.EqActivity == "Off" ? "selected" : "")>Off</option>
+                                                            <option value="Racked In" @(i.EqActivity == "Racked In" ? "selected" : "")>Racked In</option>
+                                                            <option value="Racked Out" @(i.EqActivity == "Racked Out" ? "selected" : "")>Racked Out</option>
+                                                            <option value="Auto" @(i.EqActivity == "Auto" ? "selected" : "")>Auto</option>
+                                                            <option value="Manual" @(i.EqActivity == "Manual" ? "selected" : "")>Manual</option>
+                                                            <option value="Remote" @(i.EqActivity == "Remote" ? "selected" : "")>Remote</option>
+                                                            <option value="Local" @(i.EqActivity == "Local" ? "selected" : "")>Local</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <div class="input-icon">
+                                                        <select class="form-control s_@i.ISId" aria-label="Default select example" name="QrStatus" disabled>
+                                                            <option value="QR REQUIRED">QR REQUIRED</option>
+                                                            <option value="QR NOT REQURED">QR NOT REQURED</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    }
+
+                                }
+
+                                <input type="hidden" name="ISId" id="ISId1" />
+                            </div>
+
+                            <hr class="eqis1" />
+                        }
+
+                        @*-------------------------------limited work permit end---------------*@
+
+                        @*---------------------------first model part start--------------------------*@
+
+
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label">Select Safety Precaution List<span class="require">*</span></label>
+                                    <div class="input-icon right">
+
+                                        @Html.DropDownListFor(model => model.EquipmentPrecaution, ViewBag.EquipmentPrecautionlist as MultiSelectList, new { @multiple = "multiple", @class = "select2-multi-value form-control", @required = "required", @id = "mySelect2" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label">Select Maintenance Task List<span class="require">*</span></label>
+                                    <div class="input-icon right">
+
+                                        @Html.DropDownListFor(model => model.MaintancePrecaution, ViewBag.MaintancePrecautionlist as MultiSelectList, new { @multiple = "multiple", @class = "select2-multi-value form-control", @required = "required", @id = "mySelect21" })
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        @*--------------------------first model part end----------------------------------*@
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="Ad" id="flexCheckDefaultAdd" onclick="addpermit()">
+                                    <label class="form-check-label" for="flexCheckDefault" style="font-weight:800;">
+                                        Additional Permit
+                                    </label>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="row adis">
+                            <div class='col-md-6'>
+                                <div class="form-group">
+                                    <label>From Datetime</label>
+                                    <div class='input-group date' id='datetimepicker4'>
+                                        @Html.TextBoxFor(model => model.ADFromDateTime, new { @class = "form-control", @placeholder = "From DateTime", @id = "req1" })
+                                        <span class="input-group-addon">
+                                            <span class="glyphicon glyphicon-calendar"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class='col-md-6'>
+                                <div class="form-group">
+                                    <label>To Datetime</label>
+                                    <div class='input-group date' id='datetimepicker5'>
+                                        @Html.TextBoxFor(model => model.ADToDateTime, new { @class = "form-control", @placeholder = "To DateTime", @id = "req2" })
+                                        <span class="input-group-addon">
+                                            <span class="glyphicon glyphicon-calendar"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row adis">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Sanction Authority</label>
+                                    <div class="input-icon">
+                                        @*<i class="fa fa-adjust"></i>*@
+                                        @Html.DropDownListFor(model => model.SanctionAuthorityA,
+                         new List<SelectListItem>
+                         {
+                                        new SelectListItem {Text = "Sanction Authority", Value = ""},
+                                        //new SelectListItem {Text = "OSI", Value = "OSI"},
+                                        new SelectListItem {Text = "Safety Dept", Value = "Safety"},
+
+                         }
+                         , new { @class = "form-control" }
+                         )
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row adis">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input ads_Checkbox" type="checkbox" value="Confined Space" id="flexCheckDefault_ ConfinedSpace" onclick="adcheck()">
+                                    <label class="form-check-label" for="flexCheckDefault_ConfinedSpace">
+                                        Confined Space
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row adis">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input ads_Checkbox" type="checkbox" value="Height Work" id="flexCheckDefault_ HeightWork" onclick="adcheck()">
+                                    <label class="form-check-label" for="flexCheckDefault_ConfinedSpace">
+                                        Height Work
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row adis">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input ads_Checkbox" type="checkbox" value="Hot Work" id="flexCheckDefault_ Hot Work" onclick="adcheck()">
+                                    <label class="form-check-label" for="flexCheckDefault_ConfinedSpace">
+                                        Hot Work
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row adis">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input ads_Checkbox" type="checkbox" value="Lifting Work" id="flexCheckDefault_ Lifting Work" onclick="adcheck()">
+                                    <label class="form-check-label" for="flexCheckDefault_ConfinedSpace">
+                                        Lifting Work
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+						 <div class="row adis">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input ads_Checkbox" type="checkbox" value="Fire Impairment" id="flexCheckDefault_ Fire Impairment" onclick="adcheck()">
+                                    <label class="form-check-label" for="flexCheckDefault_ConfinedSpace">
+                                        Fire Impairment
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" name="ADWorkName" id="ADWorkName" />
+                        @*<div class="col-md-12">
+            <div class="form-group">
+                <label class="control-label">Select Point<span class="require">*</span></label>
+                <div class="input-icon right">
+
+                    @Html.DropDownListFor(model => model.EquipmentPrecaution, ViewBag.EquipmentPrecautionlist as MultiSelectList, new { @multiple = "multiple", @class = "select2-multi-value form-control", @required = "required", @id = "main_Assign_To" })
+
+                </div>
+            </div>
+        </div>*@
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    }
+
+                </div>
+            </div>
+
+
+
+
+        </div>
+        <div class="col-lg-4">
+            @try
+            {
+                Html.RenderAction("MyPartialViewAction", "Home", new { id = @Model.Not_Id });
+            }
+            catch (Exception ex)
+            {
+                <div>Error: @ex.Message</div>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel" style="font-weight:800">Equiment-wise Isolation</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="/Equiment/Isolation" method="post" id="isolation">
+                    <div class="form-group">
+                        <label for="recipient-name" class="col-form-label" style="font-weight:700">Isolation:</label>
+                        @Html.HiddenFor(model => model.EqId)
+                        @Html.TextBoxFor(model => model.ISEqName, new { @class = "form-control", @required = "required", @placeholder = "Isolation" })
+                    </div>
+                    <div class="form-group">
+                        <label for="message-text" class="col-form-label" style="font-weight:700">Isolation Activity(default):</label>
+                        @Html.DropDownListFor(model => model.EqActivity,
+                                           new List<SelectListItem>
+                                           {
+                                               new SelectListItem {Text = "Open", Value = "Open"},
+                                               new SelectListItem {Text = "Close", Value = "Close"},
+                                               new SelectListItem {Text = "On", Value = "On"},
+                                               new SelectListItem {Text = "Off", Value = "Off"},
+                                               new SelectListItem {Text = "Racked In", Value = "Racked In"},
+                                               new SelectListItem {Text = "Racked Out", Value = "Racked Out"},
+                                               new SelectListItem {Text = "Auto", Value = "Auto"},
+                                               new SelectListItem {Text = "Manual", Value = "Manual"},
+                                               new SelectListItem {Text = "Remote", Value = "Remote"},
+                                               new SelectListItem {Text = "Local", Value = "Local"},
+                                           }
+                                           , new { @class = "form-control", @required = "true" }
+                                           )
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn btn-primary" onclick="add()">Save</button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@*-----------test-----------------------*@
+<div class="modal fade" id="exampleModal1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel" style="font-weight:800">Limited work permit</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="/Equiment/Isolation1" method="post" id="isolation">
+                    <div class="form-group">
+                        <label for="recipient-name" class="col-form-label" style="font-weight:700">Limited work permit:</label>
+                        @Html.HiddenFor(model => model.EqId)
+                        @Html.TextBoxFor(model => model.ISEqName, new { @class = "form-control", @required = "required", @placeholder = "Limited work permit" })
+                    </div>
+                    <div class="form-group">
+                        <label for="message-text" class="col-form-label" style="font-weight:700">Limited work permit Activity(default):</label>
+                        @Html.DropDownListFor(model => model.EqActivity,
+                                           new List<SelectListItem>
+                                           {
+                                               new SelectListItem {Text = "Open", Value = "Open"},
+                                               new SelectListItem {Text = "Close", Value = "Close"},
+                                               new SelectListItem {Text = "On", Value = "On"},
+                                               new SelectListItem {Text = "Off", Value = "Off"},
+                                               new SelectListItem {Text = "Racked In", Value = "Racked In"},
+                                               new SelectListItem {Text = "Racked Out", Value = "Racked Out"},
+                                               new SelectListItem {Text = "Auto", Value = "Auto"},
+                                               new SelectListItem {Text = "Manual", Value = "Manual"},
+                                               new SelectListItem {Text = "Remote", Value = "Remote"},
+                                               new SelectListItem {Text = "Local", Value = "Local"},
+                                           }
+                                           , new { @class = "form-control", @required = "true" }
+                                           )
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn btn-primary" onclick="add1()">Save</button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="/admin_assets/js/main.js"></script>
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+
+@section scripts{
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $('#ADFromDateTime').prop("required", false);
+        $('#ADToDateTime').prop("required", false);
+        $('#SanctionAuthorityA').prop("required", false);
+        if ($("#flexCheckDefaultAdd").prop('checked') == false) {
+            $('.adis').hide();
+        }
+        $('#PermitType').change(function () {
+            debugger
+            var a = $(this).val();
+            if (a == "Isolation" || a == "Isolation by PTW holder") {
+                $('.eqis').show();
+                $('.eqis1').hide();
+            }
+            else {
+                //$('.eqis1').show();
+                $('.eqis').hide();
+            }
+        });
+        function checkk(id) {
+
+            if ($("#flexCheckDefault_" + id).prop('checked') == true) {
+                $(".i_" + id).attr("readonly", false);
+                $(".s_" + id).attr("disabled", false);
+            }
+            else {
+                $(".i_" + id).val("");
+                $(".s_" + id).attr("disabled", true);
+                $(".s_" + id).val("Status");
+            }
+            var i = 0;
+            var arr = [];
+            $('.is_check:checked').each(function () {
+                arr[i++] = $(this).val();
+            });
+
+            $('#ISId').val(arr);
+        }
+
+        function adcheck() {
+            var i = 0;
+            var arr = [];
+            $('.ads_Checkbox:checked').each(function () {
+                arr[i++] = $(this).val();
+            });
+
+            $('#ADWorkName').val(arr);
+        }
+        function addpermit() {
+            if ($("#flexCheckDefaultAdd").prop('checked') == true) {
+                $('.adis').show();
+
+                $('#ADFromDateTime').prop("required", true);
+                $('#ADToDateTime').prop("required", true);
+                $('#SanctionAuthorityA').prop("required", true);
+            }
+            else {
+                $('.adis').hide();
+                $('#ADFromDateTime').prop("required", false);
+                $('#ADToDateTime').prop("required", false);
+                $('#SanctionAuthorityA').prop("required", false);
+
+            }
+        }
+
+    </script>
+    <script type="text/javascript">
+
+        $(function () {
+            $('#datetimepicker6').datetimepicker();
+            $('#datetimepicker7').datetimepicker({
+                useCurrent: false //Important! See issue #1075
+            });
+            $('#datetimepicker6').on('dp.change', function (e) {
+                $('#datetimepicker7').data("DateTimePicker").minDate(e.date);
+            });
+            $("#datetimepicker7").on("dp.change", function (e) {
+                $('#datetimepicker6').data("DateTimePicker").maxDate(e.date);
+            });
+        });
+        $(function () {
+            $('#datetimepicker4').datetimepicker();
+            $('#datetimepicker5').datetimepicker({
+                useCurrent: false //Important! See issue #1075
+            });
+            $('#datetimepicker4').on('dp.change', function (e) {
+                $('#datetimepicker5').data("DateTimePicker").minDate(e.date);
+            });
+            $("#datetimepicker4").on("dp.change", function (e) {
+                $('#datetimepicker5').data("DateTimePicker").maxDate(e.date);
+            });
+        });
+        //$(document).ready(function () {
+        //    $('#datetimepicker5').datepicker({
+        //        format: 'mm/dd/yyyy',
+        //        autoclose: true,
+        //        startDate: new Date() // Restrict to today and future dates
+        //    });
+        //});
+
+        function add() {
+            // alert();
+            var EqId = $('#EqId').val();
+            var ISEqName = $('#ISEqName').val();
+            var EqActivity = $('#EqActivity').val();
+            var Open = (EqActivity == "Open") ? "Selected" : "";
+            var Close = (EqActivity == "Close") ? "Selected" : "";
+            var On = (EqActivity == "On") ? "Selected" : "";
+            var Off = (EqActivity == "Off") ? "Selected" : "";
+            var RackedIn = (EqActivity == "Racked In") ? "Selected" : "";
+            var RackedOut = (EqActivity == "Racked Out") ? "Selected" : "";
+            var Auto = (EqActivity == "Auto") ? "Selected" : "";
+            var Manual = (EqActivity == "Manual") ? "Selected" : "";
+            var Remote = (EqActivity == "Remote") ? "Selected" : "";
+            var Local = (EqActivity == "Local") ? "Selected" : "";
+            // alert(ISEqName);
+            if (ISEqName == "") {
+                alert("Isolation Required");
+            }
+            else {
+                $.getJSON("/Equiment/ApplyIsolation?EqId=" + EqId + "&ISEqName=" + ISEqName + "&EqActivity=" + EqActivity, function (data) {
+                    if (data != null && data != "") {
+                        /**/
+                        $('#ss').prepend($('<div class="eqis row"style=display:block><div class=col-md-6><div class=form-check><input class="form-check-input is_check"id=flexCheckDefault_' + data + ' onclick=checkk(' + data + ') type=checkbox value=' + data + '> <label class=form-check-label for=flexCheckDefault_' + data + '>' + ISEqName + '</label></div></div><div class=col-md-3><div class=form-group><div class=input-icon><i class="fa fa-adjust"></i> <select aria-label="Default select example"class="form-control s_' + data + '"data-original-title=""disabled name=Status><option>Status<option value="Open" ' + Open + '>Open<option value="Close" ' + Close + '>Close<option value="On" ' + On + '>On<option value="Off" ' + Off + '>Off<option value="Racked In" ' + RackedIn + '>Racked In<option value="Racked Out" ' + RackedOut + '>Racked Out<option value="Auto" ' + Auto + '>Auto<option value="Manual" ' + Manual + '>Manual<option value="Remote" ' + Remote + '>Remote<option value="Local" ' + Local + '>Local</select></div></div></div><div class="col-md-3"><div class="form-group">  <div class="input-icon"><select class="form-control s_' + data + '" aria-label="Default select example" name="QrStatus" disabled><option value="QR NOT REQURED">QR NOT REQURED</option><option value="QR REQUIRED" >QR REQUIRED</option> </select> </div> </div> </div></div>'));
+                        /**/
+                        $('#exampleModal').modal('hide');
+                    }
+                });
+            }
+
+        }
+
+    </script>
+
+}
+
+
+<script>
+    $(document).ready(function () {
+
+        var assignMemb = $("#mySelect2 :selected").map(function () {
+            return $(this).text();
+        }).get().join(',');
+
+
+
+        $('#hx_assignTo').html(assignMemb);
+        var assignMemb1 = $("#mySelect21 :selected").map(function () {
+            return $(this).text();
+        }).get().join(',');
+
+
+
+        $('#hx_assignTo1').html(assignMemb1);
+
+    });
+</script>
+
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#mySelect2').select2({
+            placeholder: "Select options",
+            allowClear: true,
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#mySelect21').select2({
+            placeholder: "Select options",
+            allowClear: true,
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        debugger
+        var a = $("#PermitType").val();
+        if (a == "Isolation" || a == "Isolation by PTW holder") {
+            $('.eqis').show();
+            $('.eqis1').hide();
+        }
+        else {
+            //$('.eqis1').show();
+            //$('.eqis').hide();
+        }
+      
+
+    });
+</script>
+
+
+
+

@@ -1,0 +1,1938 @@
+﻿@using Newtonsoft.Json
+@using PermitSystem.Models
+@using System.Data
+
+@{
+    HttpCookie logincookiePermit = Request.Cookies["PermitSystem"];
+    try
+    {
+
+        if (logincookiePermit != null)
+        {
+            DataLayer dl = new DataLayer();
+            DataSet ds = new DataSet();
+            List<PushNotif> PushNotiflist1 = new List<PushNotif>();
+            Property p = new Property();
+            p.OnTable = "Fetch_PushNotifList";
+            p.Condition1 = logincookiePermit["Id"].ToString();
+
+            ds = dl.FetchMaster_MG(p);
+
+            if (ds != null)
+            {
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+
+                    foreach (DataRow item in ds.Tables[0].Rows)
+                    {
+                        PushNotif i = new PushNotif()
+                        {
+                            Push_Id = item["Push_Id"].ToString(),
+                            Msg = item["Msg"].ToString(),
+                            Title = item["Title"].ToString(),
+                            OnDate = item["OnDate"].ToString(),
+                            OnTime = item["OnTime"].ToString(),
+                            RedirectTo = item["RedirectTo"].ToString(),
+                            IsSeen = item["IsSeen"].ToString(),
+                        };
+                        PushNotiflist1.Add(i);
+                    }
+                    ViewBag.PushNotiflist1 = PushNotiflist1;
+
+                }
+            }
+
+
+
+
+
+
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <title>Permit System | @Html.Raw(ViewBag.Title)</title>
+                <meta charset="utf-8">
+                <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <meta http-equiv="cache-control" content="no-cache">
+                <meta http-equiv="expires" content="Thu, 19 Nov 1900 08:52:00 GMT">
+
+                <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+
+                @*<link href="~/css/select2.min.css" rel="stylesheet" />*@
+                @*<link href="~/admin_assets/vendors/select2/select2.min.css" rel="stylesheet" />*@
+
+
+                @*<link type="text/css" rel="stylesheet" href="http://fonts.googleapis.com/css?family=Open+Sans:400italic,400,300,700">
+                    <link type="text/css" rel="stylesheet" href="http://fonts.googleapis.com/css?family=Oswald:400,700,300">*@
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/jquery-ui-1.10.4.custom/css/ui-lightness/jquery-ui-1.10.4.custom.min.css">
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/font-awesome/css/font-awesome.min.css">
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/bootstrap/css/bootstrap.min.css"><!--LOADING STYLESHEET FOR PAGE-->
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/intro.js/introjs.css">
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/calendar/zabuto_calendar.min.css">
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/sco.message/sco.message.css">
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/intro.js/introjs.css"><!--Loading style vendors-->
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/animate.css/animate.css">
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/jquery-pace/pace.css">
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/iCheck/skins/all.css">
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/jquery-notific8/jquery.notific8.min.css">
+                <link href="~/admin_assets/vendors/bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/bootstrap-daterangepicker/daterangepicker-bs3.css"><!--Loading style-->
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/css/themes/style1/orange-blue.css" class="default-style">
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/css/themes/style1/orange-blue.css" id="theme-change" class="style-change color-change">
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/css/style-responsive.css">
+
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/DataTables/media/css/jquery.dataTables.css">
+                <link type="text/css" rel="stylesheet" href="~/admin_assets/vendors/DataTables/media/css/dataTables.bootstrap.css">
+
+                @*<link href="/css/jquery.dropdown.css" rel="stylesheet" />*@
+
+
+                <link href="~/admin_assets/css/PopUp.css" rel="stylesheet" />
+                <link href="~/admin_assets/css/style-responsive.css" rel="stylesheet" />
+                @*<link href="~/admin_assets/vendors/jquery-ui.css" rel="stylesheet" />*@
+                <style>
+                    .form-control:focus {
+                        transition: all .2s ease-in-out;
+                    }
+
+                    .form-control:focus {
+                        border-left: 4px solid #0a819c;
+                        border-color: #0a819c !important;
+                        color: #0a819c !important;
+                    }
+
+                    /*  .table-responsive {
+                        overflow-x: hidden !important;
+                    }*/
+
+                    #emptyImage {
+                        width: 77px;
+                        margin: 0px auto;
+                        align-items: center;
+                        margin-left: 206px;
+                        background-color: rgb(248, 248, 248);
+                        padding: 6px;
+                        border-radius: 43px;
+                        border: 2px solid rgba(128, 128, 128, 0.27);
+                        margin-bottom: 6px;
+                    }
+
+                    .cartLoadignImage {
+                        width: 35px;
+                        margin: 0px auto;
+                        margin-left: 222px;
+                        margin-bottom: 6px;
+                    }
+                </style>
+            </head>
+            <body class="">
+                <div>
+                    <nav id="topbar" role="navigation" style="margin-bottom: 0; z-index: 2;" class="navbar navbar-default navbar-static-top">
+                        <div class="navbar-header">
+                            <button type="button" data-toggle="collapse" data-target=".sidebar-collapse" class="navbar-toggle">
+                                <span class="sr-only">Toggle navigation</span>
+                                <span class="icon-bar"></span><span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
+                            <a id="logo" href="/Home" class="navbar-brand" title="Core Mark India ERP">
+                                <span class="fa fa-rocket"></span>
+                                <span class="logo-text">Permit System</span>
+                                <span style="display: none" class="logo-text-icon"><b>ka</b></span>
+                            </a>
+                        </div>
+                        <div class="topbar-main">
+                            @*<form id="topbar-search" action="#" method="GET" class="hidden-xs"><div class="input-group"><input type="text" placeholder="Search..." class="form-control" /><span class="input-group-btn"><a href="javascript:;" class="btn submit"><i class="fa fa-search"></i></a></span></div></form>*@
+                            <a id="menu-toggle" href="#" class="hidden-xs"><i class="fa fa-bars"></i></a>
+                            <ul class="nav navbar navbar-top-links navbar-right mbn" style="margin-right: 0px">
+
+                                <li class="dropdown">
+                                    <a href="#" class="dropdown-toggle" id="notificationBell" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                                        <span class="glyphicon glyphicon-bell" aria-hidden="true" style="position: relative;">
+                                            <span class="badge">4</span>
+                                        </span> Notifications <span class="caret"></span>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-user pull-right">
+                                        <li class="dropdown-header">🔔Recents Notifications..!</li>
+                                        <li id="notificationList">
+
+                                            @if (ViewBag.PushNotiflist1 != null)
+                                            {
+
+                                                foreach (PermitSystem.Models.PushNotif ii in ViewBag.PushNotiflist1)
+                                                {
+                                                    <a style="cursor:pointer" onclick="seenNot('@ii.Push_Id', '@ii.RedirectTo');">
+                                                        <i class="fa fa-bell" aria-hidden="true" style="color:green"></i>
+                                                        @ii.Title
+                                                        <p> at <span class="text-success">@ii.OnDate @ii.OnTime</span></p>
+                                                    </a>
+                                                }
+                                            }
+
+
+
+
+                                        </li>
+                                        <li role="separator" class="divider"></li>
+                                        <li><a href="/push">View All Notifications</a></li>
+                                    </ul>
+                                    @*<div class="dropdown-menu dropdown-menu-lg dropdown-menu-right show" style="left: inherit; right: 0px;">
+                                <a href="#" class="dropdown-item">
+
+                                    <div class="media">
+                                        <img src="../dist/img/user1-128x128.jpg" alt="User Avatar" class="img-size-50 mr-3 img-circle">
+                                        <div class="media-body">
+                                            <h3 class="dropdown-item-title">
+                                                Brad Diesel
+                                                <span class="float-right text-sm text-danger"><i class="fas fa-star"></i></span>
+                                            </h3>
+                                            <p class="text-sm">Call me whenever you can...</p>
+                                            <p class="text-sm text-muted"><i class="far fa-clock mr-1"></i> 4 Hours Ago</p>
+                                        </div>
+                                    </div>
+
+                                </a>
+                                <div class="dropdown-divider"></div>
+
+                            </div>*@
+                                </li>
+
+                                <li class="dropdown topbar-user">
+                                    <a data-hover="dropdown" href="#" class="dropdown-toggle">
+                                        <img src="~/admin_assets/Admin.png" alt="" class="img-responsive img-circle" style="background-color: white;padding: 1px;" />
+                                        &nbsp;<span class="hidden-xs">
+                                            @logincookiePermit["Name"]  (@logincookiePermit["UType"]) --
+                                            @if (logincookiePermit["UType"] == "EMPLOYEE")
+                                            {
+                                                @logincookiePermit["DName"]
+                                            }
+                                        </span>
+                                        &nbsp;<span class="caret"></span>
+                                    </a>
+
+                                    <ul class="dropdown-menu dropdown-user pull-right">
+                                        <li>
+                                            <a href="javascript:void(0)"><i class="fa fa-user"></i>My Profile</a>
+                                        </li>
+                                        <li>
+                                            <a onclick="showPopup()"><i class="fa fa-user"></i>Help</a>
+                                        </li>
+                                        @*<li><a href="page-calendar.html"><i class="fa fa-calendar"></i>My Calendar</a></li>*@
+                                        <li class="divider"></li>
+                                        <li><a href="#"><i class="fa fa-lock"></i>Lock Screen</a></li>
+                                        <li>
+                                            <a href="/AdminLogin/LogOut"><i class="fa fa-key"></i>Log Out</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+
+                        </div>
+                    </nav><!--BEGIN MODAL CONFIG PORTLET-->
+                    <div id="modal-config" class="modal fade">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" data-dismiss="modal" aria-hidden="True" class="close">&times;</button>
+                                    <h4 class="modal-title">Modal title</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eleifend et nisl eget porta. Curabitur elementum sem molestie nisl varius, eget tempus odio molestie. Nunc vehicula sem arcu, eu pulvinar neque cursus ac. Aliquam ultricies lobortis magna et aliquam. Vestibulum egestas eu urna sed ultricies. Nullam pulvinar dolor vitae quam dictum condimentum. Integer a sodales elit, eu pulvinar leo. Nunc nec aliquam nisi, a mollis neque. Ut vel felis quis tellus hendrerit placerat. Vivamus vel nisl non magna feugiat dignissim sed ut nibh. Nulla elementum, est a pretium hendrerit, arcu risus luctus augue, mattis aliquet orci ligula eget massa. Sed ut ultricies felis.</p>
+                                </div><div class="modal-footer"><button type="button" data-dismiss="modal" class="btn btn-default">Close</button><button type="button" class="btn btn-primary">Save changes</button></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--END MODAL CONFIG PORTLET-->
+                </div><!--END TOPBAR--><div id="wrapper">
+                    <!--BEGIN SIDEBAR MENU-->
+                    <nav id="sidebar" role="navigation" class="navbar-default navbar-static-side">
+                        <div class="sidebar-collapse menu-scroll">
+                            <ul id="side-menu" class="nav">
+                                <li class="user-panel">
+                                    @*<div class="thumb">
+                 <img src="../../../s3.amazonaws.com/uifaces/faces/twitter/kolage/128.jpg" alt="" class="img-circle" />
+            </div>*@
+                                    <div class="info">
+                                        <ul class="list-inline list-unstyled">
+                                            <li>
+                                                <a href="javascript:void(0)" data-hover="tooltip" title="Profile">
+                                                    <i class="fa fa-user"></i>
+                                                </a>
+                                            </li>
+                                            @*<li>
+                        <a href="javascript:void(0)" data-hover="tooltip" title="Setting" data-toggle="modal" data-target="#modal-config">
+                            <i class="fa fa-cog"></i>
+                        </a>
+                    </li>*@
+                                            <li>
+                                                <a href="/AdminLogin/LogOut" data-hover="tooltip" title="Logout">
+                                                    <i class="fa fa-sign-out"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </li>
+
+                                <li>
+                                    <a href="/">
+                                        <i class="fa fa-tachometer fa-fw"></i><span class="menu-title">Dashboard</span>
+                                    </a>
+                                </li>
+                                @if (logincookiePermit["UType"] == "SUPERADMIN")
+                                {
+                                    <li @TempData["Shift"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Manage Shift</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["ShiftMaster"]>
+                                                <a href="/Home/ShiftMaster">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Shift Master</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["Employee"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Employee</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["Department"]>
+                                                <a href="/Home/Department">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Add Department</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["Designation"]>
+                                                <a href="/Home/Designation">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Add Designation</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["AddEmployee"]>
+                                                <a href="/Home/Employee">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Add Employee</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["AreaInCharge"]>
+                                                <a href="/Home/AreaInCharge">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Add Area In-Charge</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["UnderInCharge"]>
+                                                <a href="/Home/UnderInCharge">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Add Under In-Charge</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["EmpShiftManage"]>
+                                                <a href="/Home/EmpShiftManage">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Set Employee Shift</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["UserLogMaster"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">User Log In/Out</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["UserLog"]>
+                                                <a href="/Home/UserLog">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Log List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["EquimentMaster"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Equiments</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["Category"]>
+                                                <a href="/Equiment/Category">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Area Name</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            @*<li @TempData["Model"]>
+            <a href="/Equiment/Model">
+                <i class="fa fa-angle-right" style="color:#fff"></i>
+                <span class="menu-title">Model</span>
+                <span class=""></span>
+            </a>
+        </li>
+        <li @TempData["Make"]>
+            <a href="/Equiment/Make">
+                <i class="fa fa-angle-right" style="color:#fff"></i>
+                <span class="menu-title">Make</span>
+                <span class=""></span>
+            </a>
+        </li>*@
+                                            <li @TempData["Unit"]>
+                                                <a href="/Equiment/Unit">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Unit</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["SystemMaster"]>
+                                                <a href="/Equiment/SystemMaster">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">System Master</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["EquimentMasters"]>
+                                                <a href="/Equiment/EquimentMaster">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Equiment Master</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["Isolation"]>
+                                                <a href="/Equiment/Isolation">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Isolation</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["EquipmentPrecaution"]>
+                                                <a href="/Equiment/EquipmentPrecautionList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Precaution List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["MaintenanceTask"]>
+                                                <a href="/Equiment/MaintenanceTaskList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Maintenance Task List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["Notification"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Defects</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["RaiseNotification"]>
+                                                <a href="/Notification/RaiseNotification">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Raise Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["NotificationReview"]>
+                                                <a href="/Notification/NotificationReview">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Review Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["ChangeDepartment"]>
+                                                <a href="/Notification/ChangeDepartment">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Edit Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["PendingNotification"]>
+                                                <a href="/Notification/PendingNotification">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Pending Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["CancelledDefects"]>
+                                                <a href="/Notification/DefectCancelList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Cancelled Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PMSchedule"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PM Schedule</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["RaiseNotification"]>
+                                                <a href="/PreventiveMaintenance/RaiseNotification">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Create Defect for PM</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["DefectSchedule"]>
+                                                <a href="/PreventiveMaintenance/DefectSchedule">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">PM Schedule</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["DefectScheduleList"]>
+                                                <a href="/PreventiveMaintenance/DefectScheduleList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Schedule List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTW"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Request</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["WorkPermit"]>
+                                                <a href="/WorkPermit/Apply">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Apply Work Permit Request</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["GeneratePermit"]>
+                                                <a href="/WorkPermit/WorkOrder">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit On-Roll</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["PermitClearance"]>
+                                                <a href="/WorkPermit/PermitClearance">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit Executed List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                            <li @TempData["MaintenanceClearance"]>
+                                                <a href="/WorkPermit/MaintenanceClearance">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Maintenance Clearance</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTWIssued"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Issued</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+
+
+                                            <li @TempData["PermitIssued"]>
+                                                <a href="/WorkPermit/PermitIssued">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit Issued List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["ReturnTrial"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Revision</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["DateExtension"]>
+                                                <a href="/ReturnTrial/DateExtension" title="ESC : Extension/Surrender/Cancelletion">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">ESC List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["TrialOkList"]>
+                                                <a href="/ReturnTrial/TrialOkList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Trial Ok List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["TrialNotOkList"]>
+                                                <a href="/ReturnTrial/TrialNotOkList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Trial Failure List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["SurrenderTrialAccepted"]>
+                                                <a href="/ReturnTrial/SurrenderTrialAccepted">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Surrender Trial Accepted</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["ConfirmedCancel"]>
+                                                <a href="/ReturnTrial/ConfirmedCancel">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Confirmed Cancellation</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTWWorkFlow"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Work Flow</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["WorkFlow"]>
+                                                <a href="/PTWWorkFlow/Index">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Flow Log</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTWArchive"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Archive</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["PTWcancellationlist"]>
+                                                <a href="/PTWTimeline/PTWcancellationlist">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">PTW Cancellation List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["LogSheet"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Log Sheet</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["LogItem"]>
+                                                <a href="/LogSheet/LogItem">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Log Sheet Item</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["LogEquipmentItemMapping"]>
+                                                <a href="/LogSheet/LogEquipmentItemMapping">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Log Equipment Item Mapping</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["LogTemplate"]>
+                                                <a href="/LogSheet/LogTemplate">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Log Template</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["JobCreationSetting"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">New Job creation</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["JobCreation"]>
+                                                <a href="/JobCreation/Index">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Job Creation</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["Resources"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">O&M Resources</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["ResourcesMaster"]>
+                                                <a href="/Resources/">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Equiment List Search</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["TrippingBypass"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Tripping and Bypass</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["TrippingandBypass"]>
+                                                <a href="/TrippingBypass/">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Tripping Bypass</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["Employee Leave"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Employee Leave Section</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["SetHodForLeaveSanction"]>
+                                                <a href="/EmployeeLeave/Index">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Set/Edit HOD(s) For Leave Sanction</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+
+                                }
+                                @if (logincookiePermit["UType"] == "OFE")
+                                {
+                                    <li @TempData["Attendance"]>
+                                        <a href="/Attendance/Index">
+                                            <i class="fa fa-angle-right" style="color:#fff"></i>
+                                            <span class="menu-title">Sign In/Out</span>
+                                            <span class=""></span>
+                                        </a>
+
+                                    </li>
+                                    <li @TempData["Notification"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Defects</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["RaiseNotification"]>
+                                                <a href="/Notification/RaiseNotification">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Raise Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["NotificationReview"]>
+                                                <a href="/Notification/NotificationReview">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Review Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["ChangeDepartment"]>
+                                                <a href="/Notification/ChangeDepartment">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Edit Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["PendingNotification"]>
+                                                <a href="/Notification/PendingNotification">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Pending Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+
+
+
+                                    <li @TempData["PTW"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Request</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+
+                                            <li @TempData["GeneratePermit"]>
+                                                <a href="/WorkPermit/WorkOrder">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit On-Roll</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["PermitClearance"]>
+                                                <a href="/WorkPermit/PermitClearance">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit Executed List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                            <li @TempData["MaintenanceClearance"]>
+                                                <a href="/WorkPermit/MaintenanceClearance">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Maintenance Clearance</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["PTW"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Issued</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+
+
+                                            <li @TempData["PermitIssued"]>
+                                                <a href="/WorkPermit/PermitIssued">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit Issued List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["ReturnTrial"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Rivision</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["DateExtension"]>
+                                                <a href="/ReturnTrial/DateExtension" title="ESC : Extension/Surrender/Cancelletion">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">ESC List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["TrialOkList"]>
+                                                <a href="/ReturnTrial/TrialOkList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Trial Ok List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["TrialNotOkList"]>
+                                                <a href="/ReturnTrial/TrialNotOkList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Trial Failure List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["SurrenderTrialAccepted"]>
+                                                <a href="/ReturnTrial/SurrenderTrialAccepted">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Surrender Trial Accepted</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["ConfirmedCancel"]>
+                                                <a href="/ReturnTrial/ConfirmedCancel">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Confirmed Cancellation</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTWWorkFlow"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Work Flow</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["WorkFlow"]>
+                                                <a href="/PTWWorkFlow/Index">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Flow Log</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["PTWArchive"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Archive</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["PTWcancellationlist"]>
+                                                <a href="/PTWTimeline/PTWcancellationlist">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">PTW Cancellation List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+
+                                    @*<li @TempData["ReturnTrialAccepted"]>
+                <a href="#">
+                    <i class="fa fa-lock">
+                        <div class="icon-bg bg-orange"></div>
+                    </i><span class="menu-title">Extension/Trial/Cancellation Accepted</span>
+                    <span class="fa arrow"></span>
+                </a>
+                <ul class="nav nav-second-level">
+                    <li @TempData["SurrenderTrialAccepted"]>
+                        <a href="/ReturnTrial/SurrenderTrialAccepted">
+                            <i class="fa fa-angle-right" style="color:#fff"></i>
+                            <span class="menu-title">Surrender Trial Accepted</span>
+                            <span class=""></span>
+                        </a>
+                    </li>
+                    <li @TempData["ConfirmedCancel"]>
+                        <a href="/ReturnTrial/ConfirmedCancel">
+                            <i class="fa fa-angle-right" style="color:#fff"></i>
+                            <span class="menu-title">Confirmed Cancellation</span>
+                            <span class=""></span>
+                        </a>
+                    </li>
+                </ul>
+            </li>*@
+
+                                    <li @TempData["Resources"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Resources</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["ResourcesMaster"]>
+                                                <a href="/Resources/">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Equiment List Search</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                }
+
+
+                                @if (logincookiePermit["UType"] == "ShiftInCharge")
+                                {
+                                    <li @TempData["Attendance"]>
+                                        <a href="/Attendance/Index">
+                                            <i class="fa fa-angle-right" style="color:#fff"></i>
+                                            <span class="menu-title">Sign In/Out</span>
+                                            <span class=""></span>
+                                        </a>
+
+                                    </li>
+                                    <li @TempData["UserLogMaster"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">User Log In/Out</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["UserLog"]>
+                                                <a href="/Home/UserLog">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Log List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["Notification"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Defects</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["RaiseNotification"]>
+                                                <a href="/Notification/RaiseNotification">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Raise Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["NotificationReview"]>
+                                                <a href="/Notification/NotificationReview">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Review Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["ChangeDepartment"]>
+                                                <a href="/Notification/ChangeDepartment">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Edit Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["PendingNotification"]>
+                                                <a href="/Notification/PendingNotification">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Pending Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTW"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Request</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+
+                                            <li @TempData["GeneratePermit"]>
+                                                <a href="/WorkPermit/WorkOrder">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit On-Roll</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["PermitClearance"]>
+                                                <a href="/WorkPermit/PermitClearance">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit Executed List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                            <li @TempData["MaintenanceClearance"]>
+                                                <a href="/WorkPermit/MaintenanceClearance">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Maintenance Clearance</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["PTW"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Issued</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+
+
+                                            <li @TempData["PermitIssued"]>
+                                                <a href="/WorkPermit/PermitIssued">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit Issued List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["ReturnTrial"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Rivision</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["DateExtension"]>
+                                                <a href="/ReturnTrial/DateExtension" title="ESC : Extension/Surrender/Cancelletion">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">ESC List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["TrialOkList"]>
+                                                <a href="/ReturnTrial/TrialOkList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Trial Ok List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["TrialNotOkList"]>
+                                                <a href="/ReturnTrial/TrialNotOkList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Trial Failure List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["SurrenderTrialAccepted"]>
+                                                <a href="/ReturnTrial/SurrenderTrialAccepted">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Surrender Trial Accepted</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["ConfirmedCancel"]>
+                                                <a href="/ReturnTrial/ConfirmedCancel">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Confirmed Cancellation</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTWWorkFlow"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Work Flow</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["WorkFlow"]>
+                                                <a href="/PTWWorkFlow/Index">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Flow Log</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["PTWArchive"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Archive</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["PTWcancellationlist"]>
+                                                <a href="/PTWTimeline/PTWcancellationlist">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">PTW Cancellation List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["Resources"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Resources</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["ResourcesMaster"]>
+                                                <a href="/Resources/">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Equiment List Search</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                }
+
+
+                                @if (logincookiePermit["UType"] == "EMPLOYEE")
+                                {
+                                    <li @TempData["Attendance"]>
+                                        <a href="/Attendance/Index">
+                                            <i class="fa fa-angle-right" style="color:#fff"></i>
+                                            <span class="menu-title">Sign In/Out</span>
+                                            <span class=""></span>
+                                        </a>
+
+                                    </li>
+                                    <li @TempData["Notification"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Defects</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["RaiseNotification"]>
+                                                <a href="/Notification/RaiseNotification">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Raise Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                            <li @TempData["NotificationReview"]>
+                                                <a href="/Notification/NotificationReview">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Review Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                            <li @TempData["PendingNotification"]>
+                                                <a href="/Notification/PendingNotification">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Pending Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTW"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Request</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["WorkPermit"]>
+                                                <a href="/WorkPermit/Apply">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Apply Work Permit Request</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["GeneratePermit"]>
+                                                <a href="/WorkPermit/WorkOrder">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit On-Roll</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["PermitClearance"]>
+                                                <a href="/WorkPermit/PermitClearance">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit Executed List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                            <li @TempData["MaintenanceClearance"]>
+                                                <a href="/WorkPermit/MaintenanceClearance">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Maintenance Clearance</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTW"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Issued</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+
+
+                                            <li @TempData["PermitIssued"]>
+                                                <a href="/WorkPermit/PermitIssued">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit Issued List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["ReturnTrial"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Rivision</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["TrialOkList"]>
+                                                <a href="/ReturnTrial/TrialOkList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Trial Ok List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                            <li @TempData["TrialNotOkList"]>
+                                                <a href="/ReturnTrial/TrialNotOkList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Trial Failure List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["SurrenderTrialAccepted"]>
+                                                <a href="/ReturnTrial/SurrenderTrialAccepted">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Surrender Trial Accepted</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["ConfirmedCancel"]>
+                                                <a href="/ReturnTrial/ConfirmedCancel">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Confirmed Cancellation</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["PTWWorkFlow"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Work Flow</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["WorkFlow"]>
+                                                <a href="/PTWWorkFlow/Index">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Flow Log</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTWArchive"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Archive</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["PTWcancellationlist"]>
+                                                <a href="/PTWTimeline/PTWcancellationlist">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">PTW Cancellation List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["Resources"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Resources</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["ResourcesMaster"]>
+                                                <a href="/Resources/">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Equiment List Search</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["LogTemplate"]>
+                                                <a href="/LogSheet/LogTemplate">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Log Template</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li @TempData["LogSheet"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">LogSheet</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+
+                                            <li @TempData["LogTemplate"]>
+                                                <a href="/LogSheet/LogTemplate">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Log Template</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["LogTemplate"]>
+                                                <a href="/LogSheet/LogSheetList">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Log Sheet List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                }
+                                @if (logincookiePermit["UType"] == "SAFETY")
+                                {
+                                    <li @TempData["Attendance"]>
+                                        <a href="/Attendance/Index">
+                                            <i class="fa fa-angle-right" style="color:#fff"></i>
+                                            <span class="menu-title">Sign In/Out</span>
+                                            <span class=""></span>
+                                        </a>
+
+                                    </li>
+                                    <li @TempData["Notification"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Defects</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["RaiseNotification"]>
+                                                <a href="/Notification/RaiseNotification">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Raise Defects</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTW"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Request</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+
+                                            <li @TempData["GeneratePermit"]>
+                                                <a href="/WorkPermit/WorkOrder">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit On-Roll</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTW"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Issued</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+
+
+                                            <li @TempData["PermitIssued"]>
+                                                <a href="/WorkPermit/PermitIssued">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Permit Issued List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["ReturnTrial"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Revision</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["DateExtension"]>
+                                                <a href="/ReturnTrial/DateExtension" title="ESC : Extension/Surrender/Cancelletion">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">ESC List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                            <li @TempData["SurrenderTrialAccepted"]>
+                                                <a href="/ReturnTrial/SurrenderTrialAccepted">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Surrender Trial Accepted</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                            <li @TempData["ConfirmedCancel"]>
+                                                <a href="/ReturnTrial/ConfirmedCancel">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Confirmed Cancellation</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+
+                                    <li @TempData["PTWWorkFlow"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Work Flow</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["WorkFlow"]>
+                                                <a href="/PTWWorkFlow/Index">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Work Flow Log</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["PTWArchive"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">PTW Archive</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+                                            <li @TempData["PTWcancellationlist"]>
+                                                <a href="/PTWTimeline/PTWcancellationlist">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">PTW Cancellation List</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                    <li @TempData["Resources"]>
+                                        <a href="#">
+                                            <i class="fa fa-lock">
+                                                <div class="icon-bg bg-orange"></div>
+                                            </i><span class="menu-title">Resources</span>
+                                            <span class="fa arrow"></span>
+                                        </a>
+                                        <ul class="nav nav-second-level">
+
+                                            <li @TempData["ResourcesMaster"]>
+                                                <a href="/Resources/">
+                                                    <i class="fa fa-angle-right" style="color:#fff"></i>
+                                                    <span class="menu-title">Equiment List Search</span>
+                                                    <span class=""></span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                }
+
+                                <!--li.charts-sum<div id="ajax-loaded-data-sidebar"></div>-->
+                            </ul>
+                        </div>
+                    </nav><!--END SIDEBAR MENU--><!--BEGIN CHAT FORM-->
+                    <div id="page-wrapper">
+                        <div id="title-breadcrumb-option-demo" class="page-title-breadcrumb">
+                            <div class="page-header">
+                                <div class="page-title">@Html.Raw(ViewBag.Title)</div> <button style="margin-top:10px;" class="pull-right btn btn-default btn-md" onclick="window.history.back();"> <i class="fal icon-fast-backward"></i>Go Back</button>
+                            </div>
+                            <div class="pull-right">
+
+                            </div>
+                            @*<ol class="breadcrumb page-breadcrumb">
+                        <li><i class="fa fa-home"></i>&nbsp;<a href="/Home">@ViewBag.Title</a>&nbsp;&nbsp;<i class="fa fa-angle-right"></i>&nbsp;&nbsp;</li>
+                        <li><a href="#">Forms</a>&nbsp;&nbsp;<i class="fa fa-angle-right"></i>&nbsp;&nbsp;</li>
+                            <li class="active">Basic Forms</li>
+                    </ol>*@
+                            <div class="btn btn-blue reportrange hide"><i class="fa fa-calendar"></i>&nbsp;<span></span>&nbsp;report&nbsp;<i class="fa fa-angle-down"></i><input type="hidden" name="datestart" /><input type="hidden" name="endstart" /></div><div class="clearfix"></div>
+                        </div><!--END TITLE & BREADCRUMB PAGE--><!--BEGIN CONTENT-->
+
+                        @RenderBody()
+
+                    </div>
+                    <!--BEGIN FOOTER-->
+                    <div id="footer"><div class="copyright">permitsystem</div></div><!--END FOOTER--><!--END PAGE WRAPPER-->
+                </div>
+
+                @*ToolTrip*@
+                <!-- Overlay and pop-up content -->
+                <div id="overlay" class="overlay" style="display: none; z-index: 99999; }"></div>
+                <script>
+                    // Function to initialize the pop-up
+                    function initializePopup() {
+                        // Create the popup content
+                        var popupContent = document.createElement('div');
+                        popupContent.classList.add('popup-content');
+
+                        var emailParagraph = document.createElement('p');
+                        emailParagraph.innerHTML = 'Email: <span id="email"><a href="mailto:avijit.mallick@codingobjects.in">avijit.mallick@codingobjects.in</a> / <a href="mailto:info@codingobjects.in">info@codingobjects.in</a></span>';
+                        popupContent.appendChild(emailParagraph);
+
+                        var mobileParagraph = document.createElement('p');
+                        mobileParagraph.innerHTML = 'Mobile: <span id="mobile">+918224894722</span>';
+                        popupContent.appendChild(mobileParagraph);
+
+                        var pdfLinks = [
+                            { fileName: 'Apply permit.pdf', text: 'Apply permit ' },
+                            { fileName: 'Change Notification.pdf', text: 'Change Notification ' },
+                            { fileName: 'Isolation and non Isolation.pdf', text: 'Isolation and non Isolation ' },
+                            { fileName: 'Isolation_limited_permit type.pdf', text: 'Isolation_limited_permit type ' },
+                            { fileName: 'Permit System manual(WEB).pdf', text: 'Permit System manual(WEB) ' },
+                            { fileName: 'Work flow diagram.pdf', text: 'Work flow diagram ' }
+                            // Add more links for additional PDFs as needed
+                        ];
+
+                        pdfLinks.forEach(function (linkData) {
+                            var pdfLink = document.createElement('a');
+                            pdfLink.href = '/Home/ViewPdf?fileName=' + encodeURIComponent(linkData.fileName); // Construct URL
+                            pdfLink.target = '_blank'; // Open link in a new tab/window
+                            pdfLink.innerHTML = '<strong>' + linkData.text + '</strong>'; // Make text bold
+                            pdfLink.classList.add('pdf-link'); // Add a class to style the link if needed
+                            popupContent.appendChild(pdfLink);
+
+                            // Add a line break between links
+                            popupContent.appendChild(document.createElement('br'));
+                        });
+
+                        var closeBtn = document.createElement('button');
+                        closeBtn.id = 'closeBtn';
+                        closeBtn.innerHTML = 'Close';
+                        closeBtn.onclick = closePopup;
+                        popupContent.appendChild(closeBtn);
+
+                        var overlay = document.getElementById('overlay');
+                        overlay.appendChild(popupContent);
+                    }
+
+                    // Function to show the pop-up
+                    function showPopup() {
+                        var overlay = document.getElementById('overlay');
+                        overlay.style.display = 'flex';
+                    }
+
+                    // Function to close the pop-up
+                    function closePopup() {
+                        var overlay = document.getElementById('overlay');
+                        overlay.style.display = 'none';
+                    }
+
+                    // Check if the popup should be displayed
+                    document.addEventListener('DOMContentLoaded', function () {
+                        initializePopup();
+
+                        var displayPopup = localStorage.getItem('displayPopup');
+                        if (displayPopup !== 'false') {
+                            showPopup();
+                        }
+                    });
+
+                    // Save in local storage to prevent auto-display on reload
+                    window.addEventListener('beforeunload', function () {
+                        localStorage.setItem('displayPopup', 'false');
+                    });
+                    //===========================================================
+                    @*$('#notificationBell').change(function () {
+                        var a = $(this).val();
+
+
+                        if (a != "") {
+                            $.getJSON('/Notification/ NotiAlert?dept=' +  @logincookiePermit["DName"], function (data) {
+                                var mkeopt = "";
+                                if (data != null && data != "") {
+                                    mkeopt = '<option value="">--Select--</option>';
+                                    $.each(data, function (index, result) {
+                                        mkeopt += '<option value="' + result.Value + '"> ' + result.Text + ' </option>';
+                                    })
+                                    $('#Area').html(mkeopt);
+                                }
+                                else {
+                                    alert("No Equiment Found");
+                                }
+                            });
+                        }
+
+                    });*@
+                    //===========================================================
+
+                </script>
+
+
+
+
+                @*<script src="~/admin_assets/js/jquery-1.10.2.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>*@
+                @*ToolTrip*@
+                <script src="~/admin_assets/js/jquery-1.10.2.min.js"></script>
+                <script>
+                    $('.alert alert-info alert-dismissable').ready(function () {
+
+                        $('#errMSG').slideDown(300).delay(5000).slideUp(800);
+                    });
+
+                </script>
+
+                <script src="~/admin_assets/js/jquery-migrate-1.2.1.min.js"></script>
+
+                <script src="~/admin_assets/vendors/bootstrap/js/bootstrap.min.js"></script>
+                <script src="~/admin_assets/vendors/bootstrap-hover-dropdown/bootstrap-hover-dropdown.js"></script>
+                <script src="~/admin_assets/js/html5shiv.js"></script>
+                <script src="~/admin_assets/js/respond.min.js"></script>
+                <script src="~/admin_assets/vendors/metisMenu/jquery.metisMenu.js"></script>
+                <script src="~/admin_assets/vendors/slimScroll/jquery.slimscroll.js"></script>
+                <script src="~/admin_assets/vendors/jquery-cookie/jquery.cookie.js"></script>
+                <script src="~/admin_assets/vendors/iCheck/custom.min.js"></script>
+                <script src="~/admin_assets/vendors/jquery-notific8/jquery.notific8.min.js"></script>
+                <script src="~/admin_assets/vendors/jquery-highcharts/highcharts.js"></script>
+                <script src="~/admin_assets/js/jquery.menu.js"></script>
+                <script src="~/admin_assets/vendors/jquery-pace/pace.min.js"></script>
+                <script src="~/admin_assets/vendors/holder/holder.js"></script>
+                <script src="~/admin_assets/vendors/responsive-tabs/responsive-tabs.js"></script>
+                <script src="~/admin_assets/vendors/jquery-news-ticker/jquery.newsTicker.min.js"></script>
+                <script src="~/admin_assets/vendors/moment/moment.js"></script>
+                <script src="~/admin_assets/vendors/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+                <script src="~/admin_assets/vendors/bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+                <script src="~/admin_assets/vendors/bootstrap-daterangepicker/daterangepicker.js"></script><!--CORE JAVASCRIPT-->
+                <script src="~/admin_assets/js/main.js"></script><!--LOADING SCRIPTS FOR PAGE-->
+                <script src="~/admin_assets/vendors/intro.js/intro.js"></script>
+                @*<script src="~/js/select2.min.js"></script>*@
+                @*<script src="~/admin_assets/vendors/select2/select2.min.js"></script>*@
+                <script src="~/admin_assets/vendors/DataTables/media/js/jquery.dataTables.js"></script>
+                <script src="~/admin_assets/vendors/DataTables/media/js/dataTables.bootstrap.js"></script>
+                <script src="~/admin_assets/vendors/DataTables/jquery.jeditable.js"></script>
+                @*new script for compa=======================================>>>>>>>>>>>>>>>>>===========*@
+                @*<script src="~/Scripts/New_UI_SCRIPT/ScriptForComparative.js"></script>*@
+                @*new script for compa=======================================>>>>>>>>>>>>>>>>>===========*@
+                <script src="~/admin_assets/js/table-editable.js"></script>
+
+                @*<script src="~/admin_assets/vendors/calendar/zabuto_calendar.min.js"></script>*@
+                @*<script src="~/admin_assets/vendors/sco.message/sco.message.js"></script>*@
+                @*<script src="~/admin_assets/vendors/intro.js/intro.js"></script>*@
+                @*<script src="/Scripts/jquery.dropdown.js"></script>*@
+                <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+
+                @*<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app.js" type="module"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-messaging.js" type="module"></script>*@
+
+
+
+
+
+
+
+
+
+                <script>
+
+                    function seenNot(id, redir) {
+                        $.getJSON("/Push/SeenNotification/" + id, function (data) {
+                            if (data == "success") {
+                                window.location.href = '/' + redir;
+                            }
+                        })
+                    }
+
+                </script>
+
+
+
+
+
+
+
+
+
+                <script>
+
+                    $(".form-control").each(function (i, index) {
+                        //debugger;
+                        var value = $(this).attr('placeholder');
+                        var ids = $(this).attr('id');
+                        var key = '#' + ids;
+                        //var value2 = $("key :selected").text();
+                        var value2 = $(key).find('option[value=""]').text();
+                        if (value == null) {
+                            //alert(key+' '+value2);
+                            value = value2;
+                        }
+                        var id = $(this).attr('id');
+                        //alert(value + " " + id);
+                        $('#' + id).attr('title', value);
+                    });
+
+
+                    //$('.select2').each(function () {
+                    //    $(this).select2({
+                    //        theme: 'bootstrap-5',
+                    //        dropdownParent: $(this).parent(),
+                    //    });
+                    //});
+                </script>
+                <script>
+                    $('.form-control').tooltip({ 'trigger': 'focus', 'placeholder': 'Password tooltip' });
+                </script>
+                @if (TempData["EditPermission"] != null)
+                {
+                    ViewBag.a = TempData["EditPermission"];
+                    if (TempData["EditPermission"].ToString() == "NO")
+                    {
+                        <script>
+                            $(".Rmvsec").css("display", "none");
+                        </script>
+                    }
+                }
+                @if (TempData["PrintPermission"] != null)
+                {
+                    if (TempData["PrintPermission"].ToString() == "NO")
+                    {
+                        <script>
+                            $(".Rmvprnt").css("display", "none");
+                        </script>
+                    }
+                }
+
+                @RenderSection("scripts", required: false)
+
+            </body>
+        </html>
+    }
+    else
+    {
+        Response.Redirect("/AdminLogin");
+    }
+
+}
+catch (Exception ex)
+{
+    TempData["LoginMSG"] = "Admin Authentication Failed!";
+    if (logincookiePermit != null)
+    {
+        if (logincookiePermit["Utype"] == "SUPERADMIN")
+        {
+            Response.Redirect("/AdminLogin");
+        }
+        else
+        {
+            Response.Redirect("/AdminLogin");
+        }
+    }
+    else
+    {
+        Response.Redirect("/AdminLogin");
+    }
+
+}
+}
+

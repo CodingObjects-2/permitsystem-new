@@ -1,0 +1,223 @@
+﻿@model PermitSystem.Models.Notif
+@{
+    ViewBag.Title = "Extension/Surrender/Cancelletion";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["ReturnTrial"] = "class=" + "active";
+    TempData["DateExtension"] = "class=" + "active";
+}
+
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .pdetail {
+        font-weight: 800 !important;
+    }
+
+    .page-content textarea {
+        padding: 6px 13px 6px 25px;
+    }
+    .mbottom{
+        margin-bottom:6px;
+    }
+    
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box panel panel-grey">
+                <div class="panel-heading">
+                    <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                    Date Extension List
+                </div>
+                <div class="portlet-body">
+                    <div class="row mbm">
+                        <div class="col-lg-12">
+                            <div class="table-responsive">
+                                <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                Work Id
+                                            </th>
+                                            <th>
+                                                Request Date
+                                            </th>
+                                            <th>
+                                                Department
+                                            </th>
+                                            <th>
+                                                Area
+                                            </th>
+                                            <th>
+                                                System
+                                            </th>
+                                            <th>
+                                                Equiment Code
+                                            </th>
+                                            <th>
+                                                Equiment Name
+                                            </th>
+                                            <th>
+                                                Not Type
+                                            </th>
+                                            <th>
+                                                Explanation
+                                            </th>
+                                            <th>
+                                                Requested By
+                                            </th>
+                                            @*<th class="Rmvsec">
+                                                <i class="fa fa-check" style="color: #d3b211; font-size: 17px;"></i>
+                                                Accept
+                                            </th>*@
+                                            <th class="Rmvsec">
+                                                View
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    @if (ViewBag.permitlist != null)
+                                    {
+                                        <tbody>
+
+                                            @foreach (PermitSystem.Models.Notif i in ViewBag.permitlist)
+                                            {
+                                                <tr class="table_row">
+                                                    @if (i.TypeOfNot == "Equipment Failure")
+                                                    {
+                                                        <td>WO-EF @i.WId</td>
+                                                    }
+                                                    else if (i.TypeOfNot == "Unit shutdown")
+                                                    {
+                                                        <td>WO-US @i.WId</td>
+                                                    }
+                                                    else if (i.TypeOfNot == "Normal defect" || i.TypeOfNot == "Normal defect ")
+                                                    {
+                                                        <td>WO-ND @i.WId</td>
+                                                    }
+
+                                                    else
+                                                    {
+                                                        <td>WO-@i.WId</td>
+                                                    }
+                                                    <td>@i.DateTime</td>
+                                                    <td>@i.DepartmentName</td>
+                                                    <td>@i.EqCatName</td>
+                                                    <td>@i.SystemName</td>
+                                                    <td>@i.Eq_Code</td>
+                                                    <td>@i.EqName</td>
+                                                    <td>@i.TypeOfNot</td>
+                                                    <td>@i.Explanation</td>
+                                                    <td>@i.IssuedBy</td>
+                                                    @*@if(i.WWorkStatus== "Date Extension Done")
+                                        {
+                                    <td class="Rmvsec">
+                                        <a href="javascript:void(0)" class="btn btn-success btn-xs">
+                                            <i class="fa fa-check"></i>&nbsp; COMPLETED
+                                        </a>
+
+                                    </td>
+        }
+        else
+        {
+                                    <td class="Rmvsec">
+                                        <a href="javascript:void(0)" class="btn btn-danger btn-xs">
+                                            <i class="fa fa-clo"></i>&nbsp; PENDING
+                                        </a>
+                                    </td>
+        }*@
+                                                    <td class="Rmvsec">
+                                                        @if (i.DateExtension == i.WId && i.WWorkStatus== "Date Extension")
+                                                        {
+                                                            <a href="/ReturnTrial/DateExtensiondetail/@i.WId" class="btn btn-success btn-xs mbottom">
+                                                                <i class="fa fa-eye"></i>&nbsp; Date Extension
+                                                            </a>
+                                                            <br />
+                                                        }
+                                                        else
+                                                        {
+                                                            @*<a href="javascript:void(0)" class="btn btn-success btn-xs mbottom" disabled>
+                                                                <i class="fa fa-eye"></i>&nbsp; Date Extension
+                                                            </a>
+                                                            <br />*@
+                                                        }
+                                                        @if (i.SurrenderTrial == i.WId && i.WWorkStatus == "Surrender For Trial Run")
+                                                        {
+                                                            <a href="/ReturnTrial/Index?id=@i.WId&&s=Surrender" class="btn btn-warning btn-xs mbottom" style="background-color: #f19614 !important">
+                                                                <i class="fa fa-eye"></i>&nbsp; Surrender Trial Run
+                                                            </a>
+                                                            <br />
+                                                        }
+                                                        else
+                                                        {
+                                                            @*<a href="javascript:void(0)" class="btn btn-warning btn-xs mbottom" disabled>
+                                                                <i class="fa fa-eye"></i>&nbsp; Surrender Trial Run
+                                                            </a>
+                                                            <br />*@
+                                                        }
+                                                        @if (i.ReturnCancellation == i.WId && i.WWorkStatus == "Return For Cancellation")
+                                                        {
+                                                            <a href="/ReturnTrial/Index/@i.WId" class="btn btn-danger btn-xs">
+                                                                <i class="fa fa-eye"></i>&nbsp; Return For Cancellation
+                                                            </a>
+                                                        }
+                                                        else
+                                                        {
+                                                            @*<a href="javascript:void(0)" class="btn btn-danger btn-xs" disabled>
+                                                                <i class="fa fa-eye"></i>&nbsp; Return For Cancellation
+                                                            </a>*@
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    }
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <script>
+        $(function () {
+            $("#FromDateTime").datepicker();
+            $("#ToDateTime").datepicker();
+        });
+    </script>
+
+}
+
+
+
+
+
+
+
+
+
+
+

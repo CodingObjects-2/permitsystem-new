@@ -1,0 +1,521 @@
+﻿@model PermitSystem.Models.Notif
+@{
+    ViewBag.Title = "Work Permit Issued";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["PTWIssued"] = "class=" + "active";
+    TempData["PermitIssued"] = "class=" + "active";
+    HttpCookie logincookiePermit = Request.Cookies["PermitSystem"];
+}
+
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .pdetail {
+        font-weight: 800 !important;
+    }
+
+    .page-content textarea {
+        padding: 6px 13px 6px 25px;
+    }
+</style>
+
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="/admin_assets/MultiSelectDropDown/chosen.css" rel="stylesheet" />
+@*<link rel="stylesheet" href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">*@
+<link href="~/admin_assets/Autocomplete/jquery-ui.css" rel="stylesheet" />
+
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-green">
+                <div class="panel-heading">Search Issued PTW</div>
+                <div class="panel-body pan">
+
+                    @using (Html.BeginForm("PermitIssued", "WorkPermit", FormMethod.Get, new { @class = "", enctype = "multipart/form-data", @id = "NotificationReview" }))
+                    {
+                        <div class="form-body pal">
+                            <div class="form-body pal">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>From Date</label>
+                                            <div class="input-icon">
+                                                <i class="fa fa-calendar"></i>
+                                                @Html.TextBoxFor(model => model.FromDateTime, new { @class = "form-control", @autocomplete = "Off" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>To Date</label>
+                                            <div class="input-icon">
+                                                <i class="fa fa-calendar"></i>
+                                                @Html.TextBoxFor(model => model.ToDateTime, new { @class = "form-control", @autocomplete = "Off" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Department name</label>
+                                            <div class="input-icon">
+                                                <i class="fa fa-calendar"></i>
+                                                @Html.DropDownListFor(model => model.DepId, (MultiSelectList)ViewBag.deptlist as SelectList, "", new { @class = "form-control chosen-select", multiple = "multiple", @id = "Departmentopt" })
+                                                <input type="hidden" id="DepartmentName" name="DepartmentName" value="" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Area</label>
+                                            <div class="input-icon">
+                                                <i class="fa fa-calendar"></i>
+                                                @Html.DropDownListFor(model => model.AreaId, (MultiSelectList)ViewBag.Arealist as SelectList, "", new { @class = "form-control  chosen-select", multiple = "multiple", @id = "Area_NameOpt" })
+                                                <input type="hidden" id="Area_Name" name="Area_Name" value="" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>System</label>
+                                            <div class="input-icon">
+                                                <i class="fa fa-calendar"></i>
+                                                @*@Html.DropDownListFor(model => model.SystemName, ViewBag.Systemlist as SelectList, new { @class = "form-control" })*@
+                                                @Html.TextBoxFor(model => model.SystemName, new { @class = "form-control", @id = "SystemName" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Equipment Code</label>
+                                            <div class="input-icon">
+                                                <i class="fa fa-calendar"></i>
+                                                @Html.DropDownListFor(model => model.Eq_Code, ViewBag.eqcodelist as SelectList, new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Equipment Name</label>
+                                            <div class="input-icon">
+                                                <i class="fa fa-calendar"></i>
+                                                @*@Html.DropDownListFor(model => model.EqName, ViewBag.eqnamelist as SelectList, new { @class = "form-control" })*@
+                                                @Html.TextBoxFor(model => model.EqName, new { @class = "form-control", @id = "EqName" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>TypeOfNot</label>
+                                            <div class="input-icon">
+                                                <i class="fa fa-calendar"></i>
+                                                @Html.DropDownListFor(model => model.TypeOfNot, ViewBag.TypeOfNotlist as SelectList, new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @*<div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Issued Date</label>
+                                                <div class="input-icon">
+                                                    <i class="fa fa-calendar"></i>
+                                                    @Html.TextBoxFor(model => model.DateTime, new { @class = "form-control", @autocomplete = "Off" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>*@
+
+
+                                <div class="row">
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Search</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box panel panel-grey">
+                <div class="panel-heading">
+                    <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                    Issued PTW
+                    <div><h4>Select these options to  Hide </h4></div>
+                    <div style="font-size: 13px;">
+                        <input type="checkbox" id="WorkId" />&nbsp;WorkId &nbsp;
+                        <input type="checkbox" id="WorkGenerated" />&nbsp;Work Generated&nbsp;
+                        <input type="checkbox" id="Department" />&nbsp;Department&nbsp;
+                        <input type="checkbox" id="Area" />&nbsp;Area&nbsp;
+                        <input type="checkbox" id="System" />&nbsp;System&nbsp;
+                        <input type="checkbox" id="EquimentCode" />&nbsp;Equipment code&nbsp;
+                        <input type="checkbox" id="EquipmentName" />&nbsp;Equipment name&nbsp;
+                        <input type="checkbox" id="NotType" />&nbsp;Not type&nbsp;
+                        <input type="checkbox" id="Explanation" />&nbsp;Explaination&nbsp;
+                        <input type="checkbox" id="AssignTo" />&nbsp;AssignTo&nbsp;<br />
+                        <input type="checkbox" id="IssuedBy" />&nbsp;Issued By&nbsp;
+                        <input type="checkbox" id="View" />&nbsp;View&nbsp;
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="row mbm">
+                        <div class="col-lg-12">
+                            <div class="table-responsive">
+                                <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                    <thead>
+                                        <tr>
+                                            <th class="WorkId">
+                                                Work Id
+                                            </th>
+                                            <th class="WorkGenerated">
+                                                Work Generated
+                                            </th>
+                                            <th class="Department">
+                                                Department
+                                            </th>
+                                            <th class="Area">
+                                                Area
+                                            </th>
+                                            <th class="System">
+                                                System
+                                            </th>
+                                            <th class="EquimentCode">
+                                                Equiment Code
+                                            </th>
+                                            <th class="EquipmentName">
+                                                Equiment Name
+                                            </th>
+                                            <th class="NotType">
+                                                Not Type
+                                            </th>
+                                            <th class="Explanation">
+                                                Explanation
+                                            </th>
+                                            <th class="AssignTo">
+                                                Assign To
+                                            </th>
+                                            <th class="IssuedBy">
+                                                Issued By
+                                            </th>
+
+                                            <th class="Rmvsec">
+                                                View
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    @if (ViewBag.permitlist != null)
+                                    {
+                                        <tbody>
+
+                                            @foreach (PermitSystem.Models.Notif i in ViewBag.permitlist)
+                                            {
+                                                <tr class="table_row">
+                                                    @if(i.TypeOfNot == "Normal defect" || i.TypeOfNot== "Normal defect ")
+                                                    {
+                                                    <td>WO-ND @i.WId</td>
+                                                    }
+                                                   else if (i.TypeOfNot == "Equipment Failure")
+                                                    {
+                                                    <td>WO-EF @i.WId</td>
+                                                    }
+                                                    else if (i.TypeOfNot == "Unit shutdown")
+                                                    {
+                                                    <td>WO-US @i.WId</td>
+                                                    }
+
+
+                                                    else
+                                                    {
+                                                    <td>WO-@i.TypeOfNot</td>
+                                                    }
+                                                    <td class="WorkGenerated">@i.DateTime</td>
+                                                    <td class="Department">@i.DepartmentName</td>
+                                                    <td class="Area">@i.EqCatName</td>
+                                                    <td class="System">@i.SystemName</td>
+                                                    <td class="EquimentCode">@i.Eq_Code</td>
+                                                    <td class="EquipmentName">@i.EqName</td>
+                                                    <td class="NotType">@i.TypeOfNot</td>
+                                                    <td class="Explanation">@i.Explanation</td>
+                                                    <td class="AssignTo">@i.Name</td>
+                                                    <td class="IssuedBy">@i.IssuedBy</td>
+                                                    <td class="Rmvsec">
+                                                        <a href="/ReturnTrial/Index/@i.WId" class="btn btn-warning btn-xs">
+                                                            <i class="fa fa-eye"></i>&nbsp; View
+                                                        </a>
+                                                        <a href="/Print/IssuePrint/@i.WId" class="btn btn-info btn-xs">
+                                                            <i class="fa fa-print"></i>&nbsp; Print
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    }
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts{
+
+    @*<script src="//code.jquery.com/jquery-1.10.2.js"></script>*@
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.4.2/chosen.jquery.min.js"></script>
+
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.4.2/chosen.css" rel="stylesheet" type="text/css" />*@
+
+    <script src="/admin_assets/MultiSelectDropDown/chosen.jquery.min.js"></script>
+
+    @*<script src="//code.jquery.com/jquery-1.10.2.js"></script>*@
+
+    @*<script src="//code.jquery.com/ui/1.11.4/jquery-ui.js"></script>*@
+    <script src="/admin_assets/Autocomplete/jquery-ui.js"></script>
+    <script>
+        $(document).ready(function () {
+
+        });
+    </script>
+    <script>
+        $(function () {
+            $("#FromDateTime").datepicker();
+            $("#ToDateTime").datepicker();
+
+            $("#DateTime").datepicker();
+        });
+    </script>
+
+    <script>
+
+
+        $("#WorkId").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".WorkId").css("display", "none");
+            } else {
+                $(".WorkId").css('display', '');
+            }
+        });
+
+        $("#WorkGenerated").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".WorkGenerated").css("display", "none");
+            } else {
+                $(".WorkGenerated").css('display', '');
+            }
+        });
+
+        $("#Department").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".Department").css("display", "none");
+            } else {
+                $(".Department").css('display', '');
+            }
+        });
+
+        $("#Area").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".Area").css("display", "none");
+            } else {
+                $(".Area").css('display', '');
+            }
+        });
+
+        $("#System").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".System").css("display", "none");
+            } else {
+                $(".System").css('display', '');
+            }
+        });
+
+        $("#EquipmentName").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".EquipmentName").css("display", "none");
+            } else {
+                $(".EquipmentName").css('display', '');
+            }
+        });
+
+        $("#EquimentCode").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".EquimentCode").css("display", "none");
+            } else {
+                $(".EquimentCode").css('display', '');
+            }
+        });
+
+        $("#NotType").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".NotType").css("display", "none");
+            } else {
+                $(".NotType").css('display', '');
+            }
+        });
+        $("#Explanation").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".Explanation").css("display", "none");
+            } else {
+                $(".Explanation").css('display', '');
+            }
+        });
+        $("#AssignTo").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".AssignTo").css("display", "none");
+            } else {
+                $(".AssignTo").css('display', '');
+            }
+        });
+        $("#IssuedBy").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".IssuedBy").css("display", "none");
+            } else {
+                $(".IssuedBy").css('display', '');
+            }
+        });
+
+
+
+        $("#View").on('change', function () {
+            if ($(this).is(':checked')) {
+                $(".Rmvsec").css("display", "none");
+            } else {
+                $(".Rmvsec").css('display', '');
+            }
+        });
+    </script>
+
+
+
+    <script>
+        $(".chosen-select").chosen();
+        $('button').click(function () {
+            $(".chosen-select").val('').trigger("chosen:updated");
+        });
+
+
+
+    </script>
+
+    <script>
+
+        $("#Departmentopt").change(function () {
+            var selMulti = $.map($("#Departmentopt option:selected"), function (el, i) {
+                return $(el).val();
+            });
+
+            $("#DepartmentName").val(selMulti.join(","))
+
+        });
+
+
+        $("#Area_NameOpt").change(function () {
+            var selMulti = $.map($("#Area_NameOpt option:selected"), function (el, i) {
+                return $(el).val();
+            });
+            $("#Area_Name").val(selMulti.join(","));
+        });
+
+
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#SystemName").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: "/WorkPermit/SearchSystem",
+                        type: "Get",
+                        dataType: "json",
+                        data: { SystemName: request.term },
+                        success: function (data) {
+                            debugger
+                            response($.map(data, function (item) {
+                                return { label: item.SystemName, value: item.SystemName };
+                            }))
+
+                        }
+                    })
+                },
+                messages: {
+                    noResults: "", results: ""
+                }
+            })
+        });
+
+
+
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#EqName").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: "/WorkPermit/SearchEquipmentName",
+                        type: "Get",
+                        dataType: "json",
+                        data: { EqName: request.term },
+                        success: function (data) {
+                            debugger
+                            response($.map(data, function (item) {
+                                return { label: item.EqName, value: item.EqName };
+                            }))
+
+                        }
+                    })
+                },
+                messages: {
+                    noResults: "", results: ""
+                }
+            })
+        });
+
+
+
+    </script>
+
+
+}
+
+
+
+
+
+
+
+
+
+

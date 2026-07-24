@@ -1,0 +1,273 @@
+﻿@model  PermitSystem.Models.JobCreation
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["JobCreationSetting"] = "class=" + "active";
+    TempData["JobCreation"] = "class=" + "active";
+}
+
+
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .textarea {
+        padding: 6px 35px !important;
+    }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-green">
+                <div class="panel-heading">Job Creation</div>
+                <div class="panel-body pan">
+                    @using (Html.BeginForm("Index", "JobCreation", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                    {
+                        <div class="form-body pal">
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>User Id</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-user"></i>
+                                            @Html.HiddenFor(model => model.JobId)
+                                            @Html.DropDownListFor(model => model.RegNo, ViewBag.EmpList as SelectList, "Employee", new { @class = "form-control", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Alloted Time</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-lock"></i>
+                                            @Html.TextBoxFor(model => model.AllotedTime, new { @placeholder = "Alloted Hours/Days", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Hours/Days</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.DropDownListFor(model => model.TimeFormat,
+                                          new List<SelectListItem>
+                                          {
+                                              new SelectListItem {Text = "Day", Value = "Day"},
+                                              new SelectListItem {Text = "Hour(s)", Value = "Hour"}
+
+                                          }
+                                          , new { @class = "form-control", @required = "true" }
+                                          )
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Job Description</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-address-card-o"></i>
+                                            @Html.TextAreaFor(model => model.JobDescription, new { @class = "form-control textarea", @required = "required", @maxlength = "500" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Remark</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-address-card-o"></i>
+                                            @Html.TextAreaFor(model => model.Remark, new { @class = "form-control textarea", @maxlength = "500" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @if (Model.JobId != null)
+                            {
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Finished/UnFinished</label>
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.DropDownListFor(model => model.JobFinishedStatus,
+                                              new List<SelectListItem>
+                                              {
+                                                  new SelectListItem {Text = "Unfinished", Value = "Unfinished"},
+                                                  new SelectListItem {Text = "Finished", Value = "Finished"}
+
+                                              }
+                                              ,
+                                              new { @class = "form-control" }
+                                              )
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box panel panel-grey">
+                <div class="panel-heading">
+                    <i class="fa fa-users" style="color:white;font-size: 17px;"></i>
+                    Job Creation List
+                </div>
+                <div class="portlet-body">
+                    <div class="row mbm">
+                        <div class="col-lg-12">
+                            <div class="table-responsive">
+                                <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Job Id
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-user" style="color:#bcbb22;font-size: 17px;"></i>
+                                                EmployeeName
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-user" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Job Finished Status
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Alloted Date
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                To be finished on
+                                            </th>
+
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Delayed By
+                                            </th>
+                                            <th class="Rmvsec">
+                                                <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                View/Edit
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    @try
+                                    {
+                                        if (ViewBag.jobCreations != null)
+                                        {
+                                            <tbody>
+
+                                                @foreach (PermitSystem.Models.JobCreation i in ViewBag.jobCreations)
+                                                {
+                                                <tr class="table_row" id="@i.JobId">
+                                                    <td>@i.JobId</td>
+                                                    <td>@i.EmployeeName</td>
+
+                                                    @if (i.JobFinishedStatus == "Finished")
+                                                    {
+                                                        <td><span class="label label-sm label-success">Finished</span></td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td><span class="label label-sm label-danger">Unfinished</span></td>
+                                                    }
+                                                    <td>@i.OnDate</td>
+                                                    <td>@i.TobeFinishedon</td>
+                                                    @if (i.Delay.Contains("-"))
+                                                    {
+                                                        <td style="color:green">@i.Delay.Replace("-"," ") <b> Before</b></td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td style="color:red">@i.Delay <b> Delay</b></td>
+                                                    }
+
+
+                                                    <td class="Rmvsec">
+                                                        <a href="/JobCreation/Index/@i.JobId" class="btn btn-warning btn-xs">
+                                                            <i class="fa fa-edit"></i>&nbsp; Edit
+                                                        </a>
+                                                        <br />
+                                                        <a href="/JobCreation/JobCreationDetails/@i.JobId" class="btn btn-warning btn-xs">
+                                                            <i class="fa fa-view"></i>&nbsp; View
+                                                        </a>
+
+                                                    </td>
+                                                </tr>
+                                                }
+                                            </tbody>
+                                        }
+
+                                    }
+                                    catch (Exception ex)
+                                    {
+
+                                        throw;
+                                    }
+
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section scripts{
+    <script>
+        $(function () {
+            $('#Finished').datepicker({
+                format: 'mm/dd/yyyy',
+            }).datepicker("setDate", 'now');
+            /* $("#Finished").datepicker();*/
+
+        });
+    </script>
+
+}
+
+

@@ -1,0 +1,159 @@
+﻿
+@{
+    ViewBag.Title = "Tag";
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkID - @Model.WId Tag Print </title>
+</head>
+
+<body>
+
+    <div id="DivIdToPrint">
+        @foreach (PermitSystem.Models.Notif n in ViewBag.workisolist)
+        {
+            <table border="solid">
+                <tr>
+                    <td colspan="2">WorkID - @Model.WId  # @n.WISId - @n.ISEqName</td>
+                </tr>
+                <tr>
+
+                    <td>PTW holder / Dept</td>
+                    <td> @Model.AsRegNo / @Model.DepartmentName</td>
+
+                </tr>
+                <tr>
+                    <td>Permit Issues Date/Time </td>
+                    <td>@Model.DateTime</td>
+                </tr>
+                <tr>
+                    <td>Isolation Start Date/Time </td>
+                    <td>@Model.FromDateTime</td>
+                </tr>
+                <tr>
+                    <td>Isolation End Date/Time</td>
+                    <td>@Model.ToDateTime</td>
+                </tr>
+                <tr>
+                    <td>Isolation Permit Type</td>
+                    <td>@Model.PermitType</td>
+                </tr>
+
+                <tr>
+                    <td>Area Name</td>
+                    <td>@Model.EqCatName</td>
+                </tr>
+                <tr>
+                    <td>System Name</td>
+                    <td>@Model.SystemName</td>
+                </tr>
+                <tr>
+                    <td>Main Equipment Name</td>
+                    <td>@Model.EqName</td>
+                </tr>
+                <tr>
+                    <td>Main Equipment Code</td>
+                    <td>@Model.Eq_Code</td>
+                </tr>
+                <tr>
+                    <td>Tagging Condition</td>
+                    <td> @Model.DepartmentName -   @n.Status</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">OFE Sign</td>
+                    <td style="text-align: center;">QR Code</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td> <div id="qr-code_@n.WISId"></div></td>
+                </tr>
+
+
+
+            </table>
+            <br />
+        }
+    </div>
+    <button class="btn btn-blue" id="printMe">Print The Tags</button>
+    <button id="capture">Save as Image</button>
+    <script src="~/admin_assets/js/jquery-1.10.2.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    @foreach (PermitSystem.Models.Notif n in ViewBag.workisolist)
+    {
+
+        <script>
+    $(function () {
+
+            $("#qr-code_@n.WISId").html("");
+
+            let qrCode;
+
+            let qrContent = @n.WISId ;
+            if (qrCode == null) {
+
+                // Generate code initially
+               let textt = qrContent.toString();
+            return new QRCode("qr-code_@n.WISId", {
+                text: textt,
+                width: 200,
+                height: 200,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H,
+            });
+            } else {
+
+                // If code already generated then make
+                // again using same object
+                qrCode.makeCode(qrContent);
+            }
+        });
+
+
+
+
+        </script>
+    }
+
+    <script>
+        $('#printMe').click(function () {
+            //window.print();
+            var divToPrint = document.getElementById('DivIdToPrint');
+
+            var newWin = window.open('', 'Print-Window');
+
+            newWin.document.open();
+
+            newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+
+            newWin.document.close();
+
+            setTimeout(function () { newWin.close(); }, 10);
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $("#capture").click(function () {
+                html2canvas(document.querySelector("#DivIdToPrint")).then(canvas => {
+                    let link = document.createElement("a");
+                    link.href = canvas.toDataURL("image/png"); // Save as PNG
+                    link.download = "captured_image.png"; // Set file name
+                    link.click();
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
+

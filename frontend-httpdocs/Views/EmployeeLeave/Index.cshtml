@@ -1,0 +1,151 @@
+﻿@model PermitSystem.Models.EmployeeLeaveSanction
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Layout.cshtml";
+
+    TempData["Employee Leave"] = "class=" + "active";
+    TempData["SetHodForLeaveSanction"] = "class=" + "active";
+}
+
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .textarea {
+        padding: 6px 35px !important;
+    }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-green">
+                <div class="panel-heading">Select HOD(s)</div>
+                <div class="panel-body pan">
+                    @using (Html.BeginForm("Index", "EmployeeLeave", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                    {
+                        <div class="form-body pal">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>User Id</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-user"></i>
+                                             @Html.DropDownListFor(model => model.EmpLeaveSanctionId, (MultiSelectList)ViewBag.HODList, new { multiple = "multiple", @class = "chosen-select form-control", @id = "second" })
+                                            <input type="hidden" id="hiddensurid" name="Name" value="" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+            <div class="col-lg-12">
+                <div class="portlet box panel panel-grey">
+                    <div class="panel-heading">
+                        <i class="fa fa-users" style="color:white;font-size: 17px;"></i>
+                        HOD(s) List
+                    </div>
+                    <div class="portlet-body">
+                        <div class="row mbm">
+                            <div class="col-lg-12">
+                                <div class="table-responsive">
+                                    <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                        <thead>
+                                            <tr>
+                                                <th>
+                                                    <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Reg No
+                                                </th>
+
+                                                <th>
+                                                    <i class="fa fa-user" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Name
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-user" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    AssignDate
+                                                </th>
+                                               
+                                            </tr>
+                                        </thead>
+                                        @if (ViewBag.forLeavelst != null)
+                                        {
+                                            <tbody>
+
+                                                @foreach (PermitSystem.Models.SetHODForLeave i in ViewBag.forLeavelst)
+                                                {
+                                                    <tr class="table_row" id="@i.EmployeeId">
+                                                        <td>@i.EmployeeId</td>
+                                                        <td>@i.Name</td>
+                                                        <td>@i.OnDate</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        }
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+</div>
+<script src="~/Scripts/jquery-3.4.1.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.4.2/chosen.jquery.min.js"></script>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.4.2/chosen.css" rel="stylesheet" type="text/css" />
+
+<script>
+    $(".chosen-select").chosen();
+    $('button').click(function () {
+        $(".chosen-select").val('').trigger("chosen:updated");
+    });
+
+
+
+</script>
+
+<script>
+
+    $("#second").change(function () {
+        var selMulti = $.map($("#second option:selected"), function (el, i) {
+            return $(el).val() + '|' + $(el).text();
+        });
+        $("#hiddensurid").val(selMulti.join(", "));
+
+        console.log($("#hiddensurid").val(selMulti.join(", ")));
+    });
+</script>

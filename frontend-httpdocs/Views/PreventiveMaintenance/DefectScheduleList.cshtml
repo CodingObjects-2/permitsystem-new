@@ -1,0 +1,903 @@
+﻿
+
+@model PermitSystem.Models.Notif
+@{
+    ViewBag.Title = "Defect Schedule List";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["PMSchedule"] = "class=" + "active";
+    TempData["DefectScheduleList"] = "class=" + "active";
+    HttpCookie logincookiePermit = Request.Cookies["PermitSystem"];
+}
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .pdetail {
+        font-weight: 800 !important;
+    }
+
+    .page-content textarea {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .page-content .dFlex .form-group {
+        display: flex;
+    }
+
+        .page-content .dFlex .form-group .pdetail {
+            margin-right: 6px;
+        }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+
+
+    @if (Model.Not_Id != null && Model.Not_Id != "")
+    {
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-green">
+                    <div class="panel-heading">Defect Schedule Detail</div>
+                    <div class="panel-body pan">
+
+                        @Html.HiddenFor(model => model.Not_Id)
+                        <div class="form-body pal">
+                            <div class="row dFlex">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Notification Id :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.NotTypID</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Issued DateTime :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.DateTime</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Department :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.DepartmentName</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Area :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.EqCatName</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">System :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.SystemName</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Equiment Code :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.Eq_Code</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Equiment :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.EqName</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Priority :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.Priority</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Type Of Notification :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.TypeOfNot</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="pdetail">Explanation :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.Explanation</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row dFlex">
+                                @if (Model.UserId != "" && Model.UserId != null)
+                                {
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="pdetail">Assign To :</label>
+                                            <div class="input-icon">
+                                                <p>
+                                                    @Model.UserId
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Work Status :</label>
+                                        <div class="input-icon">
+                                            <p>@Model.WorkStatus</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="pdetail">Raised By:</label>
+                                        <div class="input-icon">
+                                            <p>@Model.IssuedBy</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @if (ViewBag.Imglists != null)
+                            {
+                                <div class="row dFlex">
+                                    <div class="col-md-12">
+                                        <span id="myimgprev"></span>
+
+                                        @if (ViewBag.Imglists != null)
+                                        {
+                                            foreach (PermitSystem.Models.Notif img in ViewBag.Imglists)
+                                            {
+                                                <div class="col-md-2" style="display: inline-block;border: 1px solid #CAC6C6;padding:0; ">
+                                                    <img src="@img.Image.Replace("~", "")" style="width:100%;" />
+                                                </div>
+
+                                            }
+                                        }
+
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                if (Model.VideoUrl != null && Model.VideoUrl != "")
+                                {
+                                    if (File.Exists(Server.MapPath(Model.VideoUrl)))
+                                    {
+                                        <div class="row dFlex">
+                                            <div class="col-md-12">
+                                                <video src="@Model.VideoUrl" autoplay controls style="width:50%"></video>
+                                            </div>
+                                        </div>
+                                    }
+
+                                }
+
+                            }
+                            <hr />
+                            @if (logincookiePermit["UType"] == "SUPERADMIN")
+                            {
+
+                                <div class="panel-heading" style="color: #FFFFFF; background: #488c6c; border-color: #488c6c !important;font-size:16px;">Add Date and Time </div>
+                                <div class="panel-body pan">
+                                    <div class="form-body pal">
+                                        @using (Html.BeginForm("ScheduleMasterAsync", "PreventiveMaintenance", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                                        {
+                                            <div class="row">
+                                                @Html.HiddenFor(model => model.Not_Id)
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Schedule Title</label>
+                                                        @if (Model.TYPE == "v")
+                                                        {
+                                                            <div class="input-icon">
+                                                                @*<i class="fa fa-adjust"></i>*@
+                                                                @Html.TextBoxFor(model => model.ScheduleTitle, new { @disabled = "true", @placeholder = "Resource Title", @class = "form-control", @required = "required" })
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="input-icon">
+                                                                @*<i class="fa fa-adjust"></i>*@
+                                                                @Html.TextBoxFor(model => model.ScheduleTitle, new { @placeholder = "Schedule Title", @class = "form-control", @required = "required" })
+                                                            </div>
+                                                        }
+
+                                                    </div>
+                                                </div>
+                                                @*<div class="col-md-2">
+                                                        <div class="form-group">
+                                                            <label>Day</label>
+                                                            @if (Model.TYPE == "v")
+                                                            {
+                                                                <div class="input-icon">
+                                                                    <i class="fa fa-adjust"></i>
+                                                                    @Html.TextBoxFor(model => model.Day, new { @disabled = "true", @placeholder = "Enter Day", @class = "form-control", @required = "required" })
+                                                                </div>
+                                                            }
+                                                            else
+                                                            {
+                                                                <div class="input-icon">
+                                                                    <i class="fa fa-adjust"></i>
+                                                                    @Html.TextBoxFor(model => model.Day, new { @type = "number", @placeholder = "Day", @class = "form-control", @required = "required" })
+                                                                </div>
+                                                            }
+
+                                                        </div>
+                                                    </div>*@
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label>Run Frequency</label>
+                                                        @if (Model.TYPE == "v")
+                                                        {
+                                                            <div class="input-icon">
+                                                                @*<i class="fa fa-adjust"></i>*@
+                                                                @Html.TextBoxFor(model => model.RunFrequency, new { @disabled = "true", @placeholder = "Enter Run Frequency", @class = "form-control", @required = "required" })
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="input-icon">
+                                                                @*<i class="fa fa-adjust"></i>*@
+                                                                @Html.TextBoxFor(model => model.RunFrequency, new { @type = "number", @placeholder = "Run Frequency", @class = "form-control", @required = "required" })
+                                                            </div>
+                                                        }
+
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label>Day/Month/Year</label>
+                                                        @if (Model.TYPE == "v")
+                                                        {
+                                                            <div class="input-icon">
+                                                                @*<i class="fa fa-adjust"></i>*@
+                                                                @Html.DropDownListFor(model => model.DMY,
+                                                       new List<SelectListItem>
+                                                       {
+
+
+                                                                       new SelectListItem {Text = "MONTH", Value = "M"}
+
+
+                                                       }
+                                                       , new { @disabled = "true", @class = "form-control", @required = "true" }
+                                                       )
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="input-icon">
+                                                                @*<i class="fa fa-adjust"></i>*@
+                                                                @Html.DropDownListFor(model => model.DMY,
+                                                       new List<SelectListItem>
+                                                       {
+
+
+
+                                                                       new SelectListItem {Text = "MONTH", Value = "M"}
+
+
+                                                       }
+                                                       , new { @class = "form-control", @required = "true" }
+                                                       )
+                                                            </div>
+                                                        }
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+
+
+
+
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Start Date Time</label>
+                                                        @if (Model.TYPE == "v")
+                                                        {
+                                                            <div class='input-group date' id='datetimepicker6'>
+                                                                @Html.TextBoxFor(model => model.StartDateTime, new { @disabled = "true", @class = "form-control", @required = "required", @placeholder = "From DateTime" })
+                                                                <span class="input-group-addon">
+                                                                    <span class="glyphicon glyphicon-calendar"></span>
+                                                                </span>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class='input-group date' id='datetimepicker6'>
+                                                                @Html.TextBoxFor(model => model.StartDateTime, new { @class = "form-control", @required = "required", @placeholder = "From DateTime" })
+                                                                <span class="input-group-addon">
+                                                                    <span class="glyphicon glyphicon-calendar"></span>
+                                                                </span>
+                                                            </div>
+                                                        }
+
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>IsActive</label>
+                                                        @if (Model.TYPE == "v")
+                                                        {
+                                                            <div class="input-icon">
+                                                                @*<i class="fa fa-adjust"></i>*@
+
+                                                                @Html.DropDownListFor(model => model.IsActive,
+                                                       new List<SelectListItem>
+                                                       {
+                                                                      new SelectListItem {Text = "ACTIVE", Value = "True"},
+                                                                      new SelectListItem {Text = "INACTIVE", Value = "False"}
+
+                                                       }
+                                                       , new { @class = "form-control", @required = "true", @disabled = "true" }
+                                                       )
+
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="input-icon">
+                                                                @*<i class="fa fa-adjust"></i>*@
+
+                                                                @Html.DropDownListFor(model => model.IsActive,
+                                                       new List<SelectListItem>
+                                                       {
+                                                                      new SelectListItem {Text = "ACTIVE", Value = "True"},
+                                                                      new SelectListItem {Text = "INACTIVE", Value = "False"}
+
+                                                       }
+                                                       , new { @class = "form-control", @required = "true" }
+                                                       )
+
+                                                            </div>
+                                                        }
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                @if (Model.TYPE != "v")
+                                                {
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                                        </div>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+
+                                                }
+
+
+                                            </div>
+                                        }
+                                    </div>
+                                </div><div class="col-lg-12">
+                                    <div class="portlet box panel panel-grey">
+                                        <div class="panel-heading">
+                                            <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                                            Schedule List
+                                        </div>
+                                        <div class="portlet-body">
+                                            <div class="row mbm">
+                                                <div class="col-lg-12">
+                                                    <div class="table-responsive">
+                                                        <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>
+                                                                        <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                        Schedule Id
+                                                                    </th>
+
+                                                                    <th>
+                                                                        <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                        Schedule Title
+                                                                    </th>
+                                                                    <th>
+                                                                        <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                        DMY
+                                                                    </th>
+                                                                    <th>
+                                                                        <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                        Run Frequency
+                                                                    </th>
+
+                                                                    <th>
+                                                                        <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                        Scheduled Date Time
+                                                                    </th>
+                                                                    <th>
+                                                                        <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                        OnDate
+                                                                    </th>
+
+                                                                    <th>
+                                                                        <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                        Status
+                                                                    </th>
+                                                                    @*<th class="Rmvsec">
+                                                                            <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                                            View/Edit
+                                                                        </th>*@
+                                                                </tr>
+                                                            </thead>
+                                                            @if (ViewBag.ScheduleList != null)
+                                                            {
+                                                                <tbody>
+
+                                                                    @foreach (PermitSystem.Models.ScheduleMaster i in ViewBag.ScheduleList)
+                                                                    {
+                                                                        <tr class="table_row" id="@i.ScheduleId">
+                                                                            <td>@i.ScheduleId</td>
+
+                                                                            <td>@i.ScheduleTitle</td>
+                                                                            <td>@i.DMY</td>
+
+                                                                            <td>@i.RunFrequency</td>
+
+                                                                            <td>@i.StartDateTime</td>
+                                                                            <td>@i.OnDate</td>
+                                                                            @if (i.IsActive == "True")
+                                                                            {
+                                                                                <td><span class="label label-sm label-success">ACTIVE</span></td>
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <td><span class="label label-sm label-danger">INACTIVE</span></td>
+                                                                            }
+                                                                            @*<td class="Rmvsec">
+                                                                                    <a href="/PreventiveMaintenance/ScheduleMaster?eqid=@i.EqId&schid=@i.ScheduleId&af=v" class="btn btn-info btn-xs">
+                                                                                        <i class="fa fa-eye"></i>&nbsp; View
+                                                                                    </a>
+                                                                                    <a href="/PreventiveMaintenance/ScheduleMaster?eqid=@i.EqId&schid=@i.ScheduleId" class="btn btn-warning btn-xs">
+                                                                                        <i class="fa fa-edit"></i>&nbsp; Edit
+                                                                                    </a>
+
+                                                                                </td>*@
+                                                                        </tr>
+                                                                    }
+                                                                </tbody>
+                                                            }
+
+
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                @*else if (logincookiePermit["DName"] != Model.DepartmentName && logincookiePermit["UType"] == "SUPERADMIN")
+                                             {
+                                                 <div class="panel-heading" style="color: #FFFFFF; background: #488c6c; border-color: #488c6c !important;font-size:16px;">Notification Review </div>
+                                                 <div class="panel-body pan">
+                                                     <div class="form-body pal">
+                                                         <div class="row">
+                                                             <div class="col-md-6">
+                                                                 <div class="form-group">
+                                                                     <label>Accept/Deny Work</label>
+                                                                     <div class="input-icon">
+                                                                         <i class="fa fa-adjust"></i>
+                                                                         @Html.DropDownListFor(model => model.IsAccept,
+                                         new List<SelectListItem>
+                                         {
+                                                                                new SelectListItem {Text = "Select", Value = ""},
+                                                                               new SelectListItem {Text = "Accept", Value = "Accept"},
+                                                                               new SelectListItem {Text = "Pending", Value = "Pending"}
+
+                                         }
+                                         , new { @class = "form-control", @required = "true" }
+                                         )
+                                                                     </div>
+                                                                 </div>
+                                                             </div>
+                                                             <div class="col-md-6">
+                                                                 <div class="form-group">
+                                                                     <label>Change Type Of Notification</label>
+                                                                     <div class="input-icon">
+                                                                         <i class="fa fa-adjust"></i>
+                                                                         @Html.DropDownListFor(model => model.TypeOfNot,
+                                    new List<SelectListItem>
+                                    {
+                                                                          new SelectListItem {Text = "Equipment Failure", Value = "Equipment Failure"},
+                                                                          new SelectListItem {Text = "Unit shutdown", Value = "Unit shutdown"},
+                                                                          new SelectListItem {Text = "Normal defect", Value = "Normal defect "},
+
+                                    }
+                                    , new { @class = "form-control", @required = "true" })
+                                                                         <input type="hidden" name="change" id="change" />
+                                                                     </div>
+                                                                 </div>
+                                                             </div>
+                                                         </div>
+                                                         <div class="row" style="display:none;" id="rea">
+                                                             <div class="col-md-12">
+                                                                 <div class="form-group">
+                                                                     <label>Reason</label>
+                                                                     <div class="input-icon">
+                                                                         <i class="fa fa-adjust"></i>
+                                                                         @Html.TextAreaFor(model => model.Reason, 5, 6, new { @placeholder = "Reason", @class = "form-control textarea" })
+                                                                     </div>
+                                                                 </div>
+                                                             </div>
+                                                         </div>
+                                                         <div class="row">
+
+                                                             <div class="col-md-4">
+                                                                 <div class="form-group">
+                                                                     <button id="Submit123" type="submit" class="btn btn-success" style="margin-top:23px; float:left">Submit Notification Review</button>
+                                                                 </div>
+                                                             </div>
+                                                             <div class="col-md-2">
+                                                                 <div class="form-group">
+                                                                     <button id="OR123" type="button" class="btn btn-danger" style="margin-top:23px; float:left">OR</button>
+                                                                 </div>
+                                                             </div>
+                                                             <div class="col-md-6">
+                                                                 <div class="form-group">
+                                                                     <button id="Change123" type="button" class="btn btn-warning" style="margin-top:23px; float:left">Request For Notification Edit</button>
+                                                                 </div>
+                                                             </div>
+                                                         </div>
+                                                     </div>
+                                                 </div>
+                                             }
+                                             else
+                                             {
+
+                                             }*@
+
+
+                            }
+
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-green">
+                    <div class="panel-heading">Defect Schedule List By Date wise</div>
+                    <div class="panel-body pan">
+                        @using (Html.BeginForm("DefectScheduleList", "PreventiveMaintenance", FormMethod.Get, new { @class = "", enctype = "multipart/form-data" }))
+                        {
+                            <div class="form-body pal">
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>IsActive</label>
+
+
+                                            <div class="input-icon">
+
+                                                @Html.DropDownListFor(model => model.WorkStatus,
+                                       new List<SelectListItem>
+                                       {
+                                                      new SelectListItem {Text = "Today's", Value = "today"},
+                                                      new SelectListItem {Text = "Current Week", Value = "week"},
+                                                       new SelectListItem {Text = "Current Month", Value = "month"},
+                                                       new SelectListItem {Text = "Custom", Value = "custom"}
+
+
+                                       }
+                                       , new { @class = "form-control", @required = "true" }
+                                       )
+
+                                            </div>
+
+
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group dte" style="display:none" >
+                                            <label>Select Department</label>
+                                            <div class="input-icon">
+                                                <i class="fa fa-adjust"></i>
+                                                <div class='input-group date' id='datetimepicker6'>
+                                                    @Html.TextBoxFor(model => model.StartDateTime, new { @class = "form-control",  @placeholder = "From DateTime" })
+                                                    <span class="input-group-addon">
+                                                        <span class="glyphicon glyphicon-calendar"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group dte" style="display:none">
+                                            <label>Select Department</label>
+                                            <div class="input-icon">
+                                                <i class="fa fa-adjust"></i>
+                                                <div class='input-group date' id='datetimepicker7'>
+                                                    @Html.TextBoxFor(model => model.EndDateTime, new { @class = "form-control", @placeholder = "From DateTime" })
+                                                    <span class="input-group-addon">
+                                                        <span class="glyphicon glyphicon-calendar"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="portlet box panel panel-grey">
+                    <div class="panel-heading">
+                        <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                        Defect Schedule Lists
+                    </div>
+                    <div class="portlet-body">
+                        <div class="row mbm">
+                            <div class="col-lg-12">
+                                <div class="table-responsive">
+                                    <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                        <thead>
+                                            <tr>
+                                                <th>
+                                                    <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Schedule Id
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Schedule Title
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Schedule Date Time
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Assign To
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Department
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Area
+                                                </th>
+                                                @*<th>
+                                                        <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                        System
+                                                    </th>*@
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Equiment Code
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Equiment Name
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Explanation
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Priority
+                                                </th>
+                                                <th class="Rmvsec">
+                                                    <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                    Schedule Status
+                                                </th>
+                                                <th class="Rmvsec">
+                                                    <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                    Action
+                                                </th>
+
+                                            </tr>
+                                        </thead>
+                                        @if (ViewBag.Notiflists != null)
+                                        {
+                                            <tbody>
+
+                                                @foreach (PermitSystem.Models.Notif i in ViewBag.Notiflists)
+                                                {
+                                                    <tr class="table_row" id="@i.ScheduleId">
+                                                        <td>@i.ScheduleId</td>
+                                                        <td>@i.ScheduleTitle</td>
+                                                        <td>@i.DateTime</td>
+                                                        <td>@i.UserId</td>
+                                                        <td>@i.DepartmentName</td>
+                                                        <td>@i.EqCatName</td>
+                                                        @*<td>@i.SystemName</td>*@
+                                                        <td>@i.Eq_Code</td>
+                                                        <td>@i.EqName</td>
+                                                        <td>
+                                                            @i.Explanation
+                                                        </td>
+                                                        <td>@i.Priority</td>
+                                                        <td class="Rmvsec">
+                                                            @if (i.Status == "GENERATED")
+                                                            {
+                                                                <a class="btn btn-success btn-xs">
+                                                                    &nbsp; @i.Status
+                                                                </a>
+                                                            }
+                                                            else if (i.Status == "PENDING")
+                                                            {
+                                                                <a class="btn btn-info btn-xs">
+                                                                    &nbsp; @i.Status
+                                                                </a>
+                                                            }
+
+
+                                                        </td>
+                                                        <td class="Rmvsec">
+
+                                                            @if (i.Status != "GENERATED")
+                                                            {
+                                                                <a onclick="GeneratePM('@i.Not_Id', '@i.ScheduleCal_Id')" class="btn btn-warning btn-xs">
+                                                                    <i class="fa fa-eye"></i>&nbsp; Generate
+                                                                </a>
+                                                            }
+
+
+
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        }
+
+
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+
+
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    //$('#IsAccept').change(function () {
+    //    var a = $(this).val();
+    //    if (a == "Pending") {
+    //        $('#rea').show();
+    //        $('#Reason').prop("required", true);
+    //    }
+    //    else {
+    //        $('#rea').hide();
+    //        $('#Reason').prop("required", false);
+    //    }
+    //});
+    $('#Change123').click(function () {
+        $('#change').val('yes');
+        $('#NotificationReview').submit();
+    });
+
+    $(function () {
+        $('#datetimepicker6').datetimepicker();
+        $('#datetimepicker7').datetimepicker({
+            useCurrent: false //Important! See issue #1075
+        });
+        $('#datetimepicker6').on('dp.change', function (e) {
+            $('#datetimepicker7').data("DateTimePicker").minDate(e.date);
+        });
+        $("#datetimepicker7").on("dp.change", function (e) {
+            $('#datetimepicker6').data("DateTimePicker").maxDate(e.date);
+        });
+    });
+
+
+    function GeneratePM(Not_Id, ScheduleCal_Id) {
+        //  var cmnt_text = $("#cmnt_text").val();
+
+
+
+        if (confirm("Are you sure you want to Generate this PM?")) {
+            $.getJSON('/PreventiveMaintenance/GeneratePM?Not_Id=' + Not_Id + '&ScheduleCal_Id=' + ScheduleCal_Id, function (data) {
+
+                if (data = "success") {
+                    alert("PM Generated Successfully...Please Check Defect Review");
+                    window.location.reload();
+                }
+                else {
+
+                    alert("Something Wrong");
+                }
+            });
+        }
+        return false;
+
+
+    }
+
+
+
+    $('#WorkStatus').change(function () {
+        var a = $(this).val();
+        if (a == "custom") {
+          //  alert();
+            $('.dte').css("display","inline");
+
+          //  $('#Reason').prop("required", true);
+        }
+        else {
+          //  $('#dte').hide();
+            $('.dte').css("display", "none");
+          //  $('#Reason').prop("required", false);
+        }
+    });
+</script>
+
+
+
+
+
+

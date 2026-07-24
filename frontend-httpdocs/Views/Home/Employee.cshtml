@@ -1,0 +1,309 @@
+﻿@model PermitSystem.Models.Employee
+@{
+    ViewBag.Title = "Employee";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    var info = Model;
+    TempData["Employee"] = "class=" + "active";
+    TempData["AddEmployee"] = "class=" + "active";
+}
+
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .textarea {
+        padding: 6px 35px !important;
+    }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-green">
+                <div class="panel-heading">Employee</div>
+                <div class="panel-body pan">
+                    @using (Html.BeginForm("Employee", "Home", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                    {
+                        <div class="form-body pal">
+
+                            <div class="row">
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>User Id</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-user"></i>
+                                            @Html.HiddenFor(model => model.RegNo)
+                                            @Html.TextBoxFor(model => model.UserId, new { @placeholder = "User Id", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>Password</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-lock"></i>
+                                            @Html.TextBoxFor(model => model.Password, new { @placeholder = "Password", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>Name</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.TextBoxFor(model => model.Name, new { @placeholder = "Name", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-envelope-o"></i>
+                                            @Html.TextBoxFor(model => model.EmailId, new { @placeholder = "Email", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>DOB</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-calendar"></i>
+                                            @Html.TextBoxFor(model => model.DOB, new { @placeholder = "DOB", @required = "required", @class = "form-control", @type = "date" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>Gender</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-venus"></i>
+                                            @Html.DropDownListFor(model => model.Gender,
+                                              new List<SelectListItem>
+                                              {
+                                                  new SelectListItem {Text = "Male", Value = "M"},
+                                                  new SelectListItem {Text = "Female", Value = "F"}
+
+                                              }
+                                              , new { @class = "form-control", @required = "true" }
+                                              )
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>Department</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-user"></i>
+                                            @Html.DropDownListFor(model => model.DeptId, ViewBag.Deptlist as SelectList, "Department", new { @class = "form-control", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>Designation</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-user"></i>
+                                            @Html.DropDownListFor(model => model.DesId, ViewBag.Deslist as SelectList, "Designation", new { @class = "form-control", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-12 col-md-12">
+                                    <div class="form-group">
+                                        <label>Address</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-address-card-o"></i>
+                                            @Html.TextAreaFor(model => model.EmpAddress, new { @class = "form-control textarea", @required = "required", @maxlength = "500" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>Contact No</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-phone"></i>
+                                            @Html.TextBoxFor(model => model.ContactNo, new { @class = "form-control", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>UserType</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-user"></i>
+                                            @Html.DropDownListFor(model => model.UserType,
+                                                      new List<SelectListItem>
+                                                      {
+                                                          new SelectListItem {Text = "Admin", Value = "SUPERADMIN"},
+                                                          new SelectListItem {Text = "Employee", Value = "EMPLOYEE"},
+                                                           new SelectListItem {Text = "Operation Field Engineer", Value = "OFE"},
+                                                          new SelectListItem {Text = "Shift In Charge", Value = "ShiftInCharge"},
+                                                            new SelectListItem {Text = "Safety", Value = "SAFETY"}
+
+                                                      }
+                                                      , new { @class = "form-control", @required = "true" }
+                                                      )
+                                        </div>
+                                    </div>
+                                </div>
+                                @if (Model.IsActive != null)
+                                {
+                                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                        <div class="form-group">
+                                            <label>Is-Active</label>
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.DropDownListFor(model => model.IsActive,
+                                                      new List<SelectListItem>
+                                                      {
+                                                          new SelectListItem {Text = "Active", Value = "True"},
+                                                          new SelectListItem {Text = "In-Active", Value = "False"}
+
+                                                      }
+                                                      , new { @class = "form-control", @required = "true" }
+                                                      )
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box panel panel-grey">
+                <div class="panel-heading">
+                    <i class="fa fa-users" style="color:white;font-size: 17px;"></i>
+                    Employee List
+                </div>
+                <div class="portlet-body">
+                    <div class="row mbm">
+                        <div class="col-lg-12">
+                            <div class="table-responsive">
+                                <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Reg No
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-user" style="color:#bcbb22;font-size: 17px;"></i>
+                                                UserId
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-user" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Name
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                UserType
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Is-Active
+                                            </th>
+                                            <th class="Rmvsec">
+                                                <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                View/Edit
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    @if (ViewBag.Emplist != null)
+                                    {
+                                        <tbody>
+
+                                            @foreach (PermitSystem.Models.Employee i in ViewBag.Emplist)
+                                            {
+                                                <tr class="table_row" id="@i.RegNo">
+                                                    <td>@i.RegNo</td>
+                                                    <td>@i.UserId</td>
+                                                    <td>@i.Name</td>
+                                                    @if (i.UserType == "ADMIN")
+                                                    {
+                                                        <td>Admin</td>
+                                                    }
+                                                    else if (i.UserType == "ShiftInCharge")
+                                                    {
+                                                        <td>Shift In-Charge</td>
+                                                    }
+                                                    else if (i.UserType == "OFE")
+                                                    {
+                                                        <td>Operation Field Engineer</td>
+                                                    }
+                                                    else if (i.UserType == "SAFETY")
+                                                    {
+                                                        <td>Safety</td>
+                                                    }
+                                                    else if (i.UserType == "SUPERADMIN")
+                                                    {
+                                                        <td>SUPER ADMIN</td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td>Employee</td>
+                                                    }
+                                                    @if (i.IsActive == "True")
+                                                    {
+                                                        <td><span class="label label-sm label-success">ACTIVE</span></td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td><span class="label label-sm label-danger">DEACTIVE</span></td>
+                                                    }
+                                                    <td class="Rmvsec">
+                                                        <a href="/Home/Employee/@i.RegNo" class="btn btn-warning btn-xs">
+                                                            <i class="fa fa-edit"></i>&nbsp; Edit
+                                                        </a>
+
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    }
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+

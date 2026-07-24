@@ -1,0 +1,161 @@
+﻿@model PermitSystem.Models.EquimentP
+@{
+    ViewBag.Title = "Model";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    var info = Model;
+    TempData["EquimentMaster"] = "class=" + "active";
+    TempData["Model"] = "class=" + "active";
+}
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-green">
+                <div class="panel-heading">Model Master</div>
+                <div class="panel-body pan">
+                    @using (Html.BeginForm("Model", "Equiment", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                    {
+                        <div class="form-body pal">
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Model Name</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.HiddenFor(model => model.ModelId)
+                                            @Html.TextBoxFor(model => model.ModelName, new { @placeholder = "Model Name", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>IsActive</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.DropDownListFor(model => model.IsActive,
+                                              new List<SelectListItem>
+                                              {
+                                                  new SelectListItem {Text = "ACTIVE", Value = "True"},
+                                                  new SelectListItem {Text = "INACTIVE", Value = "False"}
+
+                                              }
+                                              , new { @class = "form-control", @required = "true" }
+                                              )
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box panel panel-grey">
+                <div class="panel-heading">
+                    <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                    Model List
+                </div>
+                <div class="portlet-body">
+                    <div class="row mbm">
+                        <div class="col-lg-12">
+                            <div class="table-responsive">
+                                <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Model Id
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Model Name
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Status
+                                            </th>
+                                            <th class="Rmvsec">
+                                                <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                View/Edit
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    @if (ViewBag.ModelList != null)
+                                    {
+                                        <tbody>
+
+                                            @foreach (PermitSystem.Models.EquimentP i in ViewBag.ModelList)
+                                            {
+                                                <tr class="table_row" id="@i.ModelId">
+                                                    <td>@i.ModelId</td>
+                                                    <td>@i.ModelName</td>
+                                                    @if (i.IsActive == "True")
+                                                    {
+                                                        <td><span class="label label-sm label-success">ACTIVE</span></td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td><span class="label label-sm label-danger">INACTIVE</span></td>
+                                                    }
+                                                    <td class="Rmvsec">
+                                                        <a href="/Equiment/Model/@i.ModelId" class="btn btn-warning btn-xs">
+                                                            <i class="fa fa-edit"></i>&nbsp; Edit
+                                                        </a>
+
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    }
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+

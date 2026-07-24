@@ -1,0 +1,1241 @@
+﻿@model PermitSystem.Models.Notif
+@{
+    Layout = null;
+    DateTime now = DateTime.Now.AddMinutes(840);
+    int a = 0;
+
+}
+
+<html>
+<style>
+    table, th, td {
+        border: 1px solid black;
+        border-collapse: collapse;
+        padding: 5px;
+        margin: 5px;
+    }
+
+    /* h1, h3 {
+        text-align: center;
+    }*/
+</style>
+<style media="print">
+    @@page {
+        size: auto;
+        margin: 0;
+    }
+</style>
+
+<body>
+    @*<button id="printMe">Print</button>*@
+    <!--<p align="right">-->
+    @*<button style="font-size:24px;color:red" id="printMe" class="btn btn-default btn-outline" type="button"> <span><i class="fa fa-print"></i> Print</span> </button>*@
+    <!--<button style="font-size:24px;color:red" class="btn btn-default btn-outline" type="button" onclick="openModal()"> <span><i class="fa fa-print"></i> Print</span> </button>
+
+
+    </p>-->
+
+
+    <div id="printableArea">
+        <div class="top-sec" style="display: flex;flex-direction: row;justify-content: space-between;">
+            <div class="logo">
+                <img src="/DataImages/logo.jpeg" alt="Girl in a jacket" width="auto" height="auto" style="
+       width: 150px;
+       padding: 10px;">
+            </div>
+            <div class="toparea">
+                <div class="printtext">
+                    <h1>Kushiara Power Company Limited</h1>
+                    <h3>Moinpur,Fenchujang,Sylhet.</h3>
+                    <h3>
+                        Permit for Lock-out/Tag-out
+                        @*Clearance Permit <br>
+                            ( Maintenance Copy )*@
+                    </h3>
+                </div>
+            </div>
+            @*<div class="print" style=" padding: 20px 20px 0 0;">
+                    <button style="font-size: 24px;display: flex;color:red;flex-direction: column;justify-content: center;"  class="btn btn-default btn-outline" type="button"onclick="openModal()"> <span>Select Option</span> </button>
+                </div>*@
+        </div>
+
+
+        <!-- <table style="width:40%">
+          <tr>
+            <th colspan="2" >1</th>
+          </tr>
+          <th >3</th>
+          <th>4</th>
+          <tr>
+          </tr>
+
+        </table> -->
+        <table border="1"
+               align="left" width: 50%>
+
+
+            <tr>
+                <th colspan="2">EMERGENCY CONTACT No. 01708498383</th>
+
+
+            </tr>
+            <tr>
+                <td>Fire Station </td>
+
+                <td>@Model.FireStationNo</td>
+
+            </tr>
+            <tr>
+                <td>OHC/Ambulance</td>
+                <td>@Model.AmbulanceNo</td>
+
+            </tr>
+        </table>
+
+        <table border="1"
+               align="right" width: 50%>
+
+
+            <tr>
+                <th>Print Date / Time</th>
+                <th>@now</th>
+
+            </tr>
+            <tr>
+                <td>LO/TO  No.</td>
+                <td>@Model.Loto</td>
+
+            </tr>
+            @*<tr>
+                    <td>LOTO Box No.</td>
+                    <td colspan="5"></td>
+                </tr>*@
+        </table>
+        <br>
+        <br>
+
+        <table width="100%">
+            <tr>
+
+                <th>Defect Type </th>
+                <th>Defect No. </th>
+                <th>Defect Description</th>
+                <th>Defect Raised By </th>
+                <th>Dept</th>
+                <th>Defect Date Time </th>
+
+            </tr>
+
+
+
+            <tr>
+                <td>@Model.TypeOfNot </td>
+                <td>@Model.NotTypID</td>
+                <td>@Model.Explanation </td>
+                <td>@Model.RaisedBy</td>
+                <td>@Model.DepartmentName</td>
+                <td>@Model.DateTime</td>
+
+            </tr>
+        </table>
+        <table width="100%">
+            <tr>
+
+                <th>Functional Loc. </th>
+                <th>Equip. Code </th>
+                <th>Equip Name</th>
+
+
+            </tr>
+
+
+
+            <tr>
+                <td>@Model.EqCatName - @Model.SystemName</td>
+                <td>@Model.Eq_Code </td>
+                <td>@Model.EqName </td>
+
+
+            </tr>
+        </table>
+
+        @*<table width="100%">
+                <tr>
+
+                    <th>Defect Details : </th>
+                    <th>PM-U#2 ACW STRAINER 2A</th>
+                </tr>
+            </table>*@
+        <table width="100%">
+            <tr>
+
+                <th>Permit Details </th>
+
+            </tr>
+        </table>
+        <table width="100%">
+            @*<tr>
+
+                    <th colspan="3">       </th>
+
+                    <th colspan="2">Valid From </th>
+
+                    <th colspan="2">Valid To </th>
+
+                </tr>*@
+            <tr>
+                <th>Permit Type</th>
+                <th>Permit No. </th>
+                <th>Sanction Authority  </th>
+                <th>Start Date Time</th>
+                <th>End Date Time</th>
+
+
+            </tr>
+            <tr>
+
+                <td>@Model.PermitType </td>
+                <td>@Model.WId</td>
+                <td>@Model.SanctionAuthority</td>
+                <td>@Model.FromDateTime</td>
+                <td>@Model.ToDateTime</td>
+
+            </tr>
+        </table>
+        <table width="100%">
+            <tr>
+
+
+                <th>Declaration by Safety Permit Holder</th>
+                <!-- <th>Date</th>
+                <th>Time</th>
+                <th>Signature</th> -->
+
+            </tr>
+            <tr>
+                <td>I have checked that all Safety precuations are appropriately taken for maintenance job against this PTW</td>
+
+
+
+            </tr>
+
+
+
+
+        </table>
+        @if (Model.PermitType == "Isolation")
+        {
+            <table width="100%">
+                <tr>
+                    <th>Permit Type</th>
+                    <th>Name</th>
+                    <th>Department </th>
+                    <th>Start Date Time</th>
+                    <th>End Date Time</th>
+                    @*<th> Signature of Maintenance Engg.</th>*@
+                    <th> Signature of Safety in-charge</th>
+
+
+                </tr>
+                @if (ViewBag.adisolist != null)
+                {
+                    foreach (PermitSystem.Models.Notif nn in ViewBag.adisolist)
+                    {
+                        <tr>
+
+                            <td>@nn.ADWorkName</td>
+                            <td>@nn.AdPermitBy</td>
+                            <td>@Model.SanctionAuthorityA</td>
+                            <td>@Model.ADFromDateTime</td>
+                            <td>@Model.ADToDateTime</td>
+                            <td></td>
+
+                        </tr>
+                    }
+                }
+
+
+            </table>
+        }
+        <table width="100%">
+            <tr>
+
+                @*<th>Details Of @Model.TypeOfNot</th>*@
+                <th>Details of Safety Precaution</th>
+
+            </tr>
+        </table>
+        <table width="100%" id="detailsoffirst">
+            @if (ViewBag.eqprelist != null)
+            {
+                <tr>
+                    <th> </th>
+                    <th> Precautions: @Model.TypeOfNot-@Model.NotTypID</th>
+
+                </tr>
+            }
+            @if (ViewBag.eqprelist != null)
+            {
+                foreach (PermitSystem.Models.Notif item in ViewBag.eqprelist)
+                {
+                    <tr>
+                        <td>@item.Heading</td>
+                        <td></td>
+                    </tr>
+                }
+            }
+
+
+
+        </table>
+
+
+        <table width="100%">
+            <tr>
+
+                <th> </th>
+                <th>Safety IN - Charge Instructions :</th>
+                <th style="text-align: justify;">Safety IN - Charge Sign :</th>
+                <!-- <th>Date</th>
+                <th>Time</th>
+                <th>Signature</th> -->
+
+            </tr>
+            <!-- <tr>
+              <td>1080369 </td>
+              <td>Abayi K</td>
+              <td>25.04.2022</td>
+              <td>23:37:53</td>
+              <td></td>
+            </tr> -->
+
+        </table>
+        @if (ViewBag.adisolist != null)
+        {
+            foreach (PermitSystem.Models.Notif nn in ViewBag.adisolist)
+            {
+
+                <table width="100%">
+                    <tr>
+
+                        @*<th>SA00060346 </th>
+                            <th>@nn.ADWorkName</th>*@
+                        @if (nn.ADWorkName == "Height Work")
+                        {
+                            <th>Height Work Safety Precautions </th>
+                            <th>Check Box</th>
+                            @*<th class="col-md-10">Hot Work Safety Precautions </th>
+                                <th class="col-md-2">Check Box</th>*@
+                        }
+                        @if (nn.ADWorkName == "Hot Work")
+                        {
+                            <th class="col-md-10">Hot Work Safety Precautions </th>
+                            <th class="col-md-2">Check Box</th>
+                            @*<th>Height Work Safety Precautions </th>
+                                <th>Check Box</th>*@
+                        }
+                        @if (nn.ADWorkName == "Confined Space")
+                        {
+                            <th>Confined Space Work Safety Precautions </th>
+                            <th>Check Box</th>
+                        }
+                        @if (nn.ADWorkName == "Lifting Work")
+                        {
+                            <th>Lifting Work Safety Precautions </th>
+                            <th>Check Box</th>
+                        }
+                        <!-- <th>Date</th>
+                        <th>Time</th>
+                        <th>Signature</th> -->
+
+                    </tr>
+                    @if (nn.ADWorkName == "Confined Space")
+                    {
+                        <tr>
+                            <td>Sufficient oxygen (O2) content (19.5% to 23.5% by volume) in the  confined space.</td>
+                            @*<td>Use 24 volt hand lamp only</td>*@
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Use oxymeter to measure o2 level</td>*@
+                            <td>The confined space is confrimed gas free (0% of LEL for flammable gases/vapours and concentration of toxic gases are below PEL).</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Make evacuation rescue team available</td>*@
+                            <td> Prominent display of permit and entry signboards.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Dont use pure O2, ventilating conf space</td>*@
+                            <td>Maintain adequate supply of lighting and ventilation.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Machinery inside confspace tobe isolated</td>*@
+                            <td>Confirm that the valve are closed/locked/lashed/tagged and its acting system is renderd inoperative.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Test atmospheric condition periodically</td>*@
+                            <td>A personal Gas ditector provided for the work group (if require).</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            <td> A confined space Attendant is appointed for the confined space location.</td>
+                            @*<td>Ensure safe escape route in conf space</td>*@
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Ensure standby breathing apparatus</td>*@
+                            <td>Brief the worker(s) on the JHA</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Ensure check-sheet, sketch with permit</td>*@
+                            <td>Provide and use appropriate PPE.</td>
+                            <td></td>
+
+
+                        </tr>
+                        @*<tr>
+                                <td>Ensure no hazardous atmosphere inside co</td>
+                                <td></td>
+
+
+                            </tr>
+                            <tr>
+                                <td>Ensure Retrieval harness or guide line f</td>
+                                <td></td>
+
+
+                            </tr>
+                            <tr>
+                                <td>Ensure Portable walky talkie for communi</td>
+                                <td></td>
+
+
+                            </tr>
+                            <tr>
+                                <td>Ensure that all electric operated equipm</td>
+                                <td></td>
+
+
+                            </tr>
+                            <tr>
+                                <td>Ensure use of spark resistance tools ins</td>
+                                <td></td>
+
+
+                            </tr>
+                            <tr>
+                                <td>Ensure proper Supervision</td>
+                                <td></td>
+
+
+                            </tr>*@
+                    }
+                    else if (nn.ADWorkName == "Height Work")
+                    {
+                        <tr>
+                            @*<td>Use weld. glass,safety goggle,handgloves</td>*@
+                            <td>All workers are trained and competent for work at height.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Drain transformer oil before welding</td>*@
+                            <td> Fall prevention/protection equipment used is in good working condition and workers are trained to use them.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Clamp & secure gas cylinders</td>*@
+                            <td>Safe means of access to and egress from the work site are provided.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Ensure electrical supply from elcb only</td>*@
+                            <td>Hand tools are secured by belt, lanyards/similar means or stored inside proper container/ tools box/bag/pouch/tools tether.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Check cond of cable,hose,clamp&regulator</td>*@
+                            <td>Area below the work activity is cleared of all personnel (if applicable).</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Barricade gr fl while hot work at height</td>*@
+                            <td>Guardrails and toe-boards have been erected to prevent fall (if applicable).</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>allng spark shall be arrested at source</td>*@
+                            <td>Anchoring point(s) and/or lifeline(s) is provided.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Purge flamable liquid/gase with steam/N2</td>*@
+                            <td> Warning signs are posted at work location.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Close & seal all drains at hot work area</td>*@
+                            <td>Brief the worker(s) on the JHA.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Equipments used for hw of standard make</td>*@
+                            <td>Provide and use appropriate PPE.*  Using rope access method to gain access to WAH</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Do not permit other haz work at hw area</td>*@
+                            <td>Work at height using scaffold which requires a competent person to certify the scaffolding Roofing work</td>
+                            <td></td>
+
+
+                        </tr>
+
+
+                        <tr>
+                            @*<td>Ensure no Safetye after 30 min of work comp</td>*@
+                            <td>Stack/accommodation ladder/ side shell steel work</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Ensure that Safetye-extinguishing equipmen</td>*@
+                            <td>Work at height from which a person could fall a distance of more than 3 meters</td>
+                            <td></td>
+
+
+                        </tr>
+                    }
+                    else if (nn.ADWorkName == "Hot Work")
+                    {
+                        <tr>
+                            @*<td>I shall ensure compliance with under mentioned safety measures prior to the commencement of the work and maintain them during the work process:</td>*@
+                            <td>Prominent display of Permit for Hot Work.</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>All workers are trained and competent for work at height.</td>*@
+                            <td>Provide trained fire watchman (men) with fire extinguisher/hose.</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>Fall prevention/protection equipment used is in good working condition and workers are trained to use them. </td>*@
+                            <td>Brief the workers on the JHA. </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>Safe means of access to and egress from the work site are provided.</td>*@
+                            <td>Provide and use appropriate PPE.</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>Hand tools are secured by belt, lanyards/similar means or stored inside proper container/ tools box/bag/pouch/tools tether. </td>*@
+                            <td>Conduct a risk assessment and obtain a valid Hot Work Permit before starting any hot work. </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>Area below the work activity is cleared of all personnel (if applicable).</td>*@
+                            <td>Only trained and authorized personnel should perform hot work (welding, cutting, grinding, etc.).</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>Guardrails and toe-boards have been erected to prevent fall (if applicable).</td>*@
+                            <td> Ensure the work area is free of flammable materials and hazards within a 10-meter radius.</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>Anchoring point(s) and/or lifeline(s) is provided. </td>*@
+                            <td>Assign a trained fire watch during the operation and maintain for 30 minutes post-work. </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>Warning signs are posted at work location.  </td>*@
+                            <td>Keep appropriate fire extinguishing equipment readily available near the work site.</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>Brief the worker(s) on the JHA. </td>*@
+                            <td> Ensure proper ventilation to prevent accumulation of flammable gases or vapors.</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>Provide and use appropriate PPE. </td>*@
+                            <td> Wear appropriate personal protective equipment (PPE), including flame-resistant clothing, gloves, and eye protection.</td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            @*<td>Special hazards and ricks (if any):. </td>*@
+                            <td>Use welding curtains/screens and fire-resistant blankets to contain sparks and heat. </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>Measures to be taken (specify)</td>*@
+                            <td>Use gas detectors to monitor the presence of flammable gases, especially in confined spaces.</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            @*<td>Measures to be taken (specify)</td>*@
+                            <td>Inspect the area for smoldering materials or fire hazards after completing the job.</td>
+                            <td></td>
+                        </tr>
+
+                    }
+                    else if (nn.ADWorkName == "Lifting Work")
+                    {
+                        <tr>
+                            @*<td>Use 24 volt hand lamp only</td>*@
+                            <td> Conduct risk assessment and ensure a valid work permit.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Use oxymeter to measure o2 level</td>*@
+                            <td>Operate lifting equipment only if trained and authorized.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Make evacuation rescue team available</td>*@
+                            <td>Inspect all lifting tools and equipment before use.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Dont use pure O2, ventilating conf space</td>*@
+                            <td> Use clear signals and ensure effective communication.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Machinery inside confspace tobe isolated</td>*@
+                            <td> Barricade the area and ensure no unauthorized personnel enter.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Test atmospheric condition periodically</td>*@
+                            <td>Ensure the load does not exceed equipment limits and is properly balanced.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Ensure safe escape route in conf space</td>*@
+                            <td>Use taglines to guide the load.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Ensure standby breathing apparatus</td>*@
+                            <td> Perform a test lift to confirm balance and security.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Ensure check-sheet, sketch with permit</td>*@
+                            <td>Avoid lifting operations in adverse weather.</td>
+                            <td></td>
+
+
+                        </tr>
+                        <tr>
+                            @*<td>Ensure no hazardous atmosphere inside co</td>*@
+                            <td>Store equipment properly and report any incidents.</td>
+                            <td></td>
+
+
+                        </tr>
+                        @*<tr>
+                                <td>Ensure Retrieval harness or guide line f</td>
+                                <td></td>
+
+
+                            </tr>
+                            <tr>
+                                <td>Ensure Portable walky talkie for communi</td>
+                                <td></td>
+
+
+                            </tr>
+                            <tr>
+                                <td>Ensure that all electric operated equipm</td>
+                                <td></td>
+
+
+                            </tr>
+                            <tr>
+                                <td>Ensure use of spark resistance tools ins</td>
+                                <td></td>
+
+
+                            </tr>
+                            <tr>
+                                <td>Ensure proper Supervision</td>
+                                <td></td>
+
+
+                            </tr>*@
+
+                    }
+
+
+                </table>
+
+                @*<tr>
+
+                        <td>@nn.ADWorkName</td>
+                        <td>@nn.AdPermitBy</td>
+                        <td>@Model.SanctionAuthorityA</td>
+                        <td>@Model.ADFromDateTime</td>
+                        <td>@Model.ADToDateTime</td>
+
+                    </tr>*@
+            }
+        }
+
+        <table width="100%" id="firewatcher">
+            <tr>
+
+                <th> </th>
+                @*<th>Safety IN - Charge Instructions :</th>*@
+                <th>Fire watcher signature :</th>
+
+
+            </tr>
+            <tr>
+                <td>A trained fire watchman is assigned for the hot work. (After finishing the hot work, the fire watchman has to carry out a one-hour observation of the hot work area.)</td>
+                <td></td>
+
+
+            </tr>
+            @*<tr>
+                    <td>Use of Safetye blanket#If the object to be</td>
+                    <td></td>
+                </tr>*@
+        </table>
+
+
+
+
+
+
+
+
+
+
+        <table width="100%">
+            <tr>
+
+                <th>Details of Isolations</th>
+            </tr>
+
+
+
+        </table>
+
+        <h4>Isolated Equipments</h4>
+        <table width="100%">
+            <tr>
+                <th>Sr.No. </th>
+                <th>Equipment </th>
+                <th>Name  </th>
+                <th>Tagging Cond.</th>
+                <th>Date Time</th>
+
+            </tr>
+            @if (ViewBag.workisolist != null)
+            {
+                foreach (PermitSystem.Models.Notif n in ViewBag.workisolist)
+                {
+                    <tr>
+                        <td>@(++a)</td>
+                        <td>
+                            @Model.EqName (@n.ISEqName)
+                        </td>
+                        <td>@Model.AsRegNo</td>
+                        <td>
+                            @n.Status
+                        </td>
+                        <td>@Model.FromDateTime</td>
+                    </tr>
+                }
+            }
+
+
+        </table>
+        <table width="100%">
+            <tr>
+
+                <th>
+                    @*Declaration by  @Model.TypeOfNot<br>
+                        Issuer*@
+                    Declaration by PTW Issuer
+                </th>
+
+            </tr>
+            <tr>
+                <td>I have made all the above mentioned isolations, released the equipment for maintenance work and taken all safety measures.</td>
+            </tr>
+
+        </table>
+        <table width="100%">
+            <tr>
+
+                <th>Permit No. </th>
+                <th>Issued by</th>
+                <th>Date Time</th>
+
+                <th>Signature</th>
+
+            </tr>
+            <tr>
+                <td>@Model.WId </td>
+                <td>@Model.IssuedBy</td>
+                <td>@Model.FromDateTime</td>
+
+                <td></td>
+            </tr>
+
+        </table>
+
+        <table width="100%">
+            <tr>
+
+                <th>
+                    @*Declaration by  @Model.TypeOfNot<br>
+                        Issuer*@
+                    Declaration by PTW Receiver.
+                </th>
+
+            </tr>
+            @*<tr>
+                    <td>I have made all the above mentioned isolations, released the equipment for maintenance work and taken all safety measures.</td>
+                </tr>*@
+
+        </table>
+        <table width="100%">
+            <tr>
+
+                <th>Permit No. </th>
+                <th>Receive by</th>
+                <th>Date Time</th>
+
+                <th>Signature</th>
+
+            </tr>
+            <tr>
+                <td>@Model.WId </td>
+                <td>@Model.AppliedBy</td>
+                <td>@Model.FromDateTime</td>
+
+                <td></td>
+            </tr>
+
+        </table>
+
+        <br />
+        <table width="100%">
+            <tr>
+
+
+                <th>Declaration for Permit Cancellation</th>
+                <!-- <th>Date</th>
+                <th>Time</th>
+                <th>Signature</th> -->
+
+            </tr>
+            <tr>
+                <td>
+                    I certify that maintenance job for which permit was issued has been completed. All men, material, gears, tools are removed.
+                    <br> Equipment is ready to put in service. Permit shall be cancelled and isolations shall be normalised.
+                </td>
+
+
+            </tr>
+
+
+
+
+        </table>
+        <table width="100%">
+            <th></th>
+            <th style="width:300px">Name </th>
+            <th style="width:150px">Designation</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Signature</th>
+            </tr>
+            <tr>
+                <td>Permit Returned By</td>
+                @if (Model.PermitCancelledByName == null || Model.PermitCancelledByName == "")
+                {
+                    <td></td>
+                }
+                else
+                {
+                    <td>@Model.PermitCancelledByName</td>
+
+                }
+                @if (Model.PermitCancelledByDeg == null || Model.PermitCancelledByDeg == "")
+                {
+                    <td></td>
+                }
+                else
+                {
+                    <td>@Model.PermitCancelledByDeg</td>
+
+                }
+                @if (Model.PermitCancelledByDate == null || Model.PermitCancelledByDate == "")
+                {
+                    <td></td>
+                }
+                else
+                {
+                    <td>@Model.PermitCancelledByDate</td>
+                }
+                @if (Model.PermitCancelledByTime == null || Model.PermitCancelledByTime == "")
+                {
+                    <td></td>
+                }
+                else
+                {
+                    <td>@Model.PermitCancelledByTime</td>
+                }
+
+
+                <td></td>
+            </tr>
+
+            <tr>
+                <td>Permit Cancelled By</td>
+               
+
+                @if (Model.PermitCancelledByNamer == null || Model.PermitCancelledByNamer == "")
+                {
+                    <td></td>
+                }
+                else
+                {
+                    <td>@Model.PermitCancelledByNamer</td>
+
+                }
+                @if (Model.PermitCancelledByDegr == null || Model.PermitCancelledByDegr == "")
+                {
+                    <td></td>
+                }
+                else
+                {
+                    <td>@Model.PermitCancelledByDegr</td>
+
+                }
+                @if (Model.PermitCancelledByDater == null || Model.PermitCancelledByDater == "")
+                {
+                    <td></td>
+                }
+                else
+                {
+                    <td>@Model.PermitCancelledByDater</td>
+                }
+                @if (Model.PermitCancelledByTimer == null || Model.PermitCancelledByTimer == "")
+                {
+                    <td></td>
+                }
+                else
+                {
+                    <td>@Model.PermitCancelledByTimer</td>
+                }
+                <td></td>
+
+
+
+            </tr>
+
+
+
+
+        </table>
+        <br />
+        <table width="100%">
+            <tr>
+                <th>Details of Maintenance Tasks</th>
+            </tr>
+        </table>
+        <table width="100%" id="detailssecond">
+            <tr>
+                <th>Task No</th>
+
+                <th>Task Description</th>
+                <th>Work done on Site</th>
+            </tr>
+            @if (ViewBag.mainprelist != null)
+            {
+                int kk = 1;
+                foreach (PermitSystem.Models.Notif item in ViewBag.mainprelist)
+                {
+                    <tr>
+                        <td>@kk</td>
+                        <td>@item.Heading</td>
+                        <td></td>
+                    </tr>
+                    kk++;
+                }
+            }
+            @*<tr>
+                    <td>0010</td>
+                    <td>Open stby/isolated filter cover for clea</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0020</td>
+                    <td>Check filter condition and replace if re</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0030</td>
+                    <td>Cleaning filter&filter body</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0040</td>
+                    <td>Check inlet valve condition for passing</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0050</td>
+                    <td>Check bolts&washers for any damages.</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0060</td>
+                    <td>Check final fit up,tightening of bolt.</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0070</td>
+                    <td>Final check up,trial run and change over</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0080</td>
+                    <td>Check Gear Lubrication</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0090</td>
+                    <td>Check Both Gear link Conditions</td>
+                    <td></td>
+                </tr>*@
+
+
+        </table>
+        @*-------------------modal start----------------*@
+
+        <div class="modal fade" id="dynamicModal" tabindex="-1" role="dialog" aria-labelledby="dynamicModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        @*<h5 class="modal-title" id="dynamicModalLabel">Dynamic Modal</h5>*@
+                        @*<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>*@
+                    </div>
+                    <div class="modal-body">
+                        <p id="modalIdDisplay"></p>
+                        <form>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="checkbox1">
+                                <label class="form-check-label" for="checkbox1">Are You Show  Details Of @Model.TypeOfNot</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="checkbox2">
+                                <label class="form-check-label" for="checkbox2">Are You Show Details of Maintenance Tasks</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="checkbox3">
+                                <label class="form-check-label" for="checkbox3">Are You Show Details of Fire watcher signature</label>
+                            </div>
+
+                        </form>
+                    </div>
+                    <div class="modal-footer" style="display: flex; justify-content: end; padding: 0 20px 20px 0;">
+                        @*<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>*@
+                        @*<button type="button" class="btn btn-primary" id="saveBtn">Save</button>*@
+                        <button style="font-size: 24px;display: flex;color:red;flex-direction: column;justify-content: center;" class="btn btn-default btn-outline" type="button" id="saveBtn"> <span><i class="fa fa-print"></i> Print</span> </button>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        @*-------------------modal end-----------------------*@
+    </div>
+
+</body>
+</html>
+
+
+
+<script src="~/admin_assets/js/jquery-1.10.2.min.js"></script>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@*<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">*@
+@*<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">*@
+<script>
+    $('#printMe').click(function () {
+        debugger
+        $("#printMe").hide();
+        window.print();
+        $("#printMe").show();
+    });
+</script>
+<script>
+    function printDiv(divId) {
+        debugger
+
+        var printContents = document.getElementById(divId).innerHTML;
+        var originalContents = document.body.innerHTML;
+
+        document.body.innerHTML = printContents;
+
+        window.print();
+
+        document.body.innerHTML = originalContents;
+    }
+</script>
+
+
+<script>
+    // Function to open modal and set dynamic ID
+    function openModal() {
+        debugger
+        // Set the dynamic ID in the modal content
+        // document.getElementById('modalIdDisplay').textContent = `Selected ID: ${id}`;
+        // Show the modal
+        $("#dynamicModal").show();
+        // $('#dynamicModal').modal('show');
+    }
+
+    // Optional: Handle the save button event
+    $('#saveBtn').on('click', function () {
+        debugger
+
+        var a = $('#checkbox1').is(':checked')
+        var b = $('#checkbox2').is(':checked')
+        var c = $('#checkbox3').is(':checked')
+        if (a == true) {
+            $("#detailsoffirst").show();
+        }
+        else {
+            $("#detailsoffirst").hide();
+        }
+        if (b == true) {
+            $("#detailssecond").show();
+        }
+        else {
+            $("#detailssecond").hide();
+        }
+        if (c == true) {
+            $("#firewatcher").show();
+        }
+        else {
+            $("#firewatcher").hide();
+        }
+        /* $('#dynamicModal').modal('hide');*/
+        $("#dynamicModal").hide();
+        $("#printMe").hide();
+        window.print();
+        $("#dynamicModal").show();
+        $("#printMe").show();
+
+        //const checkboxStates = {
+        //    checkbox1: $('#checkbox1').is(':checked'),
+        //    checkbox2: $('#checkbox2').is(':checked'),
+
+        //};
+        // alert(JSON.stringify(checkboxStates, null, 2));
+    });
+</script>
+
+@*<script>
+        $(document).ready(function () {
+            $("#dynamicModal").hide();
+        });
+    </script>*@
+<style>
+    .toparea {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        margin: 12px 0;
+    }
+
+        .toparea img {
+            padding-right: 16px;
+            width: 160px;
+        }
+
+        .toparea h1 {
+            font-size: 40px;
+            margin: 0 0 4px 0;
+        }
+
+        .toparea h3 {
+            font-size: 20px;
+            margin: 0 0 2px 0;
+            text-align: center;
+        }
+</style>

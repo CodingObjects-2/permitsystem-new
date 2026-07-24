@@ -1,0 +1,211 @@
+﻿
+@model PermitSystem.Models.LogSheet
+@{
+    ViewBag.Title = "CreateLogSheet";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-green">
+                <div class="panel-heading">  Create Log Sheet for @Model.LogTemplate_Name</div>
+                <div class="panel-body pan">
+                    @using (Html.BeginForm("LogTemplate", "LogSheet", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                    {
+                        <div class="form-body pal">
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>Log Sheet Template Name</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.HiddenFor(model => model.LogTemplate_Id)
+                                            @Html.TextBoxFor(model => model.LogTemplate_Name, new { @readonly = "True", @placeholder = "Log Template Name", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>Shift Name</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+
+                                            @Html.TextBoxFor(model => model.ShiftName, new { @readonly = "True", @placeholder = "Shift Name", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div> <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>Shift Reporting Person</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.TextBoxFor(model => model.ShiftReportingPerson, new { @readonly = "True", @placeholder = "Shift Reporting Person", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div> <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>Area Name</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.TextBoxFor(model => model.AreaName, new { @readonly = "True", @placeholder = "Area Name", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div> <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>Login Date</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.TextBoxFor(model => model.LoginDate, new { @readonly = "True", @placeholder = "Login Date", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @*<button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>*@
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box panel panel-grey">
+                <div class="panel-heading">
+                    <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                    Create Log Sheet for @Model.LogTemplate_Name
+                </div>
+                <div class="portlet-body">
+                    <div class="row mbm">
+                        <div class="col-lg-12">
+                            @using (Html.BeginForm("LogSheetCreate", "LogSheet", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                            {
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label>Log Sheet Title</label>
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.HiddenFor(model => model.LogTemplate_Id)
+                                                @Html.HiddenFor(model => model.LogId)
+                                                @*@Html.HiddenFor(model => model.LogSheet_Title)*@
+
+                                                <input type="text" name="LogSheet_Title" value="@Model.LogTemplate_Name - @Model.ShiftName - @Model.LoginDate" readonly placeholder="Log Template Name" required="required" class="form-control" />
+
+                                                @*@Html.TextBoxFor(model => model.LogTemplate_Name, new { @readonly = "True", @placeholder = "Log Template Name", @required = "required", @class = "form-control" })*@
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+
+
+                                <div class="table-responsive">
+                                    <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                        <thead>
+                                            <tr>
+                                                <th>
+                                                    <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Mapping Id
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Equip Name
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Item Name
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Unit Name
+                                                </th>
+                                                <th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    Range
+                                                </th>
+                                                <th class="Rmvsec">
+                                                    <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                    Add Value
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        @if (ViewBag.LogSheetList != null)
+                                        {
+                                            <tbody>
+
+                                                @foreach (PermitSystem.Models.LogSheet i in ViewBag.LogSheetList)
+                                                {
+                                                    <tr class="table_row">
+                                                        <td>@i.Mapping_Id</td>
+                                                        <td>@i.EqName</td>
+                                                        <td>@i.LogItem_Name</td>
+                                                        <td>@i.UnitName</td>
+                                                        <td>@i.Range</td>
+                                                        <td class="Rmvsec">
+                                                            <input type="number" name="pvalue[]" onchange="cl();"/>
+                                                            <input type="hidden" name="pname[]" value="@i.Mapping_Id" />
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        }
+
+                                    </table>
+                                </div>
+                                <input type="hidden" name="Mapping_Id" id="mid"/>
+                                <input type="hidden" name="Val" id="mid_val"/>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @*<a id="Submit123" class="btn btn-primary" style="margin-top:23px; float:left" >Submit</a>*@
+                                            <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+                @*<div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <button type="button" class="btn btn-success" style="margin-bottom:23px; float:right" data-toggle="modal" data-target="#exampleModal">Export</button>
+                            </div>
+                        </div>
+                    </div>*@
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+<script>
+
+    function cl() {
+        var name = $("input[name='pname[]']")
+            .map(function () { return $(this).val(); }).get();
+        var values = $("input[name='pvalue[]']")
+            .map(function () { return $(this).val(); }).get();
+
+       // alert(values + "---" + name);
+
+        $('#mid').val(name);
+        $('#mid_val').val(values);
+    }
+
+    
+</script>

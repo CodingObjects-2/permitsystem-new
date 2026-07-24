@@ -1,0 +1,42 @@
+﻿# Build/runtime folders
+bin/
+obj/
+.vs/
+packages/
+TestResults/
+
+# Production/generated/user data
+App_Data/
+pdffiles/
+DataImages/
+logs/
+tmp/
+.plesk/
+.composer/
+
+# Secrets and production config
+*.user
+*.suo
+*.pubxml
+*.publishsettings
+*.sql
+.env
+*.key
+*.pfx
+*.pem
+firebase-adminsdk.json
+google-services.json
+permit-*.json
+
+# Zip backups
+*.zip
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary files
+*.TMP
+*~RF*.TMP

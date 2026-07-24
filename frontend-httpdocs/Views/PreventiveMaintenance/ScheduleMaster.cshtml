@@ -1,0 +1,526 @@
+﻿
+@model PermitSystem.Models.ScheduleMaster
+@{
+    ViewBag.Title = "ScheduleMaster";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["Resources"] = "class=" + "active";
+    TempData["ResourcesMaster"] = "class=" + "active";
+}
+<link href="/Datablesjs/style.css" rel="stylesheet" />
+<link href="~/admin_assets/vendors/summernote/summernote.css" rel="stylesheet" />
+
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .dt-buttons {
+        display: flex;
+    }
+
+        .dt-buttons .dt-button span {
+            margin-right: 8px;
+            background: #000;
+            color: #fff;
+            padding: 10px 15px 10px 15px;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+</style>
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .textarea {
+        padding: 6px 35px !important;
+    }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-green">
+                <div class="panel-heading">Add Schedule</div>
+                <div class="panel-body pan">
+                    @using (Html.BeginForm("ScheduleMaster", "PreventiveMaintenance", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                    {
+                        <div class="form-body pal">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Equiment Code </label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.HiddenFor(model => model.EqId)
+                                            @Html.HiddenFor(model => model.ScheduleId)
+                                            @Html.TextBoxFor(model => model.EqCode, new { @disabled = "true", @placeholder = "Equiment Code", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Equiment Name</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-envelope-o"></i>
+                                            @Html.TextBoxFor(model => model.EqName, new { @disabled = "true", @placeholder = "Equiment Name", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Schedule Title</label>
+                                        @if (Model.TYPE == "v")
+                                        {
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.TextBoxFor(model => model.ScheduleTitle, new { @disabled = "true", @placeholder = "Resource Title", @class = "form-control", @required = "required" })
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.TextBoxFor(model => model.ScheduleTitle, new { @placeholder = "Schedule Title", @class = "form-control", @required = "required" })
+                                            </div>
+                                        }
+
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label>Day</label>
+                                        @if (Model.TYPE == "v")
+                                        {
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.TextBoxFor(model => model.Day, new { @disabled = "true", @placeholder = "Enter Day", @class = "form-control", @required = "required" })
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.TextBoxFor(model => model.Day, new { @type = "number", @placeholder = "Day", @class = "form-control", @required = "required" })
+                                            </div>
+                                        }
+
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label>Run Frequency</label>
+                                        @if (Model.TYPE == "v")
+                                        {
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.TextBoxFor(model => model.RunFrequency, new { @disabled = "true", @placeholder = "Enter Run Frequency", @class = "form-control", @required = "required" })
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.TextBoxFor(model => model.RunFrequency, new { @type = "number", @placeholder = "Run Frequency", @class = "form-control", @required = "required" })
+                                            </div>
+                                        }
+
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label>Day/Month/Year</label>
+                                        @if (Model.TYPE == "v")
+                                        {
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.DropDownListFor(model => model.DMY,
+                                                  new List<SelectListItem>
+                                                  {
+
+
+                                                       new SelectListItem {Text = "MONTH", Value = "M"}
+
+
+                                                  }
+                                                  , new { @disabled = "true", @class = "form-control", @required = "true" }
+                                                  )
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+                                                @Html.DropDownListFor(model => model.DMY,
+                                                  new List<SelectListItem>
+                                                  {
+
+
+
+                                                       new SelectListItem {Text = "MONTH", Value = "M"}
+
+
+                                                  }
+                                                  , new { @class = "form-control", @required = "true" }
+                                                  )
+                                            </div>
+                                        }
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+
+
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Start Date Time</label>
+                                        @if (Model.TYPE == "v")
+                                        {
+                                            <div class='input-group date' id='datetimepicker6'>
+                                                @Html.TextBoxFor(model => model.StartDateTime, new { @disabled = "true", @class = "form-control", @required = "required", @placeholder = "From DateTime" })
+                                                <span class="input-group-addon">
+                                                    <span class="glyphicon glyphicon-calendar"></span>
+                                                </span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class='input-group date' id='datetimepicker6'>
+                                                @Html.TextBoxFor(model => model.StartDateTime, new { @class = "form-control", @required = "required", @placeholder = "From DateTime" })
+                                                <span class="input-group-addon">
+                                                    <span class="glyphicon glyphicon-calendar"></span>
+                                                </span>
+                                            </div>
+                                        }
+
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>IsActive</label>
+                                        @if (Model.TYPE == "v")
+                                        {
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+
+                                                @Html.DropDownListFor(model => model.IsActive,
+                                                  new List<SelectListItem>
+                                                  {
+                                                      new SelectListItem {Text = "ACTIVE", Value = "True"},
+                                                      new SelectListItem {Text = "INACTIVE", Value = "False"}
+
+                                                  }
+                                                  , new { @class = "form-control", @required = "true", @disabled = "true" }
+                                                  )
+
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="input-icon">
+                                                @*<i class="fa fa-adjust"></i>*@
+
+                                                @Html.DropDownListFor(model => model.IsActive,
+                                                  new List<SelectListItem>
+                                                  {
+                                                      new SelectListItem {Text = "ACTIVE", Value = "True"},
+                                                      new SelectListItem {Text = "INACTIVE", Value = "False"}
+
+                                                  }
+                                                  , new { @class = "form-control", @required = "true" }
+                                                  )
+
+                                            </div>
+                                        }
+
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                @if (Model.TYPE != "v")
+                                {
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+
+                                }
+
+
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-lg-12">
+            <div class="portlet box panel panel-grey">
+                <div class="panel-heading">
+                    <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                    Schedule List
+                </div>
+                <div class="portlet-body">
+                    <div class="row mbm">
+                        <div class="col-lg-12">
+                            <div class="table-responsive">
+                                <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Schedule Id
+                                            </th>
+
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Schedule Title
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                DMY
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Run Frequency
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Scheduled Date Time
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                OnDate
+                                            </th>
+
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Status
+                                            </th>
+                                            <th class="Rmvsec">
+                                                <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                View/Edit
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    @if (ViewBag.ScheduleList != null)
+                                    {
+                                        <tbody>
+
+                                            @foreach (PermitSystem.Models.ScheduleMaster i in ViewBag.ScheduleList)
+                                            {
+                                                <tr class="table_row" id="@i.ScheduleId">
+                                                    <td>@i.ScheduleId</td>
+
+                                                    <td>@i.ScheduleTitle</td>
+                                                    <td>@i.DMY</td>
+
+
+                                                    <td>@i.RunFrequency</td>
+                                                    <td>@i.StartDateTime</td>
+                                                    <td>@i.OnDate</td>
+                                                    @if (i.IsActive == "True")
+                                                    {
+                                                        <td><span class="label label-sm label-success">ACTIVE</span></td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td><span class="label label-sm label-danger">INACTIVE</span></td>
+                                                    }
+                                                    <td class="Rmvsec">
+                                                        <a href="/PreventiveMaintenance/ScheduleMaster?eqid=@i.EqId&schid=@i.ScheduleId&af=v" class="btn btn-info btn-xs">
+                                                            <i class="fa fa-eye"></i>&nbsp; View
+                                                        </a>
+                                                        <a href="/PreventiveMaintenance/ScheduleMaster?eqid=@i.EqId&schid=@i.ScheduleId" class="btn btn-warning btn-xs">
+                                                            <i class="fa fa-edit"></i>&nbsp; Edit
+                                                        </a>
+
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    }
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+@section scripts{
+    <script src="~/Datablesjs/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/admin_assets/vendors/summernote/summernote.js"></script>
+    <!-- start - This is for export functionality only -->
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+    <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+    <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+    @*end - This is for export functionality only*@
+    <script>
+        $(document).ready(function () {
+            debugger
+            $('#table_id').DataTable();
+            //$(document).ready(function () {
+            var table = $('#example').DataTable({
+                "columnDefs": [{
+                    "visible": false,
+                    "targets": 2
+                }],
+                "order": [
+                    [2, 'asc']
+                ],
+                "displayLength": 25,
+                "drawCallback": function (settings) {
+                    var api = this.api();
+                    var rows = api.rows({
+                        page: 'current'
+                    }).nodes();
+                    var last = null;
+                    api.column(2, {
+                        page: 'current'
+                    }).data().each(function (group, i) {
+                        if (last !== group) {
+                            $(rows).eq(i).before('<tr class="group"><td colspan="5">' + group + '</td></tr>');
+                            last = group;
+                        }
+                    });
+                }
+            });
+            // Order by the grouping
+            $('#example tbody').on('click', 'tr.group', function () {
+                var currentOrder = table.order()[0];
+                if (currentOrder[0] === 2 && currentOrder[1] === 'asc') {
+                    table.order([2, 'desc']).draw();
+                } else {
+                    table.order([2, 'asc']).draw();
+                }
+            });
+            /*});*/
+        });
+        $('#example23').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                'csv', 'excel', 'print'
+            ]
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+
+            $('#s1_note').summernote();
+
+        });
+    </script>
+    @*<script>
+            function ResTypeChange() {
+                var res_type = $('#Res_Type').val();
+                if (res_type == 'Files') {
+                    // alert(res_type);
+                    $("#filee").css("display", "inline");
+                    $("#notes").css("display", "none");
+                }
+                else if (res_type == 'Notes') {
+                    // alert(res_type);
+                    $("#notes").css("display", "inline");
+                    $("#filee").css("display", "none");
+                }
+                else {
+                    alert(res_type);
+                    $("#filee").css("display", "none");
+                    $("#notes").css("display", "none");
+                }
+            }
+
+        </script>*@
+    <script>
+        $("#File1").change(function () {
+            debugger;
+            if (this.files && this.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#impPrev2').visible = true;
+                    $('#impPrev2').attr('src', e.target.result);
+                }
+
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+    </script>
+    <script>
+        $(function () {
+            $('#datetimepicker6').datetimepicker();
+            $('#datetimepicker7').datetimepicker({
+                useCurrent: false //Important! See issue #1075
+            });
+            $('#datetimepicker6').on('dp.change', function (e) {
+                $('#datetimepicker7').data("DateTimePicker").minDate(e.date);
+            });
+            $("#datetimepicker7").on("dp.change", function (e) {
+                $('#datetimepicker6').data("DateTimePicker").maxDate(e.date);
+            });
+        });
+        $(function () {
+            $('#datetimepicker4').datetimepicker();
+            $('#datetimepicker5').datetimepicker({
+                useCurrent: false //Important! See issue #1075
+            });
+            $('#datetimepicker4').on('dp.change', function (e) {
+                $('#datetimepicker5').data("DateTimePicker").minDate(e.date);
+            });
+            $("#datetimepicker4").on("dp.change", function (e) {
+                $('#datetimepicker5').data("DateTimePicker").maxDate(e.date);
+            });
+        });
+    </script>
+
+}
+
+
+
+
+
+

@@ -1,0 +1,171 @@
+﻿@model  PermitSystem.Models.JobCreation
+
+@{
+    ViewBag.Title = "JobCreationDetails";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["JobCreationSetting"] = "class=" + "active";
+    TempData["JobCreation"] = "class=" + "active";
+}
+
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .pdetail {
+        font-weight: 800 !important;
+    }
+
+    .page-content textarea {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .page-content .dFlex .form-group {
+        display: flex;
+    }
+
+        .page-content .dFlex .form-group .pdetail {
+            margin-right: 6px;
+        }
+
+    .row.mbm {
+        margin-bottom: 0 !important;
+    }
+
+    .eqis {
+        margin: 0 !important;
+    }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<div class="page-content">
+    @if (Model.JobId != null && Model.JobId != "")
+    {
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-green">
+                    <div class="panel-heading">Job creation Detail</div>
+                    <div class="panel-body pan">
+                        @using (Html.BeginForm("Apply", "WorkPermit", FormMethod.Post, new { @class = "", enctype = "multipart/form-data", @id = "NotificationReview" }))
+                        {
+                            @Html.HiddenFor(model => model.JobId)
+                            <div class="form-body pal">
+                                <div class="row dFlex">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="pdetail">Job Id :</label>
+                                            <div class="input-icon">
+                                                <p>@Model.JobId</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="pdetail">Employee Name :</label>
+                                            <div class="input-icon">
+                                                <p>@Model.EmployeeName</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="pdetail">Job Created On :</label>
+                                            <div class="input-icon">
+                                                <p>@Model.OnDate</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="pdetail">Job To be Finsihed On :</label>
+                                            <div class="input-icon">
+                                                <p>@Model.TobeFinishedon</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="pdetail">Alloted Time :</label>
+                                            <div class="input-icon">
+                                                <p>@Model.AllotedTime @Model.TimeFormat</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="pdetail">Department :</label>
+                                            <div class="input-icon">
+                                                <p>@Model.DepartmentName</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="pdetail">Job Status :</label>
+                                            <div class="input-icon">
+                                                <p>@Model.JobFinishedStatus</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="pdetail">Delayed By :</label>
+                                            <div class="input-icon">
+
+                                                @if (Model.Delay.Contains("-"))
+                                                {
+                                                    <p style="color:green">@Model.Delay.Replace('-', ' ') <b>Before</b></p>
+                                                }
+                                                else
+                                                {
+                                                    <p style="color:red">@Model.Delay <b>Delay</b></p>
+                                                }
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @if (Model.FinishedDate != null)
+                                    {
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Finished By:</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.EmployeeName on @Model.FinishedDate</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="pdetail">Remark:</label>
+                                            <div class="input-icon">
+                                                <p>@Model.Remark</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="pdetail">Job Description:</label>
+                                            <div class="input-icon">
+                                                <p>@Model.JobDescription</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr />
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+

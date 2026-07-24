@@ -1,0 +1,131 @@
+﻿@model PermitSystem.Models.Employee
+@{
+    ViewBag.Title = "Designation";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    var info = Model;
+    TempData["Employee"] = "class=" + "active";
+    TempData["Designation"] = "class=" + "active";
+}
+
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-green">
+                <div class="panel-heading">Designation</div>
+                <div class="panel-body pan">
+                    @using (Html.BeginForm("Designation", "Home", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                    {
+                        <div class="form-body pal">
+
+                            <div class="row">
+                                <div class="col-12 col-sm-7 col-md-5 col-lg-4">
+                                    <div class="form-group">
+                                        <label>Designation Name</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-user"></i>
+                                            @Html.HiddenFor(model => model.DesId)
+                                            @Html.TextBoxFor(model => model.DesignationName, new { @placeholder = "Designation Name", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                             <div class="col-12 col-sm-5 col-md-5 col-lg-4">
+                                    <div class="form-group">
+                                        <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box panel panel-grey">
+                <div class="panel-heading">
+                    <i class="fa fa-users" style="color:white;font-size: 17px;"></i>
+                    Designation List
+                </div>
+                <div class="portlet-body">
+                    <div class="row mbm">
+                        <div class="col-lg-12">
+                            <div class="table-responsive">
+                                <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Designation Id
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-user" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Designation Name
+                                            </th>
+
+                                            <th class="Rmvsec">
+                                                <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                View/Edit
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    @if (ViewBag.Desglist != null)
+                                    {
+                                        <tbody>
+
+                                            @foreach (PermitSystem.Models.Employee i in ViewBag.Desglist)
+                                            {
+                                                <tr class="table_row" id="@i.DesId">
+                                                    <td>@i.DesId</td>
+                                                    <td>@i.DesignationName</td>
+                                                    <td class="Rmvsec">
+                                                        <a href="/Home/Designation/@i.DesId" class="btn btn-warning btn-xs">
+                                                            <i class="fa fa-edit"></i>&nbsp; Edit
+                                                        </a>
+
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    }
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+

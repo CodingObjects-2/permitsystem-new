@@ -1,0 +1,180 @@
+﻿
+@model PermitSystem.Models.Info
+@{
+    ViewBag.Title = "Contcats";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["Resources"] = "class=" + "active";
+    TempData["ResourcesMaster"] = "class=" + "active";
+}
+<link href="/Datablesjs/style.css" rel="stylesheet" />
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .dt-buttons {
+        display: flex;
+    }
+
+        .dt-buttons .dt-button span {
+            margin-right: 8px;
+            background: #000;
+            color: #fff;
+            padding: 10px 15px 10px 15px;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+</style>
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .textarea {
+        padding: 6px 35px !important;
+    }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-green">
+                <div class="panel-heading">Contacts</div>
+                <div class="panel-body pan">
+                    @using (Html.BeginForm("Contacts", "Print", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                    {
+                        @Html.HiddenFor(model => model.Id)
+                        <div class="form-body pal">                     
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Fire Station No </label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.TextBoxFor(model => model.FireStationNo, new { @placeholder = "Fire Station No", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Ambulance No</label>
+                                        <div class="input-icon">
+                                            <i class="fa fa-envelope-o"></i>
+                                            @Html.TextBoxFor(model => model.AmbulanceNo, new { @placeholder = "Ambulance No", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                        @*<button id="Submit123" onclick="location.href='/Resources'" type="button" class="btn btn-warning" style="margin-top:23px; float:left">Reset</button>*@
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+
+        
+    </div>
+
+</div>
+
+@section scripts{
+    <script src="~/Datablesjs/datatables/jquery.dataTables.min.js"></script>
+    <!-- start - This is for export functionality only -->
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+    <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+    <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+    end - This is for export functionality only
+    <script>
+        $(document).ready(function () {
+            debugger
+            $('#table_id').DataTable();
+            //$(document).ready(function () {
+                var table = $('#example').DataTable({
+                    "columnDefs": [{
+                        "visible": false,
+                        "targets": 2
+                    }],
+                    "order": [
+                        [2, 'asc']
+                    ],
+                    "displayLength": 25,
+                    "drawCallback": function (settings) {
+                        var api = this.api();
+                        var rows = api.rows({
+                            page: 'current'
+                        }).nodes();
+                        var last = null;
+                        api.column(2, {
+                            page: 'current'
+                        }).data().each(function (group, i) {
+                            if (last !== group) {
+                                $(rows).eq(i).before('<tr class="group"><td colspan="5">' + group + '</td></tr>');
+                                last = group;
+                            }
+                        });
+                    }
+                });
+                // Order by the grouping
+                $('#example tbody').on('click', 'tr.group', function () {
+                    var currentOrder = table.order()[0];
+                    if (currentOrder[0] === 2 && currentOrder[1] === 'asc') {
+                        table.order([2, 'desc']).draw();
+                    } else {
+                        table.order([2, 'asc']).draw();
+                    }
+                });
+            /*});*/
+        });
+        $('#example23').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                'csv', 'excel', 'print'
+            ]
+        });
+    </script>
+
+
+}
+
+
+
+
+
+
+
+

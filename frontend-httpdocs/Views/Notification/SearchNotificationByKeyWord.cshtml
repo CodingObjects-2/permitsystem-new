@@ -1,0 +1,237 @@
+﻿@model PermitSystem.Models.Notif
+@{
+    ViewBag.Title = "SearchNotificationByKeyWord";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .pdetail {
+        font-weight: 800 !important;
+    }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+    @if (Model.Not_Id != null && Model.Not_Id != "")
+    {
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-green">
+                    <div class="panel-heading">Change Department</div>
+                    <div class="panel-body pan">
+                        @using (Html.BeginForm("ChangeDepartment", "Notification", FormMethod.Post, new { @class = "", enctype = "multipart/form-data", @id = "NotificationReview" }))
+                        {
+                            @Html.HiddenFor(model => model.Not_Id)
+                            <div class="form-body pal">
+                                <div class="form-body pal">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Department</label>
+                                                <div class="input-icon">
+                                                    @*<i class="fa fa-adjust"></i>*@
+                                                    @Html.DropDownListFor(model => model.DepId, ViewBag.Deplist as SelectList, "Department", new { @class = "form-control", @required = "required" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Change</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <hr />
+                                <div class="panel-heading" style="color: #FFFFFF; background: #488c6c; border-color: #488c6c !important;font-size:16px;">Notification Detail </div>
+                                <div class="panel-body pan">
+                                    <div class="row dFlex">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Notification Id :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.NotTypID</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Issued DateTime :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.DateTime</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Department :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.DepartmentName</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Area :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.EqCatName</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">System :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.SystemName</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Equiment Code :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.Eq_Code</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Equiment :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.EqName</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Priority :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.Priority</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Type Of Notification :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.TypeOfNot</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="pdetail">Explanation :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.Explanation</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row dFlex">
+                                        @if (Model.UserId != "" && Model.UserId != null)
+                                        {
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="pdetail">Assign To :</label>
+                                                    <div class="input-icon">
+                                                        <p>
+                                                            @Model.UserId
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Work Status :</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.WorkStatus</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="pdetail">Raised By:</label>
+                                                <div class="input-icon">
+                                                    <p>@Model.IssuedBy</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @if (ViewBag.Imglists != null)
+                                    {
+                                        <div class="row dFlex">
+                                            <div class="col-md-12">
+                                                <span id="myimgprev"></span>
+
+                                                @if (ViewBag.Imglists != null)
+                                                {
+                                                    foreach (PermitSystem.Models.Notif img in ViewBag.Imglists)
+                                                    {
+                                                        <div class="col-md-2" style="display: inline-block;border: 1px solid #CAC6C6;padding:0; ">
+                                                            <img src="@img.Image.Replace("~", "")" style="width:100%;" />
+                                                        </div>
+
+                                                    }
+                                                }
+
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        if (Model.VideoUrl != null && Model.VideoUrl != "")
+                                        {
+                                            if (File.Exists(Server.MapPath(Model.VideoUrl)))
+                                            {
+                                                <div class="row dFlex">
+                                                    <div class="col-md-12">
+                                                        <video src="@Model.VideoUrl" autoplay controls style="width:50%"></video>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        }
+                                    }
+                                </div>
+
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+
+</div>
+
+
+
+

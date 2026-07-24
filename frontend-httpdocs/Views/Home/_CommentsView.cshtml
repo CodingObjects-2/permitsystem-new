@@ -1,0 +1,270 @@
+﻿@model PermitSystem.Models.Notif
+
+
+<style>
+    body {
+        background-color: #eee;
+    }
+
+    .mt-70 {
+        margin-top: 70px;
+    }
+
+    .mb-70 {
+        margin-bottom: 70px;
+    }
+
+    .card {
+        box-shadow: 0 0.46875rem 2.1875rem rgba(4,9,20,0.03), 0 0.9375rem 1.40625rem rgba(4,9,20,0.03), 0 0.25rem 0.53125rem rgba(4,9,20,0.05), 0 0.125rem 0.1875rem rgba(4,9,20,0.03);
+        border-width: 0;
+        transition: all .2s;
+    }
+
+    .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        word-wrap: break-word;
+        background-color: #fff;
+        background-clip: border-box;
+        border: 1px solid rgba(26,54,126,0.125);
+        border-radius: .25rem;
+    }
+
+    .card-body {
+        flex: 1 1 auto;
+        padding: 3.25rem;
+    }
+
+    .vertical-timeline {
+        width: 100%;
+        position: relative;
+        padding: 1.5rem 0 1rem;
+    }
+
+    .vertical-timeline-element {
+        position: relative;
+        margin: 0 0 1rem;
+    }
+
+    .vertical-timeline--animate .vertical-timeline-element-icon.bounce-in {
+        visibility: visible;
+        animation: cd-bounce-1 .8s;
+    }
+
+    .vertical-timeline-element-icon .badge-dot-xl {
+        box-shadow: 0 0 0 5px #fff;
+    }
+
+    .badge-dot-xl {
+        width: 18px;
+        height: 18px;
+        position: relative;
+    }
+
+    .badge:empty {
+        display: none;
+    }
+
+
+    .badge-dot-xl::before {
+        content: '';
+        width: 10px;
+        height: 10px;
+        border-radius: .25rem;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        margin: -5px 0 0 -5px;
+        background: #fff;
+    }
+
+
+
+    .vertical-timeline-element-content .vertical-timeline-element-date {
+        display: block;
+        position: absolute;
+        left: -120px;
+        top: 0;
+        padding-right: 10px;
+        text-align: right;
+        color: #adb5bd;
+        font-size: .7619rem;
+        white-space: nowrap;
+    }
+
+    .vertical-timeline-element-content:after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+</style>
+@*<style>
+    @@media print {
+      @@page {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+      body  {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+      }
+    }
+    </style>*@
+<style media="print">
+    @@page {
+        size: auto;
+        margin: 0;
+    }
+</style>
+
+
+
+
+
+<div class="main-card mb-3 card work-flow-section ">
+    <button style="font-size:24px;color:black" onclick="printDiv('printcomment')">Print<i class="fa fa-print"></i></button>
+
+    <div class="card-body panel" id="printcomment">
+        <div class=" panel-heading">Work Flow Timeline</div>
+        <div class="vertical-timeline vertical-timeline--animate vertical-timeline--one-column" style="overflow-y:scroll">
+
+            @if (ViewBag.PTWWorklist != null)
+            {
+                int s = 0;
+                foreach (PermitSystem.Models.Notif i in ViewBag.PTWWorklist)
+                {
+                    if (s == 0)
+                    {
+                        <div class="vertical-timeline-item vertical-timeline-element">
+                            <div class="flow-section">
+                                <span class="vertical-timeline-element-date">@i.WorkDateTime</span>
+                                <span class="vertical-timeline-element-icon bounce-in">
+                                    <i class="badge badge-dot badge-dot-xl badge-warning"> </i>
+                                </span>
+                                <div class="vertical-timeline-element-content bounce-in">
+                                    <h4 class="timeline-title">@i.TimeLineStatus</h4>
+                                    <p>@i.TimeLineStatus by <b class="text-blue"> @i.Name</b></p>
+                                    <p> at <span class="text-success">@i.ToDateTime</span></p>
+
+                                    @if (ViewBag.Commnetlist != null)
+                                    {
+
+                                        foreach (PermitSystem.Models.Notif ii in ViewBag.Commnetlist)
+                                        {
+                                            if (i.Id == ii.Log_Id)
+                                            {
+                                                <div class="comment-section">
+                                                    <div class="my-comment">
+                                                        <div class="comment-name">
+                                                            <b class="text-blue"> @ii.UserId <span class="text-success"> (@ii.DepartmentName)</span></b>
+
+                                                        </div>
+                                                        <b>@ii.Comnt_Text</b>
+                                                        <p> at <span class="text-success">@ii.ToDateTime </span></p>   <p>@ii.WorkDateTime</p>
+                                                    </div>
+
+                                                </div>
+                                            }
+
+                                        }
+                                    }
+                                    <form action="" method="post" enctype="multipart/form-data">
+                                        <div class="comment-btn">
+                                            <textarea type="text" id="cmnt_text" required class="form-control"></textarea>
+                                        </div>
+                                        <div class="comment-btn">
+
+                                            <button type="button" class="btn btn-warning my-comment-btn" onclick="SubmitCmnt('@i.Id');">comment</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="vertical-timeline-item vertical-timeline-element">
+                            <div class="flow-section">
+                                <span class="vertical-timeline-element-date">@i.WorkDateTime</span>
+                                <span class="vertical-timeline-element-icon bounce-in">
+                                    <i class="badge badge-dot badge-dot-xl badge-warning"> </i>
+                                </span>
+                                <div class="vertical-timeline-element-content bounce-in">
+                                    <h4 class="timeline-title">@i.TimeLineStatus</h4>
+                                    <p>@i.TimeLineStatus by <b class="text-blue"> @i.Name</b></p>
+                                    <p> at <span class="text-success">@i.ToDateTime</span></p>
+                                    @if (ViewBag.Commnetlist != null)
+                                    {
+
+                                        foreach (PermitSystem.Models.Notif ii in ViewBag.Commnetlist)
+                                        {
+                                            if (i.Id == ii.Log_Id)
+                                            {
+                                                <div class="comment-section">
+                                                    <div class="my-comment">
+                                                        <div class="comment-name">
+                                                            <b class="text-blue"> @ii.UserId <span class="text-success"> (@ii.DepartmentName)</span></b>
+                                                            <p>@ii.WorkDateTime</p>
+                                                        </div>
+                                                        <p>@ii.Comnt_Text</p>
+                                                        <p> at <span class="text-success">@ii.ToDateTime</span></p>
+                                                    </div>
+
+                                                </div>
+                                            }
+                                        }
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+
+                    s++;
+
+                }
+            }
+
+        </div>
+    </div>
+
+
+</div>
+<script src="~/admin_assets/js/jquery-1.10.2.min.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script>
+
+    function SubmitCmnt(id) {
+        var cmnt_text = $("#cmnt_text").val();
+        $.getJSON('/ReturnTrial/AddComments?log_id=' + id + '&text=' + cmnt_text, function (data) {
+
+            if (data = "success") {
+                alert("Comment Added Successfully...");
+                window.location.reload();
+            }
+            else {
+
+                alert("Something Wrong");
+            }
+        });
+    }
+
+</script>
+
+<script>
+    function printDiv(divId) {
+
+        var printContents = document.getElementById(divId).innerHTML;
+        var originalContents = document.body.innerHTML;
+
+        document.body.innerHTML = printContents;
+
+        window.print();
+
+        document.body.innerHTML = originalContents;
+    }
+</script>

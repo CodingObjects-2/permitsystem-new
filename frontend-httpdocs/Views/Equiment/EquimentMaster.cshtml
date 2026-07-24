@@ -1,0 +1,457 @@
+﻿@model PermitSystem.Models.EquimentP
+@{
+    ViewBag.Title = "EquimentMaster";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["EquimentMaster"] = "class=" + "active";
+    TempData["EquimentMasters"] = "class=" + "active";
+}
+@*<link href="/Datablesjs/style.css" rel="stylesheet" />*@
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .dt-buttons {
+        display: flex;
+    }
+
+        .dt-buttons .dt-button span {
+            margin-right: 8px;
+            background: #000;
+            color: #fff;
+            padding: 10px 15px 10px 15px;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+</style>
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .textarea {
+        padding: 6px 35px !important;
+    }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-green">
+                <div class="panel-heading">Equiment Master</div>
+                <div class="panel-body pan">
+                    @using (Html.BeginForm("EquimentMaster", "Equiment", FormMethod.Post, new { @class = "", enctype = "multipart/form-data" }))
+                    {
+                        <div class="form-body pal">
+
+                            <div class="row">
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>Department</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.DropDownListFor(model => model.DeptId, ViewBag.deptList as SelectList, "-- Select Department --", new { @class = "form-control select2", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>Area</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.HiddenFor(model => model.EqId)
+                                            @Html.DropDownListFor(model => model.EqCatId, ViewBag.CatList as SelectList, "-- Select Area ---", new { @class = "form-control select2", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <label>System</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.DropDownListFor(model => model.SId, ViewBag.SystemList as SelectList, "-- Select System --", new { @class = "form-control select2", @required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                                    <div class="form-group">
+                                        <label>Equiment Code </label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.TextBoxFor(model => model.EqCode, new { @placeholder = "Equiment Code", @class = "form-control",@required = "required" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-5">
+                                    <div class="form-group">
+                                        <label>Equiment Name</label>
+                                        <div class="input-icon">
+                                            
+                                            @Html.TextBoxFor(model => model.EqName, new { @placeholder = "Equiment Name", @required = "required", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="col-md-12 ">
+                                    <div class="form-group">
+                                        <label>Specification</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.TextAreaFor(model => model.Specification, new { @placeholder = "Specification", @required = "required", @class = "form-control textarea" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 ">
+                                    <div class="form-group">
+                                        <label>Spare Description</label>
+                                        <div class="input-icon">
+                                            @*<i class="fa fa-adjust"></i>*@
+                                            @Html.TextAreaFor(model => model.SpareDescription, new { @placeholder = "Spare Description", @required = "required", @class = "form-control textarea" })
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                @if (Model.EqId != null && Model.EqId != "")
+                                {
+                                   
+                                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                            <div class="form-group">
+                                                <label>IsActive</label>
+                                                <div class="input-icon">
+                                                    @*<i class="fa fa-adjust"></i>*@
+                                                    @Html.DropDownListFor(model => model.IsActive,
+                                                      new List<SelectListItem>
+                                                      {
+                                                          new SelectListItem {Text = "ACTIVE", Value = "True"},
+                                                          new SelectListItem {Text = "INACTIVE", Value = "False"}
+
+                                                      }
+                                                      , new { @class = "form-control", @required = "true" }
+                                                      )
+                                                </div>
+                                            </div>
+                                        </div>
+                                   
+                                }
+
+
+
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="form-group">
+                                        <button id="Submit123" type="submit" class="btn btn-primary" style="margin-top:23px; float:left">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box panel panel-grey">
+                <div class="panel-heading">
+                    <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                    Equiment List
+                </div>
+                <div class="portlet-body">
+                    <div class="row mbm">
+                        <div class="col-lg-12">
+                            <div class="table-responsive">
+                                <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Equiment Id
+                                            </th>
+                                            @*<th>
+                                                    <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                    QR Code
+                                                </th>*@
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Department
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Area
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                System
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Equiment Code
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Equiment Name
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Date
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Status
+                                            </th>
+                                            <th class="Rmvsec">
+                                                <i class="fa fa-pencil-square" style="color: #d3b211; font-size: 17px;"></i>
+                                                View/Edit
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    @if (ViewBag.EquimentList != null)
+                                    {
+                                        <tbody>
+
+                                            @foreach (PermitSystem.Models.EquimentP i in ViewBag.EquimentList)
+                                            {
+                                                <tr class="table_row" id="@i.EqId">
+                                                    <td>@i.EqId</td>
+                                                    @*<td><img src="@i.EqQrCode" alt="#"></td>*@
+                                                    <td>@i.DepartmentName</td>
+                                                    <td>@i.EqCatName</td>
+                                                    <td>@i.SystemName</td>
+                                                    @if (i.EqCode == "")
+                                                    {
+                                                        <td>N/A</td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td>@i.EqCode</td>
+                                                    }
+
+                                                    <td>@i.EqName</td>
+                                                    <td>@i.OnDate</td>
+                                                    @if (i.IsActive == "True")
+                                                    {
+                                                        <td><span class="label label-sm label-success">ACTIVE</span></td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td><span class="label label-sm label-danger">INACTIVE</span></td>
+                                                    }
+                                                    <td class="Rmvsec">
+                                                        <a href="/Equiment/EquimentMaster/@i.EqId" class="btn btn-warning btn-xs">
+                                                            <i class="fa fa-edit"></i>&nbsp; Edit
+                                                        </a>
+
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    }
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <button type="button" class="btn btn-success" style="margin-bottom:23px; float:right" data-toggle="modal" data-target="#exampleModal">Export</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="portlet box panel panel-grey">
+                            <div class="panel-heading">
+                                <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                                Equiment List
+                            </div>
+                            <div class="portlet-body">
+                                <div class="row mbm">
+                                    <div class="col-lg-12">
+                                        <div class="table-responsive">
+                                            <table id="example23" class="table table-hover table-striped table-bordered tablesorter">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Equiment Id
+                                                        </th>
+                                                        @*<th>
+                                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                                QR Code
+                                                            </th>*@
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Department
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Area
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            System
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Equiment Code
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Equiment Name
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Part Number
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Make Name
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Model Name
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Unit Name
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Spare Description
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Specification
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Date
+                                                        </th>
+                                                        <th>
+                                                            <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                            Status
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                @if (ViewBag.EquimentList != null)
+                                                {
+                                                    <tbody>
+
+                                                        @foreach (PermitSystem.Models.EquimentP i in ViewBag.EquimentList)
+                                                        {
+                                                            <tr class="table_row" id="@i.EqId">
+                                                                <td>@i.EqId</td>
+                                                                @*<td><img src="@i.EqQrCode" alt="#"></td>*@
+                                                                <td>@i.DepartmentName</td>
+                                                                <td>@i.EqCatName</td>
+                                                                <td>@i.SystemName</td>
+                                                                @if (i.EqCode == "")
+                                                                {
+                                                                    <td>N/A</td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>@i.EqCode</td>
+                                                                }
+
+                                                                <td>@i.EqName</td>
+                                                                <td>@i.PartNumber</td>
+                                                                <td>@i.MakeName</td>
+                                                                <td>@i.ModelName</td>
+                                                                <td>@i.UnitName</td>
+                                                                <td>@i.SpareDescription</td>
+                                                                <td>@i.Specification</td>
+                                                                <td>@i.OnDate</td>
+                                                                @if (i.IsActive == "True")
+                                                                {
+                                                                    <td>ACTIVE</td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>INACTIVE</td>
+                                                                }
+
+                                                            </tr>
+                                                        }
+                                                    </tbody>
+                                                }
+
+
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section scripts{
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.full.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.select2').select2(
+                {
+                    theme: 'bootstrap-5',
+                    fontsize:'large',
+                });
+        });
+
+        /* already tried */
+        /* $("#select2Input").select2({ dropdownParent: "#addModal" }); */
+    </script>
+}
+

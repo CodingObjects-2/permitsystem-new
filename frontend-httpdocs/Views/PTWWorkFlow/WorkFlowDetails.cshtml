@@ -1,0 +1,138 @@
+﻿
+@{
+    ViewBag.Title = "WorkFlowDetails";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    TempData["PTWWorkFlow"] = "class=" + "active";
+    TempData["WorkFlow"] = "class=" + "active";
+}
+
+<style>
+    .page-content select {
+        padding: 6px 13px 6px 25px;
+    }
+
+    .pdetail {
+        font-weight: 800 !important;
+    }
+
+    .page-content textarea {
+        padding: 6px 13px 6px 25px;
+    }
+</style>
+<link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+@if (TempData["ErrorMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;color: #da5e61;background-color: #f7d9d9;border-color: #f1bcbc">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["ErrorMSG"]</strong>
+    </div>
+}
+
+@if (TempData["SuccessMSG"] != null)
+{
+    <div id="errMSG" class="alert alert-info alert-dismissable" style="text-align:center; margin-bottom:0px;background-color: #d9f7dd;border-color: #bcf1c7;color: #488c6c">
+        <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+        <strong>@TempData["SuccessMSG"]</strong>
+    </div>
+}
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="portlet box panel panel-grey">
+                <div class="panel-heading">
+                    <i class="fa fa-adjust" style="color:white;font-size: 17px;"></i>
+                    PTW Job-Flow
+                </div>
+                <div class="portlet-body">
+                    <div class="row mbm">
+                        <div class="col-lg-12">
+                            <div class="table-responsive">
+                                <table id="table_id" class="table table-hover table-striped table-bordered tablesorter">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <i class="fa fa-id-card" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Notification Id
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Date
+                                            </th>
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Status
+                                            </th>
+
+                                            <th>
+                                                <i class="fa fa-adjust" style="color:#bcbb22;font-size: 17px;"></i>
+                                                Issued By
+                                            </th>
+                                            <th class="Rmvsec">
+                                                <i class="fa fa-send" style="color: #d3b211; font-size: 17px;"></i>
+                                                Work Id
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    @if (ViewBag.PTWWorklist != null)
+                                    {
+                                        <tbody>
+
+                                            @foreach (PermitSystem.Models.Notif i in ViewBag.PTWWorklist)
+                                            {
+                                                <tr class="table_row" id="@i.Not_Id">
+                                                    <td>@i.NotTypID</td>
+                                                    <td>@i.DateTime</td>
+                                                    <td>@i.TimeLineStatus</td>
+                                                    <td>@i.Name</td>
+                                                    @if (i.NotTypID.StartsWith("ND"))
+                                                    {
+                                                        <td>WO-ND @i.WId</td>
+                                                    }
+                                                    else if (i.NotTypID.StartsWith("EF"))
+                                                    {
+                                                        <td>WO-EF @i.WId</td>
+                                                    }
+                                                    else if (i.NotTypID.StartsWith("US"))
+                                                    {
+                                                        <td>WO-US @i.WId</td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td> @i.WId</td>
+                                                    }
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    }
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            @try
+            {
+                Html.RenderAction("MyPartialViewAction", "Home", new { id = @Model.Not_Id });
+            }
+            catch (Exception ex)
+            {
+                <div>Error: @ex.Message</div>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+

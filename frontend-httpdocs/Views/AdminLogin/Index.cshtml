@@ -1,0 +1,188 @@
+﻿@model PermitSystem.Models.Property
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permit System|AdminLogin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .login-page {
+            background: #f9fbff;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+            .login-page .my-form {
+                width: 100%;
+                background-color: #fff;
+                border-radius: 4px;
+                box-shadow: 0 0 40px rgb(82 85 90 / 10%);
+                padding: 40px 40px;
+            }
+
+        .my-form input {
+            color: #84757d !important;
+            padding: 16px 15px !important;
+            margin-bottom: 20px;
+            border: none !important;
+            border-radius: 0;
+            background-color: #e8f0fe !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        .my-form .my-checkbox {
+            padding-left: 20px;
+        }
+        .my-form .my-heading {
+            text-align: center;
+            margin: 20px 0 20px 0;
+        }
+
+        .my-form .my-checkbox .form-check-input {
+            border-radius: 3px;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        .my-form .form-group.row {
+            margin-bottom: 0;
+        }
+
+        .my-form .form-group {
+            text-align: left;
+        }
+
+        .my-form .my-a-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: #ff3a3a !important;
+            text-decoration: none;
+            transition: all 0.5s;
+        }
+
+        .my-form .my-heading h3 {
+            color: #1e1e1e;
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+            line-height: 1.3;
+            font-size: 32px;
+            text-transform:uppercase;
+        }
+        .my-form .my-heading p {
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-bottom: 0;
+        }
+        .my-form .loginBtn {
+            width: 33%;
+            margin-bottom: 10px;
+            margin-top: 25px;
+        }
+        @@media (max-width:767px) {
+            .my-form .loginBtn {
+                width:100%;
+            }
+        }
+        .my-form .loginBtn .btn {
+            outline: none;
+            box-shadow: none;
+            border: none;
+            padding: 12px 30px;
+            background: #28c301;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 600;
+            border-radius:0;
+        }
+        
+        .alert-info {
+            color: #5f0c0c;
+            background-color: #f1d1d1;
+            border-color: #ebc6be;
+        }
+    </style>
+</head>
+<body onload="noBack();" onpageshow="if (event.persisted) noBack();" onunload="">
+    <!--Login-->
+    <section class="login-page">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-7 mx-auto">
+                    <form class="my-form" method="post" action="/AdminLogin/Index"> 
+                        @if (TempData["LoginMSG"] != null)
+                        {
+                            <div class="alert alert-info alert-dismissable" id="Errors">
+                             @*   <button type="button" data-dismiss="alert" aria-hidden="true" class="close" onclick="close()">×</button>*@
+                                <strong >@TempData["LoginMSG"]</strong>
+                            </div>
+                        }
+                    <div class="my-heading">
+                        <h3><span>Permit System</span></h3>
+                        <p>ADMIN LOGIN</p>
+                    </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="User Id" id="email1" name="UserId" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" class="form-control" placeholder="password" id="pwd1" name="Password" required>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                            <label class="form-check-label" for="exampleCheck1">Remember me</label>
+                        </div>
+                        <div class="loginBtn">
+                            <button type="submit" class="btn w-100">Login</button>
+                        </div>
+                        <a href="#" class="my-a-link">Forget Password?</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Login end-->
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" ></script>
+    <script type="text/javascript">
+        $(function () {
+            $('input, textarea').placeholder();
+        });
+
+        jQuery(document).ready(function () {
+            setTimeout('$("#Errors").fadeOut()', 3000);
+        });
+        function close() {
+            debugger
+            $('#errmsg').hide();
+        }
+    </script>
+
+    <script>
+        window.history.forward();
+        function noBack() { window.history.forward(); }
+    </script>
+</body>
+
+</html>
+
+
+
+
